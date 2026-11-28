@@ -1,12 +1,12 @@
 Package: lwplot
-Version: 0.0.2
+Version: 0.0.2.1
 Authors@R: c(
     person("Hadley", "Wickham", , "hadley@rstudio.com", "aut"),
     person("Winston", "Chang", , "winston@rstudio.com", "aut"),
     person("RStudio", role = "cph"),
     person("Dirk", "Eddelbuettel", ,"edd@debian.org", c("ctb", "cre"))
     )
-Title: An Lighter-Weight Implementation of Leland Wilkinson's Grammar of Graphics
+Title: An Lighter-Weight Implementation of the Grammar of Graphics by Leland Wilkinson
 Description: An implementation of the grammar of graphics in R, building on the
     foundation create by 'ggplot2' but being more conservative in the use of
     dependencies. It combines the
@@ -197,7 +197,6 @@ Collate:
     'utilities-table.r'
     'zxx.r'
     'zzz.r'
-VignetteBuilder: knitr
 RoxygenNote: 6.1.0
 NeedsCompilation: no
 Packaged: 2016-02-29 20:47:22 UTC; hadley
