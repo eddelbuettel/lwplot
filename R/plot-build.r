@@ -88,6 +88,7 @@ ggplot_build <- function(plot) {
   # Fill in defaults etc.
   data <- by_layer(function(l, d) l$compute_geom_2(d))
 
+  .reload_s3()
   list(data = data, panel = panel, plot = plot)
 }
 

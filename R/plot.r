@@ -111,6 +111,7 @@ ggplot.data.frame <- function(data, mapping = aes(), ...,
 }
 
 plot_clone <- function(plot) {
+  .reload_s3()
   p <- plot
   p$scales <- plot$scales$clone()
 
@@ -136,6 +137,7 @@ is.ggplot <- function(x) inherits(x, "ggplot")
 #' @export
 #' @method print ggplot
 print.ggplot <- function(x, newpage = is.null(vp), vp = NULL, ...) {
+  .reload_s3()
   set_last_plot(x)
   if (newpage) grid.newpage()
 

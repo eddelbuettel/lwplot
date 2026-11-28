@@ -1,3 +1,23 @@
+
+.reload_s3 <- function() {
+  env <- asNamespace("lwplot")
+  for (cls in c("ggproto", "ggproto_parent")) {
+    registerS3method("$", cls, env[[paste0("$.", cls)]], env)
+  }
+  registerS3method("[[", "ggproto", env$`[[.ggproto`, env)
+  registerS3method("as.list", "ggproto", env$`as.list.ggproto`, env)
+  registerS3method("format", "ggproto", env$`format.ggproto`, env)
+  registerS3method("format", "ggproto_method", env$`format.ggproto_method`, env)
+  registerS3method("print", "ggproto", env$`print.ggproto`, env)
+  registerS3method("print", "ggproto_method", env$`print.ggproto_method`, env)
+  registerS3method("+", "gg", env$`+.gg`, env)
+  registerS3method("ggplot", "data.frame", env$`ggplot.data.frame`, env)
+  registerS3method("ggplot", "default", env$`ggplot.default`, env)
+  registerS3method("print", "ggplot", env$`print.ggplot`, env)
+  registerS3method("plot", "ggplot", env$`plot.ggplot`, env)
+  registerS3method("summary", "ggplot", env$`summary.ggplot`, env)
+  invisible(NULL)
+}
 .onAttach <- function(...) {
   ## if (!interactive() || stats::runif(1) > 0.1) return()
 

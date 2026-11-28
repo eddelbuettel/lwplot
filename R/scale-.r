@@ -201,7 +201,13 @@ ScaleContinuous <- ggproto("ScaleContinuous", Scale,
   },
 
   dimension = function(self, expand = c(0, 0)) {
-    expand_range(self$get_limits(), expand[1], expand[2])
+    range <- self$get_limits()
+    expanded <- expand_range(range, expand[1], expand[2])
+    if (all(is.finite(as.numeric(self$trans$inverse(expanded))))) {
+      expanded
+    } else {
+      range
+    }
   },
 
   get_breaks = function(self, limits = self$get_limits()) {
@@ -526,7 +532,7 @@ continuous_scale <- function(aesthetics, scale_name, palette, name = waiver(),
 
   check_breaks_labels(breaks, labels)
 
-  if (is.null(breaks) && !is_position_aes(aesthetics) && guide != "none") {
+  if (is.null(breaks) && !any(is_position_aes(aesthetics)) && guide != "none") {
     guide <- "none"
   }
 
@@ -606,7 +612,7 @@ discrete_scale <- function(aesthetics, scale_name, palette, name = waiver(), bre
 
   check_breaks_labels(breaks, labels)
 
-  if (is.null(breaks) && !is_position_aes(aesthetics) && guide != "none") {
+  if (is.null(breaks) && !any(is_position_aes(aesthetics)) && guide != "none") {
     guide <- "none"
   }
 

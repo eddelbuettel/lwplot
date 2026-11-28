@@ -92,6 +92,26 @@ layout_base <- function(data, vars = NULL, drop = TRUE) {
   # For each layer, compute the facet values
   values <- compact(plyr::llply(data, quoted_df, vars = vars))
 
+  levels_by_col <- list()
+  for (v in values) {
+    for (nm in names(v)) {
+      x <- v[[nm]]
+      if (is.factor(x)) {
+        addv <- setdiff(levels(x), levels_by_col[[nm]] %||% character(0))
+      } else {
+        addv <- setdiff(sort(unique(x)), levels_by_col[[nm]] %||% character(0))
+      }
+      levels_by_col[[nm]] <- c(levels_by_col[[nm]] %||% character(0), addv)
+    }
+  }
+
+  values <- lapply(values, function(v) {
+    for (nm in names(v)) {
+      v[[nm]] <- factor(v[[nm]], levels = levels_by_col[[nm]], exclude = NULL)
+    }
+    v
+  })
+
   # Form the base data frame which contains all combinations of facetting
   # variables that appear in the data
   has_all <- unlist(plyr::llply(values, length)) == length(vars)

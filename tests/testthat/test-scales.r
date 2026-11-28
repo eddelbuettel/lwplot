@@ -44,7 +44,7 @@ test_that("mapping works", {
 })
 
 test_that("identity scale preserves input values", {
-  df <- data.frame(x = 1:3, z = letters[1:3])
+  df <- data.frame(x = 1:3, z = factor(letters[1:3]))
 
   p1 <- ggplot(df,
     aes(x, z, colour = z, fill = z, shape = z, size = x, alpha = x)) +

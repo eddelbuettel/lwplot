@@ -152,7 +152,7 @@ aes_ <- function(x, y, ...) {
   as_call <- function(x) {
     if (is.formula(x) && length(x) == 2) {
       x[[2]]
-    } else if (is.call(x) || is.name(x) || is.atomic(x)) {
+    } else if (is.call(x) || is.name(x) || is.atomic(x) || is.null(x)) {
       x
     } else {
       stop("Aesthetic must be a one-sided formula, call, name, or constant.",
