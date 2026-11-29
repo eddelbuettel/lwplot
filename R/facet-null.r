@@ -28,7 +28,7 @@ facet_map_layout.null <- function(facet, data, layout) {
 }
 
 #' @export
-facet_render.null <- function(facet, panel, coord, theme, geom_grobs) {
+facet_render.null <- function(facet, panel, coord, theme, geom_grobs, ...) {
   range <- panel$ranges[[1]]
 
   # Figure out aspect ratio

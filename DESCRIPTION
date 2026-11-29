@@ -197,7 +197,6 @@ Collate:
     'utilities-table.r'
     'zxx.r'
     'zzz.r'
-RoxygenNote: 6.1.0
 NeedsCompilation: no
 Packaged: 2016-02-29 20:47:22 UTC; hadley
 Author: Hadley Wickham [aut],
@@ -208,3 +207,4 @@ Maintainer: Dirk Eddelbuettel <edd@debian.org>
 Repository: CRAN
 Date/Publication: 2016-03-01 15:47:24
 Encoding: UTF-8
+Config/roxygen2/version: 8.1.1

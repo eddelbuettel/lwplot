@@ -188,7 +188,7 @@ facet_map_layout.grid <- function(facet, data, layout) {
 }
 
 #' @export
-facet_render.grid <- function(facet, panel, coord, theme, geom_grobs) {
+facet_render.grid <- function(facet, panel, coord, theme, geom_grobs, ...) {
   axes <- facet_axes(facet, panel, coord, theme)
   strips <- facet_strips(facet, panel, theme)
   panels <- facet_panels(facet, panel, coord, theme, geom_grobs)

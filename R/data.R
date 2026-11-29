@@ -4,18 +4,18 @@
 #'  diamonds. The variables are as follows:
 #'
 #' @format A data frame with 53940 rows and 10 variables:
-#' \itemize{
-#'   \item price: price in US dollars (\$326--\$18,823)
-#'   \item carat: weight of the diamond (0.2--5.01)
-#'   \item cut: quality of the cut (Fair, Good, Very Good, Premium, Ideal)
-#'   \item color: diamond colour, from J (worst) to D (best)
-#'   \item clarity: a measurement of how clear the diamond is
-#'      (I1 (worst), SI1, SI2, VS1, VS2, VVS1, VVS2, IF (best))
-#'   \item x: length in mm (0--10.74)
-#'   \item y: width in mm (0--58.9)
-#'   \item z: depth in mm (0--31.8)
-#'   \item depth: total depth percentage = z / mean(x, y) = 2 * z / (x + y) (43--79)
-#'   \item table: width of top of diamond relative to widest point (43--95)
+#' \describe{
+#'   \item{price}{price in US dollars ($326--$18,823)}
+#'   \item{carat}{weight of the diamond (0.2--5.01)}
+#'   \item{cut}{quality of the cut (Fair, Good, Very Good, Premium, Ideal)}
+#'   \item{color}{diamond colour, from J (worst) to D (best)}
+#'   \item{clarity}{a measurement of how clear the diamond is}
+#'     (I1 (worst), SI1, SI2, VS1, VS2, VVS1, VVS2, IF (best))
+#'   \item{x}{length in mm (0--10.74)}
+#'   \item{y}{width in mm (0--58.9)}
+#'   \item{z}{depth in mm (0--31.8)}
+#'   \item{depth}{total depth percentage = z / mean(x, y) = 2 * z / (x + y) (43--79)}
+#'   \item{table}{width of top of diamond relative to widest point (43--95)}
 #' }
 "diamonds"
 
@@ -119,19 +119,19 @@
 #' Additional variables order, conservation status and vore were added from
 #' wikipedia.
 #'
-#' @format A data frame with 83 rows and 11 variables
-#' \itemize{
-#'   \item name. common name
-#'   \item genus.
-#'   \item vore. carnivore, omnivore or herbivore?
-#'   \item order.
-#'   \item conservation. the conservation status of the animal
-#'   \item sleep\_total. total amount of sleep, in hours
-#'   \item sleep\_rem. rem sleep, in hours
-#'   \item sleep\_cycle. length of sleep cycle, in hours
-#'   \item awake. amount of time spent awake, in hours
-#'   \item brainwt. brain weight in kilograms
-#'   \item bodywt. body weight in kilograms
+#' @format A data frame with 83 rows and 11 variables:
+#' \describe{
+#'   \item{name}{common name}
+#'   \item{genus}{}
+#'   \item{vore}{carnivore, omnivore or herbivore?}
+#'   \item{order}{}
+#'   \item{conservation}{the conservation status of the animal}
+#'   \item{sleep_total}{total amount of sleep, in hours}
+#'   \item{sleep_rem}{rem sleep, in hours}
+#'   \item{sleep_cycle}{length of sleep cycle, in hours}
+#'   \item{awake}{amount of time spent awake, in hours}
+#'   \item{brainwt}{brain weight in kilograms}
+#'   \item{bodywt}{body weight in kilograms}
 #' }
 "msleep"
 
@@ -169,9 +169,9 @@
 #' All built-in \code{\link{colors}()} translated into Luv colour space.
 #'
 #' @format A data frame with 657 observations and 4 variables:
-#' \itemize{
-#' \item{L,u,v}{Position in Luv colour space}
-#' \item{col}{Colour name}
+#' \describe{
+#'   \item{L,u,v}{Position in Luv colour space}
+#'   \item{col}{Colour name}
 #' }
 "luv_colours"
 
@@ -181,14 +181,14 @@
 #' real estate center, \url{http://recenter.tamu.edu/}.
 #'
 #' @format A data frame with 8602 observations and 9 variables:
-#' \itemize{
-#' \item{city}{Name of MLS area}
-#' \item{year,month,date}{Date}
-#' \item{sales}{Number of sales}
-#' \item{volume}{Total value of sales}
-#' \item{median}{Median sale price}
-#' \item{listings}{Total active listings}
-#' \item{inventory}{"Months inventory": amount of time it would take to sell
-#'   all current listings at current pace of sales.}
+#' \describe{
+#'   \item{city}{Name of MLS area}
+#'   \item{year,month,date}{Date}
+#'   \item{sales}{Number of sales}
+#'   \item{volume}{Total value of sales}
+#'   \item{median}{Median sale price}
+#'   \item{listings}{Total active listings}
+#'   \item{inventory}{"Months inventory": amount of time it would take to sell
+#'     all current listings at current pace of sales.}
 #' }
 "txhousing"

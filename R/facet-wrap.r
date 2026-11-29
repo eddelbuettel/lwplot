@@ -140,7 +140,7 @@ facet_map_layout.wrap <- function(facet, data, layout) {
 #  * finally: add title, labels and legend
 #
 #' @export
-facet_render.wrap <- function(facet, panel, coord, theme, geom_grobs) {
+facet_render.wrap <- function(facet, panel, coord, theme, geom_grobs, ...) {
 
   # If coord is (non-cartesian or flip) and (x is free or y is free)
   # then print a warning

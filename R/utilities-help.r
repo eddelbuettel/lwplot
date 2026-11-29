@@ -7,9 +7,12 @@ aesthetics <- function(x) {
     return(suppressWarnings(sort(names(x$default_aes))))
   }
   if (length(def_aes) == 0) {
-    return(paste("\\strong{", sort(x$required_aes), "}",sep = ""))
+    return(sort(x$required_aes))
   }
-  return(c(paste("\\strong{", sort(x$required_aes), "}", sep = ""), sort(def_aes)))
+  # Return a list with elements tagged as required or default
+  result <- c(req_aes, def_aes)
+  attr(result, "required") <- req_aes
+  return(result)
 }
 geom_aesthetics <- function(x) {
   aesthetics(find_subclass("Geom", x))
@@ -23,11 +26,21 @@ rd_aesthetics <- function(type, name) {
     geom = find_subclass("Geom", name),
     stat = find_subclass("Stat", name)
   )
-  aes <- aesthetics(obj)
+  aes_list <- aesthetics(obj)
+  req_aes <- attr(aes_list, "required")
+
+  lines <- character()
+  for (i in seq_along(aes_list)) {
+    if (!is.null(req_aes) && any(req_aes == aes_list[i])) {
+      lines <- c(lines, paste0("  \\strong{", aes_list[i], "}"))
+    } else {
+      lines <- c(lines, paste0("  \\code{", aes_list[i], "}"))
+    }
+  }
 
   paste("\\code{", type, "_", name, "} ",
     "understands the following aesthetics (required aesthetics are in bold):\n\n",
     "\\itemize{\n",
-    paste("  \\item \\code{", aes, "}", collapse = "\n", sep = ""),
+    paste(lines, collapse = "\n"),
     "\n}\n", sep = "")
 }

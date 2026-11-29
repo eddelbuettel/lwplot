@@ -491,9 +491,18 @@ export(zeroGrob)
 import(grid)
 import(gtable)
 import(scales)
-importFrom(data.table,melt)
-importFrom(data.table,rbindlist)
-importFrom(data.table,setDT)
-importFrom(plyr,as.quoted)
-importFrom(plyr,defaults)
+importFrom(data.table,
+  melt,
+  rbindlist,
+  setDT
+)
+importFrom(grid,
+  arrow,
+  unit
+)
+importFrom(plyr,
+  as.quoted,
+  defaults
+)
+importFrom(scales,alpha)
 importFrom(stats,setNames)

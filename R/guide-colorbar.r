@@ -164,7 +164,7 @@ guide_colourbar <- function(
 }
 
 #' @export
-guide_train.colorbar <- function(guide, scale) {
+guide_train.colorbar <- function(guide, scale, ...) {
 
   # do nothing if scale are inappropriate
   if (length(intersect(scale$aesthetics, c("color", "colour", "fill"))) == 0) {
@@ -205,7 +205,7 @@ guide_train.colorbar <- function(guide, scale) {
 
 # simply discards the new guide
 #' @export
-guide_merge.colorbar <- function(guide, new_guide) {
+guide_merge.colorbar <- function(guide, new_guide, ...) {
   guide
 }
 
@@ -216,7 +216,7 @@ guide_geom.colorbar <- function(guide, ...) {
 }
 
 #' @export
-guide_gengrob.colorbar <- function(guide, theme) {
+guide_gengrob.colorbar <- function(guide, theme, ...) {
 
   # settings of location and size
   switch(guide$direction,

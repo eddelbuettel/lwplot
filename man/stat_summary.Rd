@@ -5,15 +5,37 @@
 \alias{stat_summary}
 \title{Summarise y values at unique/binned x x.}
 \usage{
-stat_summary_bin(mapping = NULL, data = NULL, geom = "pointrange",
-  position = "identity", ..., fun.data = NULL, fun.y = NULL,
-  fun.ymax = NULL, fun.ymin = NULL, fun.args = list(),
-  na.rm = FALSE, show.legend = NA, inherit.aes = TRUE)
+stat_summary_bin(
+  mapping = NULL,
+  data = NULL,
+  geom = "pointrange",
+  position = "identity",
+  ...,
+  fun.data = NULL,
+  fun.y = NULL,
+  fun.ymax = NULL,
+  fun.ymin = NULL,
+  fun.args = list(),
+  na.rm = FALSE,
+  show.legend = NA,
+  inherit.aes = TRUE
+)
 
-stat_summary(mapping = NULL, data = NULL, geom = "pointrange",
-  position = "identity", ..., fun.data = NULL, fun.y = NULL,
-  fun.ymax = NULL, fun.ymin = NULL, fun.args = list(),
-  na.rm = FALSE, show.legend = NA, inherit.aes = TRUE)
+stat_summary(
+  mapping = NULL,
+  data = NULL,
+  geom = "pointrange",
+  position = "identity",
+  ...,
+  fun.data = NULL,
+  fun.y = NULL,
+  fun.ymax = NULL,
+  fun.ymin = NULL,
+  fun.args = list(),
+  na.rm = FALSE,
+  show.legend = NA,
+  inherit.aes = TRUE
+)
 }
 \arguments{
 \item{mapping}{Set of aesthetic mappings created by \code{\link{aes}} or
@@ -35,8 +57,7 @@ plot. You must supply \code{mapping} if there is no plot mapping.}
    the plot data. The return value must be a \code{data.frame.}, and
    will be used as the layer data.}
 
-\item{geom}{Use to override the default connection between
-\code{geom_histogram}/\code{geom_freqpoly} and \code{stat_bin}.}
+\item{geom}{The geometric object to use display the data}
 
 \item{position}{Position adjustment, either as a string, or the result of
 a call to a position adjustment function.}
