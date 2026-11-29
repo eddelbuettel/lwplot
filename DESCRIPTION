@@ -198,6 +198,7 @@ Collate:
     'zxx.r'
     'zzz.r'
 NeedsCompilation: no
+VignetteBuilder: knitr
 Packaged: 2016-02-29 20:47:22 UTC; hadley
 Author: Hadley Wickham [aut],
   Winston Chang [aut],
