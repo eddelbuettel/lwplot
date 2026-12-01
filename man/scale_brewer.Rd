@@ -39,23 +39,18 @@ scale_fill_distiller(
 \item{...}{Other arguments passed on to \code{\link{discrete_scale}}
 to control name, limits, breaks, labels and so forth.}
 
-\item{type}{One of "seq" (sequential), "div" (diverging) or "qual"
-(qualitative)}
+\item{type}{Character string giving the type of brewer palette to draw from.
+Either "seq" (sequential), "div" (diverging) or "qual" (qualitative).}
 
-\item{palette}{If a string, will use that named palette. If a number, will
-index into the list of palettes of appropriate \code{type}}
+\item{palette}{Either the name of the brewer palette, or a number indicating
+which palette to use (sequentially indexed by type).}
 
-\item{direction}{Sets the order of colours in the scale. If 1, the default,
-colours are as output by \code{\link[RColorBrewer:ColorBrewer]{RColorBrewer::brewer.pal()}}. If -1, the
-order of colours is reversed.}
+\item{direction}{The direction of the colour ramp. Can be either 1 (forward)
+or -1 (reverse).}
 
-\item{values}{if colours should not be evenly positioned along the gradient
-this vector gives the position (between 0 and 1) for each colour in the
-\code{colours} vector. See \code{\link[scales:rescale]{rescale()}} for a convenience function
-to map an arbitrary range to between 0 and 1.}
+\item{values}{Positions for the colours in the range [0, 1]. If \code{NULL}, the colours are evenly spaced.}
 
-\item{space}{colour space in which to calculate gradient. Must be "Lab" -
-other values are deprecated.}
+\item{space}{Interpolation space. Only \code{"Lab"} is supported.}
 
 \item{na.value}{Colour to use for missing values}
 
@@ -93,7 +88,7 @@ dsamp <- diamonds[sample(nrow(diamonds), 1000), ]
 d + scale_colour_brewer()
 d + scale_colour_brewer("Diamond\nclarity")
 
-# Select brewer palette to use, see ?scales::brewer_pal for more details
+# Select brewer palette to use
 d + scale_colour_brewer(palette = "Greens")
 d + scale_colour_brewer(palette = "Set1")
 

@@ -1,3 +1,56 @@
+#' Create a colour palette from the ColorBrewer palettes (internal).
+#'
+#' @param type Character string giving the type of brewer palette to draw from.
+#'   Either "seq" (sequential), "div" (diverging) or "qual" (qualitative).
+#' @param palette Either the name of the brewer palette, or a number indicating
+#'   which palette to use (sequentially indexed by type).
+#' @param direction The direction of the colour ramp. Can be either 1 (forward)
+#'   or -1 (reverse).
+#' @return A palette function that, when called with a positive integer (the
+#'   number of colours wanted), returns that many hex colours.
+#' @keywords internal
+brewer_pal <- function(type = "seq", palette = 1, direction = 1) {
+  type <- match.arg(type, c("div", "qual", "seq"))
+  palette <- resolve_brewer_palette(palette, type)
+  pal <- brewer_palettes[[palette]]
+  force(direction)
+  fun <- function(n) {
+    if (n < 3) {
+      warning("minimal value for n is 3, returning requested palette with 3 different levels",
+        call. = FALSE)
+      n <- 3
+    }
+    idx <- round(seq(1, length(pal), length.out = n))
+    pal <- pal[idx]
+    if (direction == -1) pal <- rev(pal)
+    pal
+  }
+  fun
+}
+
+#' @keywords internal
+resolve_brewer_palette <- function(palette, type) {
+  type <- match.arg(type, c("div", "qual", "seq"))
+  if (is.character(palette)) {
+    if (palette %in% names(brewer_palettes)) return(palette)
+    warning("Unknown palette: ", palette, ". Using Greens", call. = FALSE)
+    return("Greens")
+  }
+  seq_palettes <- c("Blues", "BuGn", "BuPu", "GnBu", "Greens", "Greys",
+    "Oranges", "OrRd", "PuBu", "PuBuGn", "PuRd", "Purples", "RdPu", "Reds",
+    "YlGn", "YlGnBu", "YlOrBr", "YlOrRd")
+  div_palettes <- c("BrBG", "PiYG", "PRGn", "PuOr", "RdBu", "RdGy",
+    "RdYlBu", "RdYlGn", "Spectral")
+  qual_palettes <- c("Accent", "Dark2", "Paired", "Pastel1", "Pastel2",
+    "Set1", "Set2", "Set3")
+  palettes <- switch(type, seq = seq_palettes, div = div_palettes, qual = qual_palettes)
+  if (is.numeric(palette) && palette >= 1 && palette <= length(palettes)) {
+    return(palettes[palette])
+  }
+  warning("Unknown palette: ", palette, ". Using Greens", call. = FALSE)
+  "Greens"
+}
+
 #' Sequential, diverging and qualitative colour scales from colorbrewer.org
 #'
 #' ColorBrewer provides sequential, diverging and qualitative colour schemes
@@ -19,10 +72,10 @@
 #'      OrRd, PuBu, PuBuGn, PuRd, Purples, RdPu, Reds, YlGn, YlGnBu, YlOrBr, YlOrRd}
 #' }
 #'
-#' @inheritParams scales::brewer_pal
+#' @inheritParams brewer_pal
 #' @inheritParams scale_colour_hue
 #' @inheritParams scale_colour_gradient
-#' @inheritParams scales::gradient_n_pal
+#' @inheritParams gradient_n_pal
 #' @seealso Other colour scales:
 #'   \code{\link{scale_colour_gradient}},
 #'   \code{\link{scale_colour_grey}},
@@ -38,7 +91,7 @@
 #' d + scale_colour_brewer()
 #' d + scale_colour_brewer("Diamond\nclarity")
 #'
-#' # Select brewer palette to use, see ?scales::brewer_pal for more details
+#' # Select brewer palette to use
 #' d + scale_colour_brewer(palette = "Greens")
 #' d + scale_colour_brewer(palette = "Set1")
 #'
@@ -96,6 +149,6 @@ scale_fill_distiller <- function(..., type = "seq", palette = 1, direction = -1,
 
 # icon.brewer <- function() {
 #   rectGrob(c(0.1, 0.3, 0.5, 0.7, 0.9), width = 0.21,
-#     gp = gpar(fill = RColorBrewer::brewer.pal(5, "PuOr"), col = NA)
+#     gp = gpar(fill = brewer_pal(type = "div", palette = "PuOr")(5), col = NA)
 #   )
 # }

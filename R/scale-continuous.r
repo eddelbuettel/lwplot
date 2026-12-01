@@ -43,19 +43,20 @@
 #' m + scale_y_log10()
 #' m + scale_y_sqrt()
 #' m + scale_y_reverse()
-#' # You can also create your own and supply them to the trans argument.
-#' # See ?scales::trans_new
+#' # You can also create your own transformations by supplying a string to the
+#' # trans argument. Built-in transformations include "identity", "log10",
+#' # "log2", "sqrt", "reverse", "exp", "probit", "date" and "time".
 #'
 #' # You can control the formatting of the labels with the formatter
-#' # argument.  Some common formats are built into the scales package:
+#' # argument. Some common formats can be built with base R:
 #' df <- data.frame(
 #'   x = rnorm(10) * 100000,
 #'   y = seq(0, 1, length.out = 10)
 #' )
 #' p <- ggplot(df, aes(x, y)) + geom_point()
-#' p + scale_y_continuous(labels = scales::percent)
-#' p + scale_y_continuous(labels = scales::dollar)
-#' p + scale_x_continuous(labels = scales::comma)
+#' p + scale_y_continuous(labels = function(x) sprintf("%.1f%%", x * 100))
+#' p + scale_y_continuous(labels = function(x) sprintf("$%g", x))
+#' p + scale_x_continuous(labels = function(x) format(round(x), big.mark = ","))
 #'
 #' # Other shortcut functions
 #' ggplot(movies, aes(rating, votes)) +

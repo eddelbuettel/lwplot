@@ -490,7 +490,6 @@ export(ylim)
 export(zeroGrob)
 import(grid)
 import(gtable)
-import(scales)
 importFrom(data.table,
   melt,
   rbindlist,
@@ -504,5 +503,4 @@ importFrom(plyr,
   as.quoted,
   defaults
 )
-importFrom(scales,alpha)
 importFrom(stats,setNames)

@@ -14,13 +14,13 @@ Range <- ggproto("Range", NULL,
 
 RangeDiscrete <- ggproto("RangeDiscrete", Range,
   train = function(self, x, drop = FALSE) {
-    self$range <- scales::train_discrete(x, self$range, drop)
+    self$range <- train_discrete(x, self$range, drop)
   }
 )
 
 RangeContinuous <- ggproto("RangeContinuous", Range,
   train = function(self, x) {
-    self$range <- scales::train_continuous(x, self$range)
+    self$range <- train_continuous(x, self$range)
   }
 )
 

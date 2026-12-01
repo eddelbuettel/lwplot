@@ -409,7 +409,7 @@ GeomSimplePolygon <- ggproto("GeomPolygon", Geom,
       default.units = "native",
       gp = grid::gpar(
         col = first_row$colour,
-        fill = scales::alpha(first_row$fill, first_row$alpha),
+        fill = alpha(first_row$fill, first_row$alpha),
         lwd = first_row$size * .pt,
         lty = first_row$linetype
       )

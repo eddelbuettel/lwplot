@@ -27,9 +27,9 @@ statistical transformation and will affect the visual appearance of geoms - ther
 no guarantee that straight lines will continue to be straight.
 }
 \details{
-All current transformations only work with continuous values - see
-\code{\link[scales]{trans_new}} for list of transformations, and instructions on
-how to create your own.
+All current transformations only work with continuous values - built-in
+names include "identity", "log10", "log2", "sqrt", "reverse", "exp",
+"probit", "date" and "time" (see \code{as_trans}).
 }
 \examples{
 \donttest{
@@ -79,7 +79,7 @@ ggplot(diamonds, aes(carat, price)) +
   geom_smooth(method = "lm") +
   scale_x_log10() +
   scale_y_log10() +
-  coord_trans(x = scales::exp_trans(10), y = scales::exp_trans(10))
+  coord_trans(x = "exp", y = "exp")
 
 # cf.
 ggplot(diamonds, aes(carat, price)) +

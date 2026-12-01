@@ -61,16 +61,13 @@ Use \code{NA} to refer to the existing minimum or maximum.}
 \item{range}{a numeric vector of length 2 that specifies the minimum and
 maximum size of the plotting symbol after transformation.}
 
-\item{trans}{Either the name of a transformation object, or the
-  object itself. Built-in transformations include "asn", "atanh",
-  "boxcox", "exp", "identity", "log", "log10", "log1p", "log2",
-  "logit", "probability", "probit", "reciprocal", "reverse" and "sqrt".
+\item{trans}{Either the name of a built-in transformation or the name of
+  a transformation object. Built-in transformations include "identity",
+  "log10", "log2", "sqrt", "reverse", "exp", "probit", "date" and "time".
 
-  A transformation object bundles together a transform, it's inverse,
-  and methods for generating breaks and labels. Transformation objects
-  are defined in the scales package, and are called \code{name_trans}, e.g.
-  \code{\link[scales]{boxcox_trans}}. You can create your own
-  transformation with \code{\link[scales]{trans_new}}.}
+  A transformation object bundles together a transform, its inverse,
+  and methods for generating breaks and labels. Transformations are
+  built into this package (see \code{as_trans}).}
 
 \item{guide}{Name of guide object, or object itself.}
 

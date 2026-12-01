@@ -33,17 +33,15 @@ scale_fill_hue(
 \item{...}{Other arguments passed on to \code{\link{discrete_scale}}
 to control name, limits, breaks, labels and so forth.}
 
-\item{h}{range of hues to use, in [0, 360]}
+\item{h}{Range of hues to use in the palette, e.g. \code{c(0, 360)}.}
 
-\item{c}{chroma (intensity of colour), maximum value varies depending on
-combination of hue and luminance.}
+\item{c}{Chroma at which to plot the hues}
 
-\item{l}{luminance (lightness), in [0, 100]}
+\item{l}{Luminance at which to plot the hues}
 
-\item{h.start}{hue to start at}
+\item{h.start}{Shifts the hue range by this amount}
 
-\item{direction}{direction to travel around the colour wheel,
-1 = clockwise, -1 = counter-clockwise}
+\item{direction}{Degrees of colour to use. Can be either 1 (forward) or -1 (reverse).}
 
 \item{na.value}{Colour to use for missing values}
 }

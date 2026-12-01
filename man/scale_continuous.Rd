@@ -93,16 +93,13 @@ discrete variables.}
 
 \item{na.value}{Missing values will be replaced with this value.}
 
-\item{trans}{Either the name of a transformation object, or the
-  object itself. Built-in transformations include "asn", "atanh",
-  "boxcox", "exp", "identity", "log", "log10", "log1p", "log2",
-  "logit", "probability", "probit", "reciprocal", "reverse" and "sqrt".
+\item{trans}{Either the name of a built-in transformation or the name of
+  a transformation object. Built-in transformations include "identity",
+  "log10", "log2", "sqrt", "reverse", "exp", "probit", "date" and "time".
 
-  A transformation object bundles together a transform, it's inverse,
-  and methods for generating breaks and labels. Transformation objects
-  are defined in the scales package, and are called \code{name_trans}, e.g.
-  \code{\link[scales]{boxcox_trans}}. You can create your own
-  transformation with \code{\link[scales]{trans_new}}.}
+  A transformation object bundles together a transform, its inverse,
+  and methods for generating breaks and labels. Transformations are
+  built into this package (see \code{as_trans}).}
 
 \item{...}{Other arguments passed on to \code{scale_(x|y)_continuous}}
 }
@@ -147,19 +144,20 @@ m + scale_x_continuous(breaks = c(2,5,8), labels = expression(Alpha, Beta, Omega
 m + scale_y_log10()
 m + scale_y_sqrt()
 m + scale_y_reverse()
-# You can also create your own and supply them to the trans argument.
-# See ?scales::trans_new
+# You can also create your own transformations by supplying a string to the
+# trans argument. Built-in transformations include "identity", "log10",
+# "log2", "sqrt", "reverse", "exp", "probit", "date" and "time".
 
 # You can control the formatting of the labels with the formatter
-# argument.  Some common formats are built into the scales package:
+# argument. Some common formats can be built with base R:
 df <- data.frame(
   x = rnorm(10) * 100000,
   y = seq(0, 1, length.out = 10)
 )
 p <- ggplot(df, aes(x, y)) + geom_point()
-p + scale_y_continuous(labels = scales::percent)
-p + scale_y_continuous(labels = scales::dollar)
-p + scale_x_continuous(labels = scales::comma)
+p + scale_y_continuous(labels = function(x) sprintf("\%.1f\%\%", x * 100))
+p + scale_y_continuous(labels = function(x) sprintf("$\%g", x))
+p + scale_x_continuous(labels = function(x) format(round(x), big.mark = ","))
 
 # Other shortcut functions
 ggplot(movies, aes(rating, votes)) +

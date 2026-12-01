@@ -4,9 +4,9 @@
 #' statistical transformation and will affect the visual appearance of geoms - there is
 #' no guarantee that straight lines will continue to be straight.
 #'
-#' All current transformations only work with continuous values - see
-#' \code{\link[scales]{trans_new}} for list of transformations, and instructions on
-#' how to create your own.
+#' All current transformations only work with continuous values - built-in
+#' names include "identity", "log10", "log2", "sqrt", "reverse", "exp",
+#' "probit", "date" and "time" (see \code{as_trans}).
 #'
 #' @param x,y transformers for x and y axes
 #' @param xtrans,ytrans Deprecated; use \code{x} and \code{y} instead.
@@ -61,7 +61,7 @@
 #'   geom_smooth(method = "lm") +
 #'   scale_x_log10() +
 #'   scale_y_log10() +
-#'   coord_trans(x = scales::exp_trans(10), y = scales::exp_trans(10))
+#'   coord_trans(x = "exp", y = "exp")
 #'
 #' # cf.
 #' ggplot(diamonds, aes(carat, price)) +
@@ -93,8 +93,8 @@ coord_trans <- function(x = "identity", y = "identity", limx = NULL, limy = NULL
   # Because there are many examples such as
   # > coord_trans(x = "log10", y = "log10")
   # Maybe this is changed.
-  if (is.character(x)) x <- as.trans(x)
-  if (is.character(y)) y <- as.trans(y)
+  if (is.character(x)) x <- as_trans(x)
+  if (is.character(y)) y <- as_trans(y)
 
 
   ggproto(NULL, CoordTrans,

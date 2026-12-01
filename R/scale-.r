@@ -506,16 +506,13 @@ ScaleDiscrete <- ggproto("ScaleDiscrete", Scale,
 #' @param oob Function that handles limits outside of the scale limits
 #'   (out of bounds). The default replaces out of bounds values with NA.
 #' @param na.value Missing values will be replaced with this value.
-#' @param trans Either the name of a transformation object, or the
-#'   object itself. Built-in transformations include "asn", "atanh",
-#'   "boxcox", "exp", "identity", "log", "log10", "log1p", "log2",
-#'   "logit", "probability", "probit", "reciprocal", "reverse" and "sqrt".
+#' @param trans Either the name of a built-in transformation or the name of
+#'   a transformation object. Built-in transformations include "identity",
+#'   "log10", "log2", "sqrt", "reverse", "exp", "probit", "date" and "time".
 #'
-#'   A transformation object bundles together a transform, it's inverse,
-#'   and methods for generating breaks and labels. Transformation objects
-#'   are defined in the scales package, and are called \code{name_trans}, e.g.
-#'   \code{\link[scales]{boxcox_trans}}. You can create your own
-#'   transformation with \code{\link[scales]{trans_new}}.
+#'   A transformation object bundles together a transform, its inverse,
+#'   and methods for generating breaks and labels. Transformations are
+#'   built into this package (see \code{as_trans}).
 #' @param expand A numeric vector of length two giving multiplicative and
 #'   additive expansion constants. These constants ensure that the data is
 #'   placed some distance away from the axes. The defaults are
@@ -536,7 +533,7 @@ continuous_scale <- function(aesthetics, scale_name, palette, name = waiver(),
     guide <- "none"
   }
 
-  trans <- as.trans(trans)
+  trans <- as_trans(trans)
   if (!is.null(limits)) {
     limits <- trans$transform(limits)
   }

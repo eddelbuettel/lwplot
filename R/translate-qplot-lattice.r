@@ -46,8 +46,8 @@
 #'
 #' xyplot(wt ~ mpg | cyl, mtcars, scales = list(log = 2))
 #' qplot(mpg, wt, data = mtcars) +
-#'   scale_x_continuous(trans = scales::log2_trans()) +
-#'   scale_y_continuous(trans = scales::log2_trans())
+#'   scale_x_continuous(trans = "log2") +
+#'   scale_y_continuous(trans = "log2")
 #'
 #' xyplot(wt ~ mpg, mtcars, group = cyl, auto.key = TRUE)
 #' # Map directly to an aesthetic like colour, size, or shape.

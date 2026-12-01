@@ -14,9 +14,9 @@ scale_fill_grey(..., start = 0.2, end = 0.8, na.value = "red")
 \item{...}{Other arguments passed on to \code{\link{discrete_scale}}
 to control name, limits, breaks, labels and so forth.}
 
-\item{start}{grey value at low end of palette}
+\item{start}{Luminance of the low end of the grey ramp}
 
-\item{end}{grey value at high end of palette}
+\item{end}{Luminance of the high end of the grey ramp}
 
 \item{na.value}{Colour to use for missing values}
 }

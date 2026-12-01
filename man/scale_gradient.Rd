@@ -85,25 +85,21 @@ to control name, limits, breaks, labels and so forth.}
 
 \item{low, high}{Colours for low and high ends of the gradient.}
 
-\item{space}{colour space in which to calculate gradient. Must be "Lab" -
-other values are deprecated.}
+\item{space}{Interpolation space. Only \code{"Lab"} is supported.}
 
 \item{na.value}{Colour to use for missing values}
 
 \item{guide}{Type of legend. Use \code{"colourbar"} for continuous
 colour bar, or \code{"legend"} for discrete colour legend.}
 
-\item{mid}{colour for mid point}
+\item{mid}{Colour for the middle of the gradient}
 
 \item{midpoint}{The midpoint (in data value) of the diverging scale.
 Defaults to 0.}
 
 \item{colours, colors}{Vector of colours to use for n-colour gradient.}
 
-\item{values}{if colours should not be evenly positioned along the gradient
-this vector gives the position (between 0 and 1) for each colour in the
-\code{colours} vector. See \code{\link[scales:rescale]{rescale()}} for a convenience function
-to map an arbitrary range to between 0 and 1.}
+\item{values}{Positions for the colours in the range [0, 1]. If \code{NULL}, the colours are evenly spaced.}
 }
 \description{
 \code{scale_*_gradient} creates a two colour gradient (low-high),
@@ -111,11 +107,9 @@ to map an arbitrary range to between 0 and 1.}
 \code{scale_*_gradientn} creats a n-colour gradient.
 }
 \details{
-Default colours are generated with \pkg{munsell} and
-\code{mnsl(c("2.5PB 2/4", "2.5PB 7/10")}. Generally, for continuous
-colour scales you want to keep hue constant, but vary chroma and
-luminance. The \pkg{munsell} package makes this easy to do using the
-Munsell colour system.
+The default colours are a light-to-dark blue gradient. Generally, for
+continuous colour scales you want to keep hue constant, but vary chroma
+and luminance.
 }
 \examples{
 df <- data.frame(
@@ -152,7 +146,7 @@ ggplot(df, aes(x, y)) +
 # seeing them
 }
 \seealso{
-\code{\link[scales]{seq_gradient_pal}} for details on underlying
+\code{seq_gradient_pal} for details on underlying
   palette
 
 Other colour scales:

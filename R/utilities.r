@@ -1,3 +1,8 @@
+#' Change the alpha channel of a colour.
+#'
+#' @param colour Colour string or vector of colours.
+#' @param alpha Alpha value between 0 and 1. If \code{NA}, the alpha channel
+#'   is unchanged (or opaque).
 #' @export
 #' @examples
 #' ggplot(mpg, aes(displ, hwy)) +
@@ -5,7 +10,15 @@
 #'
 #' ggplot(mpg, aes(displ, hwy)) +
 #'   geom_point(colour = alpha("blue", 0.5))
-scales::alpha
+alpha <- function(colour, alpha = NA) {
+  colour <- as.character(colour)
+  n <- length(colour)
+  if (n == 0) return(character())
+  rgb <- grDevices::col2rgb(colour)  # 3 x n
+  alpha <- alpha[rep(seq_along(alpha), length.out = n)]
+  alpha_v <- round(ifelse(is.na(alpha), 1, alpha) * 255)
+  sprintf("#%02X%02X%02X%02X", rgb[1, ], rgb[2, ], rgb[3, ], alpha_v)
+}
 
 "%||%" <- function(a, b) {
   if (!is.null(a)) a else b
@@ -279,3 +292,4 @@ dispatch_args <- function(f, ...) {
   formals(f) <- formals
   f
 }
+

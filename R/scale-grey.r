@@ -2,7 +2,7 @@
 #'
 #' Based on \code{\link{gray.colors}}
 #'
-#' @inheritParams scales::grey_pal
+#' @inheritParams grey_pal
 #' @inheritParams scale_colour_hue
 #' @seealso Other colour scales:
 #'   \code{\link{scale_colour_brewer}},
