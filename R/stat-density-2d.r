@@ -51,8 +51,11 @@ StatDensity2d <- ggproto("StatDensity2d", Stat,
   compute_group = function(data, scales, na.rm = FALSE, h = NULL,
                            contour = TRUE, n = 100, bins = NULL,
                            binwidth = NULL) {
+    if (!requireNamespace("MASS", quietly = TRUE))
+      stop("Please install package 'MASS'.", call. = FALSE)
+
     if (is.null(h)) {
-      h <- c(MASS::bandwidth.nrd(data$x), MASS::bandwidth.nrd(data$y))
+        h <- c(MASS::bandwidth.nrd(data$x), MASS::bandwidth.nrd(data$y))
     }
 
     dens <- MASS::kde2d(

@@ -18,8 +18,8 @@ Description: An implementation of the grammar of graphics in R, building on the
     data to aesthetic attributes. See http://ggplot2.org for more information,
     documentation and examples.
 Depends: R (>= 3.1)
-Imports: grid, MASS, plyr (>= 1.7.1), data.table, stats, tools
-Suggests: covr, ggplot2movies, hexbin, Hmisc, lattice, mapproj, maps, maptools, mgcv, multcomp, nlme, testthat (>= 0.11.0), quantreg, knitr, rpart, rmarkdown, svglite
+Imports: grid, plyr (>= 1.7.1), data.table, stats, tools
+Suggests: covr, ggplot2movies, hexbin, Hmisc, lattice, mapproj, maps, maptools, MASS, mgcv, multcomp, nlme, testthat (>= 0.11.0), quantreg, knitr, rpart, rmarkdown, svglite
 Enhances: sp
 License: GPL-2
 URL: http://ggplot2.org, https://github.com/eddelbuettel/lwplot

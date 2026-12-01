@@ -93,6 +93,8 @@ calculate_ellipse <- function(data, vars, type, level, segments){
     ellipse <- rbind(as.numeric(c(NA, NA)))
   } else {
     if (type == "t") {
+      if (!requireNamespace("MASS", quietly = TRUE))
+        stop("Please install package 'MASS'.", call. = FALSE)
       v <- MASS::cov.trob(data[,vars])
     } else if (type == "norm") {
       v <- stats::cov.wt(data[,vars])
