@@ -16,6 +16,14 @@
   registerS3method("print", "ggplot", env$`print.ggplot`, env)
   registerS3method("plot", "ggplot", env$`plot.ggplot`, env)
   registerS3method("summary", "ggplot", env$`summary.ggplot`, env)
+  # gtable S3 methods (same pattern as ggproto)
+  for (gen in c("dim", "dimnames", "dimnames<-", "cbind", "rbind", "[")) {
+    registerS3method(gen, "gtable", env[[paste0(gen, ".gtable")]], env)
+  }
+  registerS3method("makeContext", "gtable", env$`makeContext.gtable`, env)
+  registerS3method("makeContent", "gtable", env$`makeContent.gtable`, env)
+  registerS3method("widthDetails", "gtable", env$`widthDetails.gtable`, env)
+  registerS3method("heightDetails", "gtable", env$`heightDetails.gtable`, env)
   invisible(NULL)
 }
 .onAttach <- function(...) {
