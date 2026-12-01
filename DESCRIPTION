@@ -1,5 +1,5 @@
 Package: lwplot
-Version: 0.0.2.2
+Version: 0.0.2.3
 Authors@R: c(
     person("Hadley", "Wickham", , "hadley@rstudio.com", "aut"),
     person("Winston", "Chang", , "winston@rstudio.com", "aut"),
@@ -17,11 +17,8 @@ Description: An implementation of the grammar of graphics in R, building on the
     data to aesthetic attributes. See http://ggplot2.org for more information,
     documentation and examples.
 Depends: R (>= 3.1)
-Imports: digest, grid, gtable (>= 0.1.1), MASS, plyr (>= 1.7.1),
-        data.table, scales (>= 0.3.0), stats
-Suggests: covr, ggplot2movies, hexbin, Hmisc, lattice, mapproj, maps,
-        maptools, mgcv, multcomp, nlme, testthat (>= 0.11.0), quantreg,
-        knitr, rpart, rmarkdown, svglite
+Imports: digest, grid, gtable (>= 0.1.1), MASS, plyr (>= 1.7.1), data.table, stats
+Suggests: covr, ggplot2movies, hexbin, Hmisc, lattice, mapproj, maps, maptools, mgcv, multcomp, nlme, testthat (>= 0.11.0), quantreg, knitr, rpart, rmarkdown, svglite
 Enhances: sp
 License: GPL-2
 URL: http://ggplot2.org, https://github.com/eddelbuettel/lwplot
@@ -36,6 +33,8 @@ Collate:
     'aes-linetype-size-shape.r'
     'aes-position.r'
     'utilities.r'
+    'scale-utils.r'
+    'scale-brewer-data.r'
     'aes.r'
     'legend-draw.r'
     'geom-.r'
@@ -199,7 +198,7 @@ Collate:
     'zzz.r'
 NeedsCompilation: no
 VignetteBuilder: knitr
-Packaged: 2016-02-29 20:47:22 UTC; hadley
+Packaged: 2026-11-29 20:44:01 UTC; edd
 Author: Hadley Wickham [aut],
   Winston Chang [aut],
   RStudio [cph],

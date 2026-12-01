@@ -2,3 +2,5 @@
 ^\.Rproj\.user$
 ^local
 .*\.tar\.gz$
+^.github
+^old-README-ggplot2.md
