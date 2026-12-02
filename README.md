@@ -52,6 +52,13 @@ replaced by base R helpers. The package now only depends on base R.  This
 work was made possible thanks to the assistance of both deepseek-v4.1-flash
 and inkling-2-mini.
 
+So now we are at
+
+```
+Depends: R (>= 3.1)
+Imports: grid, stats, tools
+```
+
 To be clear, removing all dependencies was done in part to see if it could in
 fact be done. Keeping selected dependencies may very well keep the code
 easier to maintain and more performant. But this was a useful experiment.
@@ -61,6 +68,10 @@ easier to maintain and more performant. But this was a useful experiment.
 Dirk Eddelbuettel for this.
 
 Hadley Wickham and many collaborators for the underlying ggplot2 2.1.0.
+
+Open-weight models deepseek-v4.1-flash and inkling-2-mini for the (somewhat
+experimental) patches replacing the remaining dependencies to arrive at a
+'base R'-only steady state.
 
 ### License
 
