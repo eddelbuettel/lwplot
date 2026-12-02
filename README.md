@@ -5,12 +5,12 @@
 [![r-universe](https://eddelbuettel.r-universe.dev/badges/lwplot)](https://eddelbuettel.r-universe.dev/lwplot)
 [![Last Commit](https://img.shields.io/github/last-commit/eddelbuettel/lwplot)](https://github.com/eddelbuettel/lwplot)
 
-This is an *experimental* fork of [ggplot2](README-ggplot2.md) which aims to explore if we 
+This is an *experimental* fork of [ggplot2](README-ggplot2.md) which explores if we 
 can make it part of the [tinyverse](http://www.tinyverse.org).
 
 ### What's with the name?
 
-LW can stand for _lighter-weight_ but also Leland Wilkinson of _Grammar of Graphics_ fame.
+LW can stand for _lighter-weight_ but also for Leland Wilkinson of _Grammar of Graphics_ fame.
 
 ### Which Version ?
 
@@ -39,18 +39,17 @@ Imports: digest, grid, gtable (>= 0.1.1), lazyeval, MASS, mgcv, plyr
         viridisLite, withr (>= 2.0.0)
 ```
 
-### Status ?
+### Status
 
 Not bad. After some minimal changes, it passes `R CMD check` as `lwplot`. 
+And following some initial work, `reshape2` was gone. 
 
-And following some initial work, `reshape2` is gone. 
-
-Years later, and with much-appreciated agentic assistance, we have now
-removed `scales`, `gtables`, `digest` and moved `MASS` to Suggests:. And
-finally, `plyr` and `data.table` have also been removed, with its uses
-replaced by base R helpers. The package now only depends on base R.  This
-work was made possible thanks to the assistance of both deepseek-v4.1-flash
-and inkling-2-mini.
+Years later, and with much-appreciated agentic assistance, we have removed
+`scales`, `gtables`, `digest` and moved `MASS` to Suggests:. And finally,
+`plyr` and `data.table` have also been removed, with its uses replaced by
+base R helpers. The package now only depends on base R.  This work was made
+possible thanks to the assistance of both deepseek-v4.1-flash and
+inkling-2-mini.
 
 So now we are at
 
@@ -60,10 +59,13 @@ Imports: grid, stats, tools
 ```
 
 To be clear, removing all dependencies was done in part to see if it could in
-fact be done. Keeping selected dependencies may very well keep the code
-easier to maintain and more performant. But this was a useful experiment.
+fact be done. Keeping selected dependencies may well keep the code easier to
+maintain and more performant. But this was a useful experiment.
 
-### Who ?
+And of course it still passes all tests, and renders _e.g._ all the plots in
+[Getting Started with R](https://github.com/eddelbuettel/gsir-te).
+
+### Who
 
 Dirk Eddelbuettel for this.
 
@@ -77,6 +79,8 @@ experimental) patches replacing the remaining dependencies to arrive at a
 
 GPL-2 as before
 
-### Anything else ?
+### Anything else
 
-Please don't distribute this yet.
+Please don't distribute this yet. It's still experimental. Consider
+[tinyplot](https://github.com/grantmcdermott/tinyplot) as a well crafter _and
+tiny_ alternative plotting engine.
