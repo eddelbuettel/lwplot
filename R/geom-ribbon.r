@@ -91,8 +91,9 @@ GeomRibbon <- ggproto("GeomRibbon", Geom,
     ids <- cumsum(missing_pos) + 1
     ids[missing_pos] <- NA
 
-    positions <- plyr::summarise(data,
-      x = c(x, rev(x)), y = c(ymax, rev(ymin)), id = c(ids, rev(ids)))
+    positions <- ddply(data, character(0), function(df) {
+      data.frame(x = c(df$x, rev(df$x)), y = c(df$ymax, rev(df$ymin)), id = c(ids, rev(ids)))
+    })
     munched <- coord_munch(coord, positions, panel_scales)
 
     ggname("geom_ribbon", polygonGrob(

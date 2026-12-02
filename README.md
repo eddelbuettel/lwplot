@@ -46,8 +46,8 @@ by introducing `data.table`.
 
 Not bad. After some minimal changes, it passes `R CMD check` as `lwplot`. 
 
-And following some initial work, `reshape2` is gone. `plyr` is still in, and 
-removing it will be quite some work.
+And following some initial work, `reshape2` is gone. `plyr` has now also been
+removed, with its uses replaced by base R helpers.
 
 Years later, and with much-appreciated agentic assistance, we have now
 removed `scales` and `gtables`.

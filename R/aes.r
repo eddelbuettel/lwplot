@@ -84,13 +84,11 @@ as.character.uneval <- function(x, ...) {
 }
 
 # Rename American or old-style aesthetics name
-rename_aes <- function(x) {
-  # Convert prefixes to full names
-  full <- match(names(x), .all_aesthetics)
-  names(x)[!is.na(full)] <- .all_aesthetics[full[!is.na(full)]]
-
-  plyr::rename(x, .base_to_ggplot, warn_missing = FALSE)
-}
+  rename_aes = function(x) {
+    full <- match(names(x), .all_aesthetics)
+    names(x)[!is.na(full)] <- .all_aesthetics[full[!is.na(full)]]
+    rename(x, .base_to_ggplot, warn_missing = FALSE)
+  }
 
 # Look up the scale that should be used for a given aesthetic
 aes_to_scale <- function(var) {

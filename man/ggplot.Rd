@@ -59,7 +59,11 @@ is often the case in complex graphics.
 df <- data.frame(gp = factor(rep(letters[1:3], each = 10)),
                  y = rnorm(30))
 # Compute sample mean and standard deviation in each group
-ds <- plyr::ddply(df, "gp", plyr::summarise, mean = mean(y), sd = sd(y))
+ds <- data.frame(
+  gp = levels(df$gp),
+  mean = tapply(df$y, df$gp, mean),
+  sd = tapply(df$y, df$gp, sd)
+)
 
 # Declare the data frame and common aesthetics.
 # The summary data frame ds is used to plot

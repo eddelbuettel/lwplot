@@ -75,7 +75,7 @@ StatQuantile <- ggproto("StatQuantile", Stat,
 
     method <- match.fun(method)
 
-    plyr::ldply(quantiles, quant_pred, data = data, method = method,
+    ldply(quantiles, quant_pred, data = data, method = method,
       formula = formula, weight = weight, grid = grid, method.args = method.args)
   }
 )

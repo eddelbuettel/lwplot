@@ -99,7 +99,7 @@ facet_wrap <- function(facets, nrow = NULL, ncol = NULL, scales = "fixed",
   labeller <- check_labeller(labeller)
 
   facet(
-    facets = as.quoted(facets), free = free, shrink = shrink,
+    facets = as_quoted(facets), free = free, shrink = shrink,
     as.table = as.table, switch = switch,
     drop = drop, ncol = ncol, nrow = nrow,
     labeller = labeller,
@@ -279,7 +279,7 @@ facet_render.wrap <- function(facet, panel, coord, theme, geom_grobs, ...) {
     size <- c(3, 4)
   }
 
-  info <- plyr::ldply(locs, find_pos, layout = layout, size = size)
+  info <- ldply(locs, find_pos, layout = layout, size = size)
   names(info)[1] <- "type"
   info$clip <- ifelse(info$type == "panel", "on", "off")
   info$name <- paste(info$type, info$id, sep = "-")

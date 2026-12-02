@@ -32,7 +32,7 @@ NULL
 #' @rdname fortify-multcomp
 #' @export
 fortify.glht <- function(model, data, ...) {
-  plyr::unrowname(data.frame(
+  unrowname(data.frame(
     lhs = rownames(model$linfct),
     rhs = model$rhs,
     estimate = stats::coef(model),
@@ -47,7 +47,7 @@ fortify.confint.glht <- function(model, data, ...) {
   coef <- model$confint
   colnames(coef) <- tolower(colnames(coef))
 
-  plyr::unrowname(data.frame(
+  unrowname(data.frame(
     lhs = rownames(coef),
     rhs = model$rhs,
     coef,
@@ -63,7 +63,7 @@ fortify.summary.glht <- function(model, data, ...) {
     model$test[c("coefficients", "sigma", "tstat", "pvalues")])
   names(coef) <- c("estimate", "se", "t", "p")
 
-  plyr::unrowname(data.frame(
+  unrowname(data.frame(
     lhs = rownames(coef),
     rhs = model$rhs,
     coef,
@@ -76,7 +76,7 @@ fortify.summary.glht <- function(model, data, ...) {
 #' @rdname fortify-multcomp
 #' @export
 fortify.cld <- function(model, data, ...) {
-  plyr::unrowname(data.frame(
+  unrowname(data.frame(
     lhs = names(model$mcletters$Letters),
     letters = model$mcletters$Letters,
     check.names = FALSE,

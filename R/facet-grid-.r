@@ -121,7 +121,6 @@
 #' mg + facet_grid(vs + am ~ gear, margins = "gear")
 #' mg + facet_grid(vs + am ~ gear, margins = c("gear", "am"))
 #' }
-#' @importFrom plyr as.quoted
 facet_grid <- function(facets, margins = FALSE, scales = "fixed", space = "fixed", shrink = TRUE, labeller = "label_value", as.table = TRUE, switch = NULL, drop = TRUE) {
   scales <- match.arg(scales, c("fixed", "free_x", "free_y", "free"))
   free <- list(
@@ -144,14 +143,14 @@ facet_grid <- function(facets, margins = FALSE, scales = "fixed", space = "fixed
     lhs <- function(x) if (length(x) == 2) NULL else x[-3]
     rhs <- function(x) if (length(x) == 2) x else x[-2]
 
-    rows <- as.quoted(lhs(facets))
+    rows <- as_quoted(lhs(facets))
     rows <- rows[!sapply(rows, identical, as.name("."))]
-    cols <- as.quoted(rhs(facets))
+    cols <- as_quoted(rhs(facets))
     cols <- cols[!sapply(cols, identical, as.name("."))]
   }
   if (is.list(facets)) {
-    rows <- as.quoted(facets[[1]])
-    cols <- as.quoted(facets[[2]])
+    rows <- as_quoted(facets[[1]])
+    cols <- as_quoted(facets[[2]])
   }
   if (length(rows) + length(cols) == 0) {
     stop("Must specify at least one variable to facet by", call. = FALSE)

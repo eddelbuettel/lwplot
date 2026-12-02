@@ -103,7 +103,7 @@ GeomViolin <- ggproto("GeomViolin", Geom,
       params$width %||% (resolution(data$x, FALSE) * 0.9)
 
     # ymin, ymax, xmin, and xmax define the bounding rectangle for each group
-    plyr::ddply(data, "group", transform,
+    ddply(data, "group", transform,
       xmin = x - width / 2,
       xmax = x + width / 2
     )
@@ -118,8 +118,8 @@ GeomViolin <- ggproto("GeomViolin", Geom,
 
     # Make sure it's sorted properly to draw the outline
     newdata <- rbind(
-      plyr::arrange(transform(data, x = xminv), y),
-      plyr::arrange(transform(data, x = xmaxv), -y)
+      arrange(transform(data, x = xminv), y),
+      arrange(transform(data, x = xmaxv), -y)
     )
 
     # Close the polygon: set first and last point the same

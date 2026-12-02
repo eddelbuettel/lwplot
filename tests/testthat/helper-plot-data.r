@@ -1,13 +1,17 @@
 # Transform the data as the coordinate system does
 cdata <- function(plot) {
-  pieces <- ggplot_build(plot)
+  built <- ggplot_build(plot)
 
-  lapply(pieces$data, function(d) {
-    plyr::ddply(d, "PANEL", function(panel_data) {
-      scales <- panel_scales(pieces$panel, panel_data$PANEL[1])
+  lapply(built$data, function(d) {
+    groups <- split(d, d$PANEL)
+    out <- lapply(groups, function(panel_data) {
+      scales <- panel_scales(built$panel, panel_data$PANEL[1])
       details <- plot$coordinates$train(scales)
       plot$coordinates$transform(panel_data, details)
     })
+    out <- do.call(rbind, out)
+    rownames(out) <- NULL
+    out
   })
 }
 

@@ -91,8 +91,8 @@ p2 + facet_grid(vore ~ conservation, labeller = labeller(
 
 # In the following example, we rename the levels to the long form,
 # then apply a wrap labeller to the columns to prevent cropped text
-msleep$conservation2 <- plyr::revalue(msleep$conservation,
-  conservation_status)
+msleep$conservation2 <-
+  unname(conservation_status[as.character(msleep$conservation)])
 
 p2 \%+\% msleep + facet_grid(vore ~ conservation2)
 p2 \%+\% msleep +

@@ -4,12 +4,14 @@ S3method("$",ggproto)
 S3method("$",ggproto_parent)
 S3method("+",gg)
 S3method("[",uneval)
+S3method("[",quoted)
 S3method("[",gtable)
 S3method("[[",ggproto)
 S3method(as.character,uneval)
 S3method(as.list,ggproto)
 S3method(autoplot,default)
 S3method(cbind,gtable)
+S3method(c,quoted)
 S3method(dim,gtable)
 S3method(dimnames,gtable)
 S3method("dimnames<-",gtable)
@@ -91,6 +93,7 @@ S3method(makeContent,gtable)
 S3method(makeContent,labelgrob)
 S3method(makeContext,dotstackGrob)
 S3method(makeContext,gtable)
+S3method(names,quoted)
 S3method(plot,ggplot)
 S3method(predictdf,default)
 S3method(predictdf,glm)
@@ -507,9 +510,5 @@ importFrom(data.table,
 importFrom(grid,
   arrow,
   unit
-)
-importFrom(plyr,
-  as.quoted,
-  defaults
 )
 importFrom(stats,setNames)
