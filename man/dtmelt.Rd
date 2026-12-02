@@ -2,19 +2,34 @@
 % Please edit documentation in R/lwplotAddins.R
 \name{dtmelt}
 \alias{dtmelt}
-\title{Use data.table::melt}
+\title{Melt a data frame}
 \usage{
-dtmelt(df, ...)
+dtmelt(df, id.vars = NULL, measure.vars = NULL,
+  variable.name = "variable", value.name = "value", ...,
+  na.rm = FALSE, variable.factor = TRUE, value.factor = FALSE)
 }
 \arguments{
-\item{df}{a data.frame
-dimension}
+\item{df}{a data.frame}
+
+\item{id.vars}{id variables}
+
+\item{measure.vars}{measured variables}
+
+\item{variable.name}{name for the variable column}
+
+\item{value.name}{name for the value column}
 
 \item{...}{remaining arguments}
+
+\item{na.rm}{remove missing values}
+
+\item{variable.factor}{return the variable column as a factor}
+
+\item{value.factor}{return the value column as a factor}
 }
 \value{
 A melted data.frame
 }
 \description{
-Use data.table::melt
+Melt a data frame
 }

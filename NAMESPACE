@@ -502,11 +502,6 @@ export(ylab)
 export(ylim)
 export(zeroGrob)
 import(grid)
-importFrom(data.table,
-  melt,
-  rbindlist,
-  setDT
-)
 importFrom(grid,
   arrow,
   unit

@@ -1,5 +1,5 @@
 Package: lwplot
-Version: 0.0.2.5
+Version: 0.0.2.5.1
 Date: 2026-12-02
 Authors@R: c(
     person("Hadley", "Wickham", , "hadley@rstudio.com", "aut"),
@@ -18,7 +18,7 @@ Description: An implementation of the grammar of graphics in R, building on the
     to map data to aesthetic attributes. See http://ggplot2.org for more information,
     documentation and examples.
 Depends: R (>= 3.1)
-Imports: grid, data.table, stats, tools
+Imports: grid, stats, tools
 Suggests: covr, ggplot2movies, hexbin, Hmisc, lattice, mapproj, maps,
         maptools, MASS, mgcv, multcomp, nlme, testthat (>= 0.11.0),
         quantreg, knitr, rpart, rmarkdown, svglite
@@ -91,3 +91,4 @@ Date/Publication: 2016-03-01 15:47:24
 Encoding: UTF-8
 Config/roxygen2/version: 8.1.1
 Config/build/clean-inst-doc: FALSE
+Packaged: 2026-12-02 14:50:35 UTC; edd
