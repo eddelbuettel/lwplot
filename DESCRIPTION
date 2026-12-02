@@ -1,5 +1,5 @@
 Package: lwplot
-Version: 0.0.2.5.1
+Version: 0.0.2.6
 Date: 2026-12-02
 Authors@R: c(
     person("Hadley", "Wickham", , "hadley@rstudio.com", "aut"),
@@ -16,7 +16,9 @@ Description: An implementation of the grammar of graphics in R, building on the
     build up a plot step by step from multiple data sources. It also implements
     a sophisticated multidimensional conditioning system and a consistent interface
     to map data to aesthetic attributes. See http://ggplot2.org for more information,
-    documentation and examples.
+    documentation and examples. The only strict dependencies are now on base R:
+    Following earlier work, and with assistance from deepseek-v4.1-flash and
+    inkling-2-mini, all remaining non-base-R dependencies have been replaced.
 Depends: R (>= 3.1)
 Imports: grid, stats, tools
 Suggests: covr, ggplot2movies, hexbin, Hmisc, lattice, mapproj, maps,

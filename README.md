@@ -39,18 +39,22 @@ Imports: digest, grid, gtable (>= 0.1.1), lazyeval, MASS, mgcv, plyr
         viridisLite, withr (>= 2.0.0)
 ```
 
-Maybe we can stay at what 2.1.0 and even remove `plyr` and `reshape2` 
-by introducing `data.table`.
-
 ### Status ?
 
 Not bad. After some minimal changes, it passes `R CMD check` as `lwplot`. 
 
-And following some initial work, `reshape2` is gone. `plyr` has now also been
-removed, with its uses replaced by base R helpers.
+And following some initial work, `reshape2` is gone. 
 
 Years later, and with much-appreciated agentic assistance, we have now
-removed `scales` and `gtables`.
+removed `scales`, `gtables`, `digest` and moved `MASS` to Suggests:. And
+finally, `plyr` and `data.table` have also been removed, with its uses
+replaced by base R helpers. The package now only depends on base R.  This
+work was made possible thanks to the assistance of both deepseek-v4.1-flash
+and inkling-2-mini.
+
+To be clear, removing all dependencies was done in part to see if it could in
+fact be done. Keeping selected dependencies may very well keep the code
+easier to maintain and more performant. But this was a useful experiment.
 
 ### Who ?
 
