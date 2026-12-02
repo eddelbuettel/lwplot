@@ -11,12 +11,11 @@ Title: An Lighter-Weight Implementation of the Grammar of Graphics by
         Leland Wilkinson
 Description: An implementation of the grammar of graphics in R, building on the
     foundation create by 'ggplot2' but being more conservative in the use of
-    dependencies. It combines the
-    advantages of both base and lattice graphics: conditioning and shared axes
-    are handled automatically, and you can still build up a plot step by step
-    from multiple data sources. It also implements a sophisticated
-    multidimensional conditioning system and a consistent interface to map
-    data to aesthetic attributes. See http://ggplot2.org for more information,
+    dependencies. It combines the advantages of both base and lattice graphics:
+    conditioning and shared axes are handled automatically, and you can still
+    build up a plot step by step from multiple data sources. It also implements
+    a sophisticated multidimensional conditioning system and a consistent interface
+    to map data to aesthetic attributes. See http://ggplot2.org for more information,
     documentation and examples.
 Depends: R (>= 3.1)
 Imports: grid, data.table, stats, tools
@@ -92,4 +91,3 @@ Date/Publication: 2016-03-01 15:47:24
 Encoding: UTF-8
 Config/roxygen2/version: 8.1.1
 Config/build/clean-inst-doc: FALSE
-Packaged: 2026-12-02 14:12:44 UTC; edd
