@@ -82,5 +82,5 @@ GPL-2 as before
 ### Anything else
 
 Please don't distribute this yet. It's still experimental. Consider
-[tinyplot](https://github.com/grantmcdermott/tinyplot) as a well crafter _and
+[tinyplot](https://github.com/grantmcdermott/tinyplot) as a well crafted _and
 tiny_ alternative plotting engine.
