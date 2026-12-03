@@ -2,6 +2,8 @@
 library(tinytest)
 library(lwplot)
 
+if (!requireNamespace("sp", quietly=TRUE)) exit_file("No 'sp' package")
+
 library(sp)
 
 # test_that("Spatial polygons have correct ordering", {
