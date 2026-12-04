@@ -72,10 +72,7 @@ stat_summary_2d <- function(mapping = NULL, data = NULL,
 #' @export
 #' @rdname stat_summary_2d
 #' @usage NULL
-stat_summary2d <- function(...) {
-  message("Please use stat_summary_2d() instead")
-  stat_summary_2d(...)
-}
+stat_summary2d <- stat_summary_2d
 
 #' @rdname ggplot2-ggproto
 #' @format NULL

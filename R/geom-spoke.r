@@ -42,10 +42,7 @@ geom_spoke <- function(mapping = NULL, data = NULL,
 #' @export
 #' @rdname geom_spoke
 #' @usage NULL
-stat_spoke <- function(...) {
-  message("stat_spoke is deprecated, please use geom_spoke")
-  geom_spoke(...)
-}
+stat_spoke <- geom_spoke
 
 #' @rdname ggplot2-ggproto
 #' @format NULL
