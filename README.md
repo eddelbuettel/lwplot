@@ -42,15 +42,17 @@ Imports: digest, grid, gtable (>= 0.1.1), lazyeval, MASS, mgcv, plyr
 
 ### Status
 
-Not bad. After some minimal changes, it passes `R CMD check` as `lwplot`. 
-And following some initial work, `reshape2` was gone. 
+Excellent, glad you asked. 
 
-Years later, and with much-appreciated agentic assistance, we have removed
-`scales`, `gtables`, `digest` and moved `MASS` to Suggests:. And finally,
-`plyr` and `data.table` have also been removed, with its uses replaced by
-base R helpers. The package now only depends on base R.  This work was made
-possible thanks to the assistance of both deepseek-v4.1-flash and
-inkling-2-mini.
+After some minimal initial changes, it passed `R CMD check` as `lwplot`.  And
+following some initial work, `reshape2` was gone. Years later, and with
+much-appreciated agentic assistance, we have removed `scales`, `gtables`,
+`digest`, moved `MASS` to Suggests:, and, finally, `plyr` and `data.table`
+have also been removed, with its uses replaced by base R helpers. Use of
+`testthat` has been replaced by `tinytest`.
+
+The package now only depends on base R.  This work was made possible thanks
+to the assistance of both deepseek-v4.1-flash, inkling-2-mini, and kiwi-k3.1.
 
 So now we are at
 
@@ -68,7 +70,7 @@ And of course it still passes all tests, and renders _e.g._ all the plots in
 
 ### Who
 
-Dirk Eddelbuettel for this.
+Dirk Eddelbuettel for this repo.
 
 Hadley Wickham and many collaborators for the underlying ggplot2 2.1.0.
 
