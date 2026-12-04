@@ -71,9 +71,9 @@ Dirk Eddelbuettel for this.
 
 Hadley Wickham and many collaborators for the underlying ggplot2 2.1.0.
 
-Open-weight models deepseek-v4.1-flash and inkling-2-mini for the (somewhat
-experimental) patches replacing the remaining dependencies to arrive at a
-'base R'-only steady state.
+Open-weight models deepseek-v4.1-flash, inkling-2-mini, and kiwi-k3.1 for the
+(somewhat experimental) patches replacing the remaining dependencies to
+arrive at a 'base R'-only steady state.
 
 ### License
 
