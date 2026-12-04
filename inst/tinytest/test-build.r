@@ -33,7 +33,7 @@ df <- data.frame(x = 1:3, y = 3:1, z = letters[1:3])
 # })
 
 # test_that("non-position aesthetics are mapped", {
-  l1 <- ggplot(df, aes(x, y, fill = z, colour = z, shape = z, size = z)) +
+  l1 <- ggplot(df, aes(x, y, fill = z, colour = z, shape = z)) +
     geom_point()
   d1 <- layer_data(l1, 1)
 

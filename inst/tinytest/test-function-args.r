@@ -56,7 +56,7 @@ filter_args <- function(x) {
   # the args have the same default values.
   lapply(stat_fun_names, function(stat_fun_name) {
     stat_fun         <- ggplot2_ns[[stat_fun_name]]
-    calculate        <- stat_fun()$stat$compute
+    calculate        <- stat_fun()$stat$compute_panel
     calculate_groups <- stat_fun()$stat$compute_group
 
     fun_args <- formals(stat_fun)
