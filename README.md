@@ -3,6 +3,7 @@
 [![CI](https://github.com/eddelbuettel/lwplot/workflows/ci/badge.svg)](https://github.com/eddelbuettel/lwplot/actions?query=workflow%3Aci)
 [![License](https://img.shields.io/badge/license-GPL%20%28%3E=%202%29-brightgreen.svg?style=flat)](https://www.r-project.org/Licenses/GPL-2) 
 [![r-universe](https://eddelbuettel.r-universe.dev/badges/lwplot)](https://eddelbuettel.r-universe.dev/lwplot)
+[![Coverage](https://codecov.io/github/eddelbuettel/lwplot/graph/badge.svg?token=3Y2L248303)](https://codecov.io/github/eddelbuettel/lwplot)
 [![Last Commit](https://img.shields.io/github/last-commit/eddelbuettel/lwplot)](https://github.com/eddelbuettel/lwplot)
 
 This is an *experimental* fork of [ggplot2](README-ggplot2.md) which explores if we 
