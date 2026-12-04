@@ -1,0 +1,48 @@
+#!/usr/bin/Rscript
+library(tinytest)
+library(lwplot)
+
+palette <- lwplot:::brewer_pal(type = "qual", palette = "Set1")
+expect_identical(palette(3), c("#E41A1C", "#FF7F00", "#999999"))
+expect_identical(length(palette(5)), 5L)
+reverse_palette <- lwplot:::brewer_pal(type = "qual", palette = "Set1", direction = -1)
+expect_identical(reverse_palette(5), rev(palette(5)))
+expect_warning(short_palette <- palette(2), "minimal value for n is 3")
+expect_identical(short_palette, palette(3))
+
+expect_identical(lwplot:::resolve_brewer_palette(1, "seq"), "Blues")
+expect_identical(lwplot:::resolve_brewer_palette(1, "div"), "BrBG")
+expect_identical(lwplot:::resolve_brewer_palette(1, "qual"), "Accent")
+expect_identical(lwplot:::resolve_brewer_palette("Set1", "qual"), "Set1")
+expect_warning(bad_name <- lwplot:::resolve_brewer_palette("missing", "qual"), "Unknown palette")
+expect_identical(bad_name, "Greens")
+expect_warning(bad_number <- lwplot:::resolve_brewer_palette(99, "seq"), "Unknown palette")
+expect_identical(bad_number, "Greens")
+
+colour <- scale_colour_brewer(type = "qual", palette = "Set1")
+expect_true(inherits(colour, "ScaleDiscrete"))
+expect_identical(colour$aesthetics, "colour")
+expect_identical(colour$palette(3), palette(3))
+colour$train(factor(c("a", "b", "c")))
+expect_identical(colour$map(factor(c("a", "b", "c"))), palette(3))
+
+fill <- scale_fill_brewer(type = "qual", palette = "Set1", direction = -1)
+expect_true(inherits(fill, "ScaleDiscrete"))
+expect_identical(fill$aesthetics, "fill")
+expect_identical(fill$palette(3), rev(palette(3)))
+
+colour_distiller <- scale_colour_distiller(palette = "Greens", direction = 1)
+expect_true(inherits(colour_distiller, "ScaleContinuous"))
+expect_identical(colour_distiller$aesthetics, "colour")
+green_palette <- lwplot:::brewer_pal(palette = "Greens")(6)
+expect_identical(colour_distiller$palette(c(0, 1)), green_palette[c(1, 6)])
+
+fill_distiller <- scale_fill_distiller(palette = "Greens", direction = 1)
+expect_true(inherits(fill_distiller, "ScaleContinuous"))
+expect_identical(fill_distiller$aesthetics, "fill")
+expect_identical(fill_distiller$palette(c(0, 1)), green_palette[c(1, 6)])
+
+expect_warning(qual_colour <- scale_colour_distiller(type = "qual"), "Using a discrete colour palette")
+expect_warning(qual_fill <- scale_fill_distiller(type = "qual"), "Using a discrete colour palette")
+expect_true(inherits(qual_colour, "ScaleContinuous"))
+expect_true(inherits(qual_fill, "ScaleContinuous"))
