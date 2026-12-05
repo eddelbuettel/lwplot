@@ -43,7 +43,7 @@
 #' @export
 #' @examples
 #' d <- ggplot(mtcars, aes(cyl, mpg)) + geom_point()
-#' d + stat_summary(fun.data = "mean_cl_boot", colour = "red", size = 2)
+#' d + stat_summary(fun.data = "mean_se", colour = "red", size = 2)
 #'
 #' # You can supply individual functions to summarise the value at
 #' # each x:
@@ -68,24 +68,22 @@
 #' # Instead use coord_cartesian
 #' p + coord_cartesian(ylim = c(15, 30))
 #'
-#' # A set of useful summary functions is provided from the Hmisc package:
+#' # The included mean_se function computes means and standard errors:
 #' stat_sum_df <- function(fun, geom="crossbar", ...) {
 #'   stat_summary(fun.data=fun, colour="red", geom=geom, width=0.2, ...)
 #' }
 #' d <- ggplot(mtcars, aes(cyl, mpg)) + geom_point()
 #' # The crossbar geom needs grouping to be specified when used with
 #' # a continuous x axis.
-#' d + stat_sum_df("mean_cl_boot", mapping = aes(group = cyl))
-#' d + stat_sum_df("mean_sdl", mapping = aes(group = cyl))
-#' d + stat_sum_df("mean_sdl", fun.args = list(mult = 1), mapping = aes(group = cyl))
-#' d + stat_sum_df("median_hilow", mapping = aes(group = cyl))
+#' d + stat_sum_df("mean_se", mapping = aes(group = cyl))
+#' d + stat_sum_df("mean_se", fun.args = list(mult = 2), mapping = aes(group = cyl))
 #'
 #' # An example with highly skewed distributions:
 #' if (require("ggplot2movies")) {
 #' set.seed(596)
 #' mov <- movies[sample(nrow(movies), 1000), ]
 #'  m2 <- ggplot(mov, aes(x= factor(round(rating)), y=votes)) + geom_point()
-#'  m2 <- m2 + stat_summary(fun.data = "mean_cl_boot", geom = "crossbar",
+#'  m2 <- m2 + stat_summary(fun.data = "mean_se", geom = "crossbar",
 #'                          colour = "red", width = 0.3) + xlab("rating")
 #' m2
 #' # Notice how the overplotting skews off visual perception of the mean
@@ -169,48 +167,6 @@ summarise_by_x <- function(data, summary, ...) {
 
   merge(summary, unique, by = c("x", "group"), sort = FALSE)
 }
-
-#' Wrap up a selection of summary functions from Hmisc to make it easy to use
-#' with \code{\link{stat_summary}}.
-#'
-#' See the Hmisc documentation for details of their options.
-#'
-#' @param x a numeric vector
-#' @param ... other arguments passed on to the respective Hmisc function.
-#' @seealso \code{\link[Hmisc]{smean.cl.boot}},
-#'   \code{\link[Hmisc]{smean.cl.normal}}, \code{\link[Hmisc]{smean.sdl}},
-#'    \code{\link[Hmisc]{smedian.hilow}}
-#' @name hmisc
-NULL
-
-wrap_hmisc <- function(fun) {
-
-  function(x, ...) {
-    if (!requireNamespace("Hmisc", quietly = TRUE))
-      stop("Hmisc package required for this function", call. = FALSE)
-
-    fun <- getExportedValue("Hmisc", fun)
-    result <- do.call(fun, list(x = quote(x), ...))
-
-    rename(
-      data.frame(t(result)),
-      c(Median = "y", Mean = "y", Lower = "ymin", Upper = "ymax"),
-      warn_missing = FALSE
-    )
-  }
-}
-#' @export
-#' @rdname hmisc
-mean_cl_boot <- wrap_hmisc("smean.cl.boot")
-#' @export
-#' @rdname hmisc
-mean_cl_normal <- wrap_hmisc("smean.cl.normal")
-#' @export
-#' @rdname hmisc
-mean_sdl <- wrap_hmisc("smean.sdl")
-#' @export
-#' @rdname hmisc
-median_hilow <- wrap_hmisc("smedian.hilow")
 
 #' Calculate mean and standard errors on either side.
 #'

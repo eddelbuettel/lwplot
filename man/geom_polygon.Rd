@@ -56,7 +56,7 @@ a warning.  If \code{TRUE} silently removes missing values.}
 \item{inherit.aes}{If \code{FALSE}, overrides the default aesthetics,
 rather than combining with them. This is most useful for helper functions
 that define both data and aesthetics and shouldn't inherit behaviour from
-the default plot specification, e.g. \code{\link{borders}}.}
+the default plot specification, e.g. \code{\link{expand_limits}}.}
 }
 \description{
 Polygon, a filled path.
@@ -103,7 +103,7 @@ stream <- data.frame(
 p + geom_line(data = stream, colour="grey30", size = 5)
 
 # And if the positions are in longitude and latitude, you can use
-# coord_map to produce different map projections.
+# coord_quickmap to approximate the map projection.
 }
 \seealso{
 \code{\link{geom_path}} for an unfilled polygon,

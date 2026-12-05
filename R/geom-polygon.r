@@ -46,7 +46,7 @@
 #' p + geom_line(data = stream, colour="grey30", size = 5)
 #'
 #' # And if the positions are in longitude and latitude, you can use
-#' # coord_map to produce different map projections.
+#' # coord_quickmap to approximate the map projection.
 geom_polygon <- function(mapping = NULL, data = NULL,
                          stat = "identity", position = "identity",
                          ...,

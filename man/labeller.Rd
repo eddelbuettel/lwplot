@@ -51,7 +51,7 @@ applied to the columns of the data frame of labels. The data frame
 is then processed with the function specified in the
 \code{.default} argument. This is intended to be used with
 functions taking a character vector such as
-\code{\link[Hmisc]{capitalize}}.
+\code{\link{toupper}}.
 }
 \examples{
 \donttest{

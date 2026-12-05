@@ -334,7 +334,7 @@ as_labeller <- function(x, default = label_value, multi_line = TRUE) {
 #' is then processed with the function specified in the
 #' \code{.default} argument. This is intended to be used with
 #' functions taking a character vector such as
-#' \code{\link[Hmisc]{capitalize}}.
+#' \code{\link{toupper}}.
 #'
 #' @param ... Named arguments of the form \code{variable =
 #'   labeller}. Each labeller is passed to \code{\link{as_labeller}()}

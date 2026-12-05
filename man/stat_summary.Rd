@@ -86,7 +86,7 @@ a warning.  If \code{TRUE} silently removes missing values.}
 \item{inherit.aes}{If \code{FALSE}, overrides the default aesthetics,
 rather than combining with them. This is most useful for helper functions
 that define both data and aesthetics and shouldn't inherit behaviour from
-the default plot specification, e.g. \code{\link{borders}}.}
+the default plot specification, e.g. \code{\link{expand_limits}}.}
 }
 \description{
 \code{stat_summary} operates on unique \code{x}; \code{stat_summary_bin}
@@ -125,7 +125,7 @@ If no aggregation functions are suppled, will default to
 
 \examples{
 d <- ggplot(mtcars, aes(cyl, mpg)) + geom_point()
-d + stat_summary(fun.data = "mean_cl_boot", colour = "red", size = 2)
+d + stat_summary(fun.data = "mean_se", colour = "red", size = 2)
 
 # You can supply individual functions to summarise the value at
 # each x:
@@ -150,24 +150,22 @@ p + ylim(15, 30)
 # Instead use coord_cartesian
 p + coord_cartesian(ylim = c(15, 30))
 
-# A set of useful summary functions is provided from the Hmisc package:
+# The included mean_se function computes means and standard errors:
 stat_sum_df <- function(fun, geom="crossbar", ...) {
   stat_summary(fun.data=fun, colour="red", geom=geom, width=0.2, ...)
 }
 d <- ggplot(mtcars, aes(cyl, mpg)) + geom_point()
 # The crossbar geom needs grouping to be specified when used with
 # a continuous x axis.
-d + stat_sum_df("mean_cl_boot", mapping = aes(group = cyl))
-d + stat_sum_df("mean_sdl", mapping = aes(group = cyl))
-d + stat_sum_df("mean_sdl", fun.args = list(mult = 1), mapping = aes(group = cyl))
-d + stat_sum_df("median_hilow", mapping = aes(group = cyl))
+d + stat_sum_df("mean_se", mapping = aes(group = cyl))
+d + stat_sum_df("mean_se", fun.args = list(mult = 2), mapping = aes(group = cyl))
 
 # An example with highly skewed distributions:
 if (require("ggplot2movies")) {
 set.seed(596)
 mov <- movies[sample(nrow(movies), 1000), ]
  m2 <- ggplot(mov, aes(x= factor(round(rating)), y=votes)) + geom_point()
- m2 <- m2 + stat_summary(fun.data = "mean_cl_boot", geom = "crossbar",
+ m2 <- m2 + stat_summary(fun.data = "mean_se", geom = "crossbar",
                          colour = "red", width = 0.3) + xlab("rating")
 m2
 # Notice how the overplotting skews off visual perception of the mean

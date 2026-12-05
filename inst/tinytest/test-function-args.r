@@ -15,8 +15,8 @@ filter_args <- function(x) {
   # These aren't actually geoms, or need special parameters and can't be tested this way.
   geom_fun_names <- setdiff(
     geom_fun_names,
-    c("geom_aesthetics", "geom_map", "annotation_custom", "annotation_map",
-      "annotation_raster", "annotation_id")
+    c("geom_aesthetics", "annotation_custom", "annotation_raster",
+      "annotation_id")
   )
 
   # For each geom_xxx function and the corresponding GeomXxx$draw and
