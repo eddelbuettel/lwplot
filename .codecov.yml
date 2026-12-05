@@ -1,11 +1,12 @@
-comment: false		# no comment on ci changes
+# no comment on ci changes
+comment: false
 
 coverage:
   status:
     project:
       default:
-        target: 80%	# the (on purpose low) required coverage value
-        threshold: 2%	# the permitted delta in hitting the target
+        target: 80%
+        threshold: 2%
     patch:
       default:
-        target: 0%	# the (on purpose low) required coverage value
+        target: 0%
