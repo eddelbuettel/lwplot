@@ -23,8 +23,7 @@ Depends: R (>= 3.1)
 Imports: grid, stats, tools
 Suggests: covr, ggplot2movies, hexbin, Hmisc, lattice, mapproj, maps,
         maptools, MASS, mgcv, multcomp, nlme, tinytest, quantreg,
-        knitr, rpart, rmarkdown, svglite 
-Enhances: sp
+        knitr, rpart, rmarkdown, sp, svglite 
 License: GPL-2
 URL: http://ggplot2.org, https://github.com/eddelbuettel/lwplot
 BugReports: https://github.com/eddelbuettel/lwplot/issues
