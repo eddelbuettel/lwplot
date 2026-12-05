@@ -71,7 +71,8 @@ And of course it still passes all tests, and renders _e.g._ all the plots in
 We also enabled test coverage reporting, and have already raised test
 coverage from the initial level of just 63.1% of lines of code to 88.6% of lines,
 more than doubling the number of tests from 712 (in ggplot2 2.1.0) to 1580 test
-assertions.
+assertions. After thinning the package by removing the spatial functionality
+and other more borderline features, the number of assertions stands at 1513.
 
 ### Who
 
