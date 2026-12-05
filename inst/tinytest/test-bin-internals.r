@@ -1,0 +1,27 @@
+library(tinytest)
+library(lwplot)
+
+right <- lwplot:::bins(c(0, 1, 2), closed = "right")
+right_output <- capture.output(print(right))
+expect_true(any(right_output == "<Bins>"))
+expect_true(any(right_output == "* [0,1]"))
+expect_true(any(right_output == "* (1,2]"))
+left <- lwplot:::bins(c(0, 1, 2), closed = "left")
+left_output <- capture.output(print(left))
+expect_true(any(left_output == "* [0,1)"))
+expect_true(any(left_output == "* [1,2]"))
+
+expect_error(lwplot:::bin_breaks_width(c(0, 1), width = 0), "must be positive")
+expect_error(lwplot:::bin_breaks_width(c(0, 1), width = 1,
+  center = 0, boundary = 0), "Only one")
+expect_error(lwplot:::bin_breaks_bins(c(0, 1), bins = 0), "at least one bin")
+one_bin <- lwplot:::bin_breaks_bins(c(0, 10), bins = 1)
+expect_identical(one_bin$breaks, c(0, 10))
+expect_identical(one_bin$right_closed, TRUE)
+
+missing <- lwplot:::bin_vector(c(NA_real_, NA_real_), right)
+expect_identical(dim(missing), c(1L, 8L))
+expect_equal(missing$count, 2)
+expect_true(is.na(missing$x))
+expect_true(is.na(missing$xmin))
+expect_true(is.na(missing$xmax))

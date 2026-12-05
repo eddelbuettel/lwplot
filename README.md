@@ -69,8 +69,9 @@ And of course it still passes all tests, and renders _e.g._ all the plots in
 [Getting Started with R](https://github.com/eddelbuettel/gsir-te).
 
 We also enabled test coverage reporting, and have already raised test
-coverage from the initial level of just 63% of lines of code to 83% of lines,
-taking the number of tests from 712 (in ggplot2 2.1.0) to 1292.
+coverage from the initial level of just 63.1% of lines of code to 88.6% of lines,
+more than doubling the number of tests from 712 (in ggplot2 2.1.0) to 1580 test
+assertions.
 
 ### Who
 
