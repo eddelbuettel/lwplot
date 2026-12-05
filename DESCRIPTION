@@ -21,8 +21,8 @@ Description: An implementation of the grammar of graphics in R, building on the
     inkling-2-mini, all remaining non-base-R dependencies have been replaced.
 Depends: R (>= 3.1)
 Imports: grid, stats, tools
-Suggests: covr, ggplot2movies, hexbin, lattice, MASS, mgcv, multcomp,
-        nlme, tinytest, quantreg, knitr, rpart, rmarkdown, svglite
+Suggests: ggplot2movies, hexbin, lattice, MASS, mgcv, multcomp, nlme,
+        tinytest, quantreg, knitr, rpart, rmarkdown, svglite
 License: GPL-2
 URL: http://ggplot2.org, https://github.com/eddelbuettel/lwplot
 BugReports: https://github.com/eddelbuettel/lwplot/issues
