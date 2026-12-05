@@ -1,6 +1,6 @@
 Package: lwplot
-Version: 0.0.2.7
-Date: 2026-12-04
+Version: 0.0.2.8
+Date: 2026-12-05
 Authors@R: c(
     person("Hadley", "Wickham", , "hadley@rstudio.com", "aut"),
     person("Winston", "Chang", , "winston@rstudio.com", "aut"),
