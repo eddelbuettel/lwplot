@@ -1,0 +1,51 @@
+library(tinytest)
+library(lwplot)
+
+nudge <- position_nudge(x = 0.2, y = -0.1)
+expect_true(inherits(nudge, "PositionNudge"))
+expect_identical(nudge$setup_params(data.frame(x = 1, y = 2)), list(x = 0.2, y = -0.1))
+data <- data.frame(x = 1, y = 2, xmin = 0.5, xmax = 1.5,
+  ymin = 1, ymax = 3, xend = 4, yend = 5)
+nudged <- nudge$compute_layer(data, nudge$setup_params(data), NULL)
+expect_equal(nudged$x, 1.2)
+expect_equal(nudged$y, 1.9)
+expect_equal(nudged$xmin, 0.7)
+expect_equal(nudged$xmax, 1.7)
+expect_equal(nudged$ymin, 0.9)
+expect_equal(nudged$ymax, 2.9)
+expect_equal(nudged$xend, 4.2)
+expect_equal(nudged$yend, 4.9)
+
+jitter <- position_jitter(width = 0.1, height = 0.2)
+expect_true(inherits(jitter, "PositionJitter"))
+jitter_data <- data.frame(x = rep(1, 5), y = rep(2, 5))
+expect_identical(jitter$width, 0.1)
+expect_identical(jitter$height, 0.2)
+jitter_params <- list(width = 0.1, height = 0.2)
+set.seed(42)
+jittered <- jitter$compute_layer(jitter_data, jitter_params, NULL)
+expect_false(identical(jittered$x, jitter_data$x))
+expect_false(identical(jittered$y, jitter_data$y))
+
+jitterdodge <- position_jitterdodge(jitter.width = 0.2,
+  jitter.height = 0, dodge.width = 0.75)
+expect_true(inherits(jitterdodge, "PositionJitterdodge"))
+expect_error(jitterdodge$setup_params(data.frame(x = 1, y = 1)),
+  "at least one aesthetic")
+jd_data <- data.frame(x = rep(1, 4), y = 1:4,
+  group = rep(1:2, 2), fill = factor(rep(c("a", "b"), 2)))
+jd_params <- jitterdodge$setup_params(jd_data)
+expect_equal(jd_params$dodge.width, 0.75)
+expect_equal(jd_params$jitter.height, 0)
+expect_true(jd_params$jitter.width > 0)
+jd_params$jitter.width <- 0.05
+set.seed(42)
+jd_out <- jitterdodge$compute_panel(jd_data, jd_params, NULL)
+expect_false(identical(jd_out$x, jd_data$x))
+expect_equal(jd_out$y, jd_data$y)
+
+expect_true(inherits(position_dodge(width = 0.9), "PositionDodge"))
+expect_identical(position_dodge(width = 0.9)$width, 0.9)
+expect_true(inherits(position_fill(), "PositionFill"))
+expect_true(inherits(position_identity(), "PositionIdentity"))
+expect_identical(position_stack(), PositionStack)
