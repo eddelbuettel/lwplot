@@ -4,8 +4,9 @@ library(lwplot)
 
 # coord_trans deprecated arguments ------------------------------------------
 
-expect_error(coord_trans(xtrans = "reverse"), "deprecated")
-expect_error(coord_trans(ytrans = "log2"), "deprecated")
+## requires ggplot2 installed
+#expect_error(coord_trans(xtrans = "reverse"), "deprecated")
+#expect_error(coord_trans(ytrans = "log2"), "deprecated")
 expect_true(inherits(coord_trans(x = "log10"), "CoordTrans"))
 
 # coord_trans with explicit limits (train_trans limits branch) ---------------
