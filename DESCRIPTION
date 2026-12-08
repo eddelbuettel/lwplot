@@ -1,6 +1,6 @@
 Package: lwplot
-Version: 0.0.2.8
-Date: 2026-12-05
+Version: 0.0.2.9
+Date: 2026-12-08
 Authors@R: c(person("Hadley", "Wickham", role = "aut"),
              person("Winston", "Chang", role = "aut"),
              person("RStudio", role = "cph"),
@@ -16,8 +16,8 @@ Description: An implementation of the grammar of graphics in R, building on the
   to map data to aesthetic attributes. See http://ggplot2.org for more information,
   documentation and examples. The only strict dependencies are now on base R:
   Following earlier work, and with assistance from deepseek-v4.1-flash,
-  inkling-2-mini, and kimi-k3.1, all remaining non-base-R dependencies have been
-  replaced.
+  inkling-2-mini, kimi-k3.1, and qwen4-35b-a3b, all remaining non-base-R
+  dependencies have been replaced.
 Depends: R (>= 3.1)
 Imports: grid, stats, tools
 Suggests: ggplot2movies, hexbin, lattice, locfit, MASS, mgcv, multcomp, nlme,

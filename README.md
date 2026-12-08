@@ -69,11 +69,11 @@ And of course it still passes all tests, and renders _e.g._ all the plots in
 [Getting Started with R](https://github.com/eddelbuettel/gsir-te).
 
 We also enabled test coverage reporting, and have raised test coverage from
-the initial level of just 63.1% of lines of code to (currently) 94.4% of
+the initial level of just 63.1% of lines of code to (currently) 98.3% of
 lines, more than doubling the number of tests from 712 (in ggplot2 2.1.0) to
-1580 test assertions. After thinning the package by removing the spatial
-functionality and other more borderline features, yet continuing to add tests
-the number of assertions now stands at 1826.
+now 1955 test assertions as, after thinning the package by removing the
+spatial functionality and other more borderline features, we have been
+continuing to add tests.
 
 ### Who
 
@@ -81,9 +81,9 @@ Dirk Eddelbuettel for this repo.
 
 Hadley Wickham and many collaborators for the underlying ggplot2 2.1.0.
 
-Open-weight models deepseek-v4.1-flash, inkling-2-mini, and kiwi-k3.1 for the
-(somewhat experimental) patches replacing the remaining dependencies to
-arrive at a 'base R'-only steady state.
+Open-weight models deepseek-v4.1-flash, inkling-2-mini, kiwi-k3.1, and
+qwen4-35b-a3b for the (somewhat experimental) patches replacing the remaining
+dependencies to arrive at a 'base R'-only steady state.
 
 ### License
 
