@@ -1,6 +1,6 @@
 Package: lwplot
-Version: 0.0.2.9.1
-Date: 2026-12-08
+Version: 0.0.2.10
+Date: 2026-12-09
 Authors@R: c(person("Hadley", "Wickham", role = "aut"),
              person("Winston", "Chang", role = "aut"),
              person("RStudio", role = "cph"),

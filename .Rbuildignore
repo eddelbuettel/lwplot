@@ -5,3 +5,4 @@
 ^.github
 ^old-README-ggplot2.md
 ^\.codecov\.yml$
+^build$
