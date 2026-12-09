@@ -23,6 +23,23 @@ render(ggplot(mtcars, aes(wt, mpg)) + geom_point() +
 render(ggplot(mtcars, aes(wt, mpg)) + geom_point() +
   facet_grid(am ~ cyl, switch = "both"))
 
+# switching a dimension with no strips warns instead of crashing -------------
+
+expect_warning(render(ggplot(mtcars, aes(wt, mpg)) + geom_point() +
+  facet_grid(. ~ cyl, switch = "y")), "Cannot switch y")
+expect_warning(render(ggplot(mtcars, aes(wt, mpg)) + geom_point() +
+  facet_grid(cyl ~ ., switch = "x")), "Cannot switch x")
+expect_warning(render(ggplot(mtcars, aes(wt, mpg)) + geom_point() +
+  facet_grid(. ~ cyl, switch = "both")), "Cannot switch y")
+expect_warning(render(ggplot(mtcars, aes(wt, mpg)) + geom_point() +
+  facet_grid(cyl ~ ., switch = "both")), "Cannot switch x")
+
+# switching works when the strips for that dimension exist
+render(ggplot(mtcars, aes(wt, mpg)) + geom_point() +
+  facet_grid(. ~ cyl, switch = "x"))
+render(ggplot(mtcars, aes(wt, mpg)) + geom_point() +
+  facet_grid(cyl ~ ., switch = "y"))
+
 expect_error(facet_grid(. ~ .), "Must specify at least one variable")
 
 # empty top strip -> gtable_row_spacer path ---------------------------------------

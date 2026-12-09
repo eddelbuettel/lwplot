@@ -61,7 +61,7 @@ NULL
 #' # you can override them, or supply different aesthetics for each layer
 aes <- function(x, y, ...) {
   aes <- structure(as.list(match.call()[-1]), class = "uneval")
-  rename_aes(aes)
+  rename_aes(name_unnamed_aes(aes))
 }
 #' @export
 print.uneval <- function(x, ...) {
@@ -89,6 +89,17 @@ as.character.uneval <- function(x, ...) {
     names(x)[!is.na(full)] <- .all_aesthetics[full[!is.na(full)]]
     rename(x, .base_to_ggplot, warn_missing = FALSE)
   }
+
+name_unnamed_aes <- function(x) {
+  if (is.null(names(x))) names(x) <- rep("", length(x))
+  unnamed <- names(x) == ""
+  if (any(unnamed)) {
+    names(x)[unnamed] <- vapply(x[unnamed], function(expr) {
+      paste(deparse(expr), collapse = " ")
+    }, character(1))
+  }
+  x
+}
 
 # Look up the scale that should be used for a given aesthetic
 aes_to_scale <- function(var) {
@@ -158,7 +169,7 @@ aes_ <- function(x, y, ...) {
     }
   }
   mapping <- lapply(mapping, as_call)
-  structure(rename_aes(mapping), class = "uneval")
+  structure(rename_aes(name_unnamed_aes(mapping)), class = "uneval")
 }
 
 #' @rdname aes_
@@ -175,7 +186,7 @@ aes_string <- function(x, y, ...) {
       x
     }
   })
-  structure(rename_aes(mapping), class = "uneval")
+  structure(rename_aes(name_unnamed_aes(mapping)), class = "uneval")
 }
 
 #' @export

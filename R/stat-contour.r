@@ -92,22 +92,3 @@ contour_lines <- function(data, breaks, complete = FALSE) {
     group = groups
   )
 }
-
-# 1 = clockwise, -1 = counterclockwise, 0 = 0 area
-# From http://stackoverflow.com/questions/1165647
-# x <- c(5, 6, 4, 1, 1)
-# y <- c(0, 4, 5, 5, 0)
-# poly_dir(x, y)
-poly_dir <- function(x, y) {
-  xdiff <- c(x[-1], x[1]) - x
-  ysum <- c(y[-1], y[1]) + y
-  sign(sum(xdiff * ysum))
-}
-
-# To fix breaks and complete the polygons, we need to add 0-4 corner points.
-#
-# contours <- ddply(contours, "piece", mutate, dir = lwplot:::poly_dir(x, y))
-# ggplot(contours, aes(x, y)) +
-#   geom_path(aes(group = piece, colour = factor(dir)))
-# last_plot() + facet_wrap(~ level)
-

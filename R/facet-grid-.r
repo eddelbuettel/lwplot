@@ -203,12 +203,12 @@ facet_render.grid <- function(facet, panel, coord, theme, geom_grobs, ...) {
   # Check if switch is consistent with grid layout
   switch_x <- !is.null(facet$switch) && facet$switch %in% c("both", "x")
   switch_y <- !is.null(facet$switch) && facet$switch %in% c("both", "y")
-  if (switch_x && length(strips$t) == 0) {
+  if (switch_x && nrow(strips$t$layout) == 0) {
     facet$switch <- if (facet$switch == "both") "y" else NULL
     switch_x <- FALSE
     warning("Cannot switch x axis strips as they do not exist", call. = FALSE)
   }
-  if (switch_y && length(strips$r) == 0) {
+  if (switch_y && nrow(strips$r$layout) == 0) {
     facet$switch <- if (facet$switch == "both") "x" else NULL
     switch_y <- FALSE
     warning("Cannot switch y axis strips as they do not exist", call. = FALSE)

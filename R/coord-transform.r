@@ -80,11 +80,9 @@ coord_trans <- function(x = "identity", y = "identity", limx = NULL, limy = NULL
 {
   if (!missing(xtrans)) {
     gg_dep("1.0.1", "`xtrans` arguments is deprecated; please use `x` instead.")
-    x <- xtrans
   }
   if (!missing(ytrans)) {
     gg_dep("1.0.1", "`ytrans` arguments is deprecated; please use `y` instead.")
-    y <- ytrans
   }
 
   # @kohske

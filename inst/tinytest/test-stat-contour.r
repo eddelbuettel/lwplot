@@ -27,8 +27,3 @@ expect_warning(cl0 <- lwplot:::contour_lines(dfc, breaks = pretty(range(dfc$z), 
 expect_equal(nrow(cl0), 0)
 
 render(ggplot(df3, aes(x = x, y = y, z = z)) + stat_contour())
-
-# poly_dir orientation helper ------------------------------------------------
-
-expect_equal(lwplot:::poly_dir(c(5, 6, 4, 1, 1), c(0, 4, 5, 5, 0)), -1)
-expect_equal(lwplot:::poly_dir(c(1, 1, 4, 6, 5), c(0, 5, 5, 4, 0)), 1)

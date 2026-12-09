@@ -62,3 +62,34 @@ library(lwplot)
   }
   expect_equal(layer_data(f())$x, 10)
 # })
+
+# aes() names unnamed aesthetics beyond x/y -------------------------------
+
+out <- aes(wt, mpg, cyl)
+expect_equal(names(out), c("x", "y", "cyl"))
+expect_equal(out$x, quote(wt))
+expect_equal(out$cyl, quote(cyl))
+
+out <- aes(wt, mpg, col = cyl)
+expect_equal(names(out), c("x", "y", "colour"))
+
+out <- aes(wt, mpg)
+expect_equal(names(out), c("x", "y"))
+
+# unnamed aesthetics are no longer dropped, so stat_contour() finds z
+dfa <- expand.grid(x = 1:3, y = 1:3)
+dfa$z <- as.vector(matrix(c(1, 2, 3, 4, 5, 6, 7, 8, 9), 3, 3))
+built <- ggplot_build(ggplot(dfa, aes(x, y, z)) + stat_contour())
+expect_true(nrow(built$data[[1]]) > 0)
+
+# aes_() and aes_string() name unnamed aesthetics too -----------------------
+
+out <- aes_(quote(wt), quote(mpg), quote(cyl))
+expect_true(all(c("x", "y", "cyl") %in% names(out)))
+expect_equal(length(out), 3L)
+expect_equal(out$cyl, quote(cyl))
+
+out <- aes_string("wt", "mpg", "cyl")
+expect_true(all(c("x", "y", "cyl") %in% names(out)))
+expect_equal(length(out), 3L)
+expect_equal(out$cyl, quote(cyl))
