@@ -122,7 +122,7 @@ scale, and then back-transformed to the response scale.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "smooth")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "smooth")}
 }
 
 \section{Computed variables}{

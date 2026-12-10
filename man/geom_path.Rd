@@ -106,7 +106,7 @@ when changes occur.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "path")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "path")}
 }
 
 \examples{

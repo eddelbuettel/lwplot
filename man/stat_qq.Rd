@@ -83,7 +83,7 @@ Calculation for quantile-quantile plot.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("stat", "qq")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("stat", "qq")}
 }
 
 \section{Computed variables}{

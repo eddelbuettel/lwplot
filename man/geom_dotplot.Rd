@@ -122,7 +122,7 @@ to match the number of dots.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "dotplot")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "dotplot")}
 }
 
 \section{Computed variables}{

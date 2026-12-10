@@ -107,7 +107,7 @@ Various ways of representing a vertical interval defined by \code{x},
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "linerange")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "linerange")}
 }
 
 \examples{

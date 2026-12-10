@@ -84,7 +84,7 @@ see the individual pattern as you move up the stack.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "ribbon")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "ribbon")}
 }
 
 \examples{

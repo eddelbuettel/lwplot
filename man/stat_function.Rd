@@ -74,7 +74,7 @@ Superimpose a function.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("stat", "function")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("stat", "function")}
 }
 
 \section{Computed variables}{

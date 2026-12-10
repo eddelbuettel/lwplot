@@ -103,7 +103,7 @@ the bars and then stretching or squashing to the same height.
 }
 \section{Aesthetics}{
 
-  \Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "bar")}
+  \Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "bar")}
 }
 
 \section{Computed variables}{

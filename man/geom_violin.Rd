@@ -102,7 +102,7 @@ Violin plot.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "violin")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "violin")}
 }
 
 \section{Computed variables}{

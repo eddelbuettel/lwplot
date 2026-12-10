@@ -96,7 +96,7 @@ aggregate.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("stat", "summary")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("stat", "summary")}
 }
 
 \section{Summary functions}{

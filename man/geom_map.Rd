@@ -65,7 +65,7 @@ Does not affect position scales.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "map")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "map")}
 }
 
 \examples{

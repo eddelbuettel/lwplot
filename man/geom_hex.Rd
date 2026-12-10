@@ -84,7 +84,7 @@ Hexagon binning.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "hex")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "hex")}
 }
 
 \examples{

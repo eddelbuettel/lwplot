@@ -68,7 +68,7 @@ Marginal rug plots.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "rug")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "rug")}
 }
 
 \examples{

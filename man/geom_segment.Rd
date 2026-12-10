@@ -100,7 +100,7 @@ the default plot specification, e.g. \code{\link{borders}}.}
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "segment")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "segment")}
 }
 
 \examples{

@@ -64,7 +64,7 @@ A line segment parameterised by location, direction and distance.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "spoke")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "spoke")}
 }
 
 \examples{

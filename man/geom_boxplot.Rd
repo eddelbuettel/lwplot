@@ -120,7 +120,7 @@ See McGill et al. (1978) for more details.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "boxplot")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "boxplot")}
 }
 
 \section{Computed variables}{

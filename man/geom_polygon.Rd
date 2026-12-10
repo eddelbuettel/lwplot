@@ -63,7 +63,7 @@ Polygon, a filled path.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "polygon")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "polygon")}
 }
 
 \examples{

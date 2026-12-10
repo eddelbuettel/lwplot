@@ -96,7 +96,7 @@ with underlying smoothness.
 }
 \section{Aesthetics}{
 
-\Sexpr[results=rd,stage=build]{lwplot:::rd_aesthetics("geom", "density")}
+\Sexpr[results=rd,stage=install]{lwplot:::rd_aesthetics("geom", "density")}
 }
 
 \section{Computed variables}{
