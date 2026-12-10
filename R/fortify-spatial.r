@@ -113,8 +113,9 @@ sfc_parts <- function(g) {
       list(list(part = coords[, c("X", "Y"), drop = FALSE], hole = FALSE))
     },
     "MULTIPOINT" = {
-      lapply(seq_along(g), function(j) {
-        list(part = matrix(g[[j]][1:2], ncol = 2L), hole = FALSE)
+      coords <- sf::st_coordinates(g)
+      lapply(seq_len(nrow(coords)), function(j) {
+        list(part = coords[j, c("X", "Y"), drop = FALSE], hole = FALSE)
       })
     },
     "MULTILINESTRING" = {
@@ -147,14 +148,7 @@ sfc_parts <- function(g) {
       }
       out
     },
-    {
-      coords <- sf::st_coordinates(g)
-      if (nrow(coords) == 0L) {
-        list()
-      } else {
-        list(list(part = coords[, c("X", "Y"), drop = FALSE], hole = FALSE))
-      }
-    }
+    stop("Unsupported geometry type: ", type, call. = FALSE)
   )
 }
 
