@@ -1,16 +1,6 @@
-#' Quick approximate map projection.
-#'
-#' Computes an aspect ratio that approximates the Mercator projection near the
-#' centre of the plotted region. This is faster than projecting every graphical
-#' element and is suitable for regions spanning a few degrees that are not too
-#' close to the poles.
-#'
 #' @inheritParams coord_cartesian
 #' @export
-#' @name coord_quickmap
-#' @examples
-#' df <- data.frame(longitude = c(-74, -73), latitude = c(40, 41))
-#' ggplot(df, aes(longitude, latitude)) + geom_point() + coord_quickmap()
+#' @rdname coord_map
 coord_quickmap <- function(xlim = NULL, ylim = NULL, expand = TRUE) {
   ggproto(NULL, CoordQuickmap,
     limits = list(x = xlim, y = ylim),
