@@ -4,13 +4,16 @@
 \alias{gg_dep}
 \title{Give a deprecation error, warning, or message, depending on version number.}
 \usage{
-gg_dep(version, msg)
+gg_dep(version, msg, cv = utils::packageVersion("lwplot"))
 }
 \arguments{
 \item{version}{The last version of ggplot2 where this function was good
 (in other words, the last version where it was not deprecated).}
 
 \item{msg}{The message to print.}
+
+\item{cv}{The compared-to base version, by default the installed version
+of this package.}
 }
 \description{
 Version numbers have the format <major>.<minor>.<subminor>, like 0.9.2.

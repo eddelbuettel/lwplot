@@ -192,11 +192,12 @@ rescale01 <- function(x) {
 #' @param version The last version of ggplot2 where this function was good
 #'   (in other words, the last version where it was not deprecated).
 #' @param msg The message to print.
+#' @param cv The compared-to base version, by default the installed version
+#' of this package.
 #' @keywords internal
-#' @export
-gg_dep <- function(version, msg) {
+#' @ export
+gg_dep <- function(version, msg, cv = utils::packageVersion("lwplot")) {
   v <- as.package_version(version)
-  cv <- utils::packageVersion("ggplot2")
 
   # If current major number is greater than last-good major number, or if
   #  current minor number is more than 1 greater than last-good minor number,
