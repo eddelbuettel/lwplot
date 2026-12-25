@@ -15,7 +15,8 @@ element_text(
   lineheight = NULL,
   color = NULL,
   margin = NULL,
-  debug = NULL
+  debug = NULL,
+  inherit.blank = NULL
 )
 }
 \arguments{
@@ -44,6 +45,9 @@ side of the text facing towards the center of the plot.}
 \item{debug}{If \code{TRUE}, aids visual debugging by drawing a solid
 rectangle behind the complete text area, and a point where each label
 is anchored.}
+
+\item{inherit.blank}{Should the element inherit from the parent element if the
+parent is \code{element_blank()}?}
 }
 \description{
 Theme element: text.

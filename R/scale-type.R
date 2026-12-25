@@ -19,11 +19,16 @@ find_scale <- function(aes, x, env = parent.frame()) {
 # ggplot2 namespace environment.  This makes it possible to override default
 # scales by setting them in the parent environment.
 find_global <- function(name, env, mode = "any") {
+  nsenv <- asNamespace("lwplot")
   if (exists(name, envir = env, mode = mode)) {
-    return(get(name, envir = env, mode = mode))
+    value <- get(name, envir = env, mode = mode)
+    if (is.function(value) && identical(environmentName(environment(value)), "ggplot2") &&
+        exists(name, envir = nsenv, mode = mode, inherits = FALSE)) {
+      return(get(name, envir = nsenv, mode = mode))
+    }
+    return(value)
   }
 
-  nsenv <- asNamespace("lwplot")
   if (exists(name, envir = nsenv, mode = mode)) {
     return(get(name, envir = nsenv, mode = mode))
   }

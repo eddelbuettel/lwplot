@@ -9,7 +9,9 @@ element_rect(
   colour = NULL,
   size = NULL,
   linetype = NULL,
-  color = NULL
+  color = NULL,
+  linewidth = NULL,
+  inherit.blank = NULL
 )
 }
 \arguments{
@@ -22,6 +24,11 @@ element_rect(
 \item{linetype}{border linetype}
 
 \item{color}{an alias for \code{colour}}
+
+\item{linewidth}{border line width}
+
+\item{inherit.blank}{Should the element inherit from the parent element if the
+parent is \code{element_blank()}?}
 }
 \description{
 Most often used for backgrounds and borders.

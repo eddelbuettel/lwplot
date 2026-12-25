@@ -40,3 +40,5 @@ summary.ggplot <- function(object, ...) {
   }))
 
 }
+
+summary.lwplot <- summary.ggplot

@@ -292,11 +292,15 @@ is.layer <- function(x) inherits(x, "Layer")
 
 find_subclass <- function(super, class) {
   name <- paste0(super, camelize(class, first = TRUE))
-  if (!exists(name)) {
-    stop("No ", tolower(super), " called ", name, ".", call. = FALSE)
+  nsenv <- asNamespace("lwplot")
+  if (exists(name, envir = nsenv, inherits = FALSE)) {
+    obj <- get(name, envir = nsenv, inherits = FALSE)
+  } else {
+    if (!exists(name)) {
+      stop("No ", tolower(super), " called ", name, ".", call. = FALSE)
+    }
+    obj <- get(name)
   }
-
-  obj <- get(name)
   if (!inherits(obj, super)) {
     stop("Found object is not a ", tolower(super), ".", call. = FALSE)
   }

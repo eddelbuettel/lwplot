@@ -152,8 +152,12 @@ ggplot_gtable <- function(data) {
     x = xlabel(panel, plot$labels),
     y = ylabel(panel, plot$labels)
   ))
-  xlabel <- element_render(theme, "axis.title.x", labels$x, expand_y = TRUE)
-  ylabel <- element_render(theme, "axis.title.y", labels$y, expand_x = TRUE)
+  xlabel <- element_render(theme,
+    theme_element_name(theme, c("axis.title.x.bottom", "axis.title.x", "axis.title")),
+    labels$x, expand_y = TRUE)
+  ylabel <- element_render(theme,
+    theme_element_name(theme, c("axis.title.y.left", "axis.title.y", "axis.title")),
+    labels$y, expand_x = TRUE)
 
   # helper function return the position of panels in plot_table
   find_panel <- function(table) {
@@ -256,6 +260,24 @@ ggplot_gtable <- function(data) {
   plot_table <- gtable_add_rows(plot_table, title_height, pos = 0)
   plot_table <- gtable_add_grob(plot_table, title, name = "title",
     t = 1, b = 1, l = min(pans$l), r = max(pans$r), clip = "off")
+
+  if (!is.null(plot$labels$subtitle)) {
+    subtitle <- element_render(theme, "plot.subtitle", plot$labels$subtitle,
+      expand_y = TRUE)
+    subtitle_height <- grobHeight(subtitle)
+    plot_table <- gtable_add_rows(plot_table, subtitle_height, pos = 1)
+    plot_table <- gtable_add_grob(plot_table, subtitle, name = "subtitle",
+      t = 2, b = 2, l = min(pans$l), r = max(pans$r), clip = "off")
+  }
+
+  if (!is.null(plot$labels$caption)) {
+    caption <- element_render(theme, "plot.caption", plot$labels$caption,
+      expand_y = TRUE)
+    caption_height <- grobHeight(caption)
+    plot_table <- gtable_add_rows(plot_table, caption_height, pos = -1)
+    plot_table <- gtable_add_grob(plot_table, caption, name = "caption",
+      t = -1, b = -1, l = min(pans$l), r = max(pans$r), clip = "off")
+  }
 
   # Margins
   plot_table <- gtable_add_rows(plot_table, theme$plot.margin[1], pos = 0)

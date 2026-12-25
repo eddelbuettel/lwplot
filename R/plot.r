@@ -77,6 +77,7 @@
 #'                     colour = 'red', width = 0.4)
 ggplot <- function(data = NULL, mapping = aes(), ...,
                    environment = parent.frame()) {
+  .reload_s3()
   UseMethod("ggplot")
 }
 
@@ -106,7 +107,7 @@ ggplot.data.frame <- function(data, mapping = aes(), ...,
     coordinates = coord_cartesian(),
     facet = facet_null(),
     plot_env = environment
-  ), class = c("gg", "ggplot"))
+  ), class = c("lwplot", "gg", "ggplot"))
 
   p$labels <- make_labels(mapping)
 
@@ -172,3 +173,5 @@ print.ggplot <- function(x, newpage = is.null(vp), vp = NULL, ...) {
 #' @method plot ggplot
 #' @export
 plot.ggplot <- print.ggplot
+print.lwplot <- print.ggplot
+plot.lwplot <- print.ggplot

@@ -62,6 +62,7 @@ is.theme <- function(x) inherits(x, "theme")
 
 #' @export
 print.theme <- function(x, ...) utils::str(x)
+print.lwplot_theme <- print.theme
 
 #' Set theme elements
 #'
@@ -342,6 +343,10 @@ print.theme <- function(x, ...) utils::str(x)
 #' }
 theme <- function(..., complete = FALSE, validate = TRUE) {
   elements <- list(...)
+  elements <- normalize_theme_elements(elements)
+  for (nm in names(elements)) {
+    elements[nm] <- list(normalize_element(elements[[nm]]))
+  }
 
   if (!is.null(elements$axis.ticks.margin)) {
     warning("`axis.ticks.margin` is deprecated. Please set `margin` property ",
@@ -354,14 +359,22 @@ theme <- function(..., complete = FALSE, validate = TRUE) {
     mapply(validate_element, elements, names(elements))
   }
 
-  structure(elements, class = c("theme", "gg"),
+  structure(elements, class = c("lwplot_theme", "theme", "gg"),
             complete = complete, validate = validate)
 }
 
 
 # Combine plot defaults with current theme to get complete theme for a plot
 plot_theme <- function(x) {
-  defaults(x$theme, theme_get())
+  theme <- normalize_theme(x$theme)
+  base_theme <- normalize_theme(theme_get())
+  root_null <- vapply(names(theme), function(nm) {
+    is.null(theme[[nm]]) && !is.null(base_theme[[nm]]) &&
+      is.null(.element_tree[[nm]]$inherit)
+  }, logical(1))
+  root_names <- names(theme)[root_null]
+  theme[root_names] <- base_theme[root_names]
+  defaults(theme, base_theme)
 }
 
 
@@ -371,6 +384,7 @@ plot_theme <- function(x) {
   list(
     get = function() theme,
     set = function(new) {
+      new <- normalize_theme(new)
       missing <- setdiff(names(theme_gray()), names(new))
       if (length(missing) > 0) {
         warning("New theme missing the following elements: ",
@@ -397,6 +411,8 @@ theme_set <- .theme$set
 #' @rdname gg-add
 #' @export
 "%+replace%" <- function(e1, e2) {
+  e1 <- normalize_theme(e1)
+  e2 <- normalize_theme(e2)
   if (!is.theme(e1) || !is.theme(e2)) {
     stop("%+replace% requires two theme objects", call. = FALSE)
   }
@@ -417,6 +433,8 @@ theme_set <- .theme$set
 #' @seealso +.gg
 #'
 add_theme <- function(t1, t2, t2name) {
+  t1 <- normalize_theme(t1)
+  t2 <- normalize_theme(t2)
   if (!is.theme(t2)) {
     stop("Don't know how to add ", t2name, " to a theme object",
       call. = FALSE)
@@ -426,6 +444,7 @@ add_theme <- function(t1, t2, t2name) {
   for (item in names(t2)) {
     x <- t1[[item]]
     y <- t2[[item]]
+    inherit_blank <- element_inherit_blank(y) %||% element_inherit_blank(x)
 
     if (is.null(x) || inherits(x, "element_blank")) {
       # If x is NULL or element_blank, then just assign it y
@@ -435,6 +454,11 @@ add_theme <- function(t1, t2, t2name) {
       # If y is NULL, or a string or numeric vector, or is element_blank, just replace x
       x <- y
     } else {
+      if ((inherits(x, "element_line") || inherits(x, "element_rect")) &&
+          inherits(y, class(x)[1])) {
+        if (!is.null(y$size) && is.null(y$linewidth)) x$linewidth <- NULL
+        if (!is.null(y$linewidth) && is.null(y$size)) x$size <- NULL
+      }
       # If x is not NULL, then copy over the non-NULL properties from y
       # Get logical vector of non-NULL properties in y
       idx <- !vapply(y, is.null, logical(1))
@@ -449,6 +473,10 @@ add_theme <- function(t1, t2, t2name) {
     # This is like doing t1[[item]] <- x, except that it preserves NULLs.
     # The other form will simply drop NULL values
     t1[item] <- list(x)
+    if (inherits(x, "element") && !inherits(x, "element_blank") &&
+        !is.null(inherit_blank)) {
+      attr(t1[[item]], "inherit.blank") <- inherit_blank
+    }
   }
 
   # If either theme is complete, then the combined theme is complete
@@ -480,6 +508,8 @@ add_theme <- function(t1, t2, t2name) {
 #   plot$theme. This could be an empty list.
 # @param newtheme a new theme object to add to the existing theme
 update_theme <- function(oldtheme, newtheme) {
+  oldtheme <- normalize_theme(oldtheme)
+  newtheme <- normalize_theme(newtheme)
   # If the newtheme is a complete one, don't bother searching
   # the default theme -- just replace everything with newtheme
   if (attr(newtheme, "complete"))
@@ -489,7 +519,7 @@ update_theme <- function(oldtheme, newtheme) {
   # They will be pulled from the default theme.
   newitems <- !names(newtheme) %in% names(oldtheme)
   newitem_names <- names(newtheme)[newitems]
-  oldtheme[newitem_names] <- theme_get()[newitem_names]
+  oldtheme[newitem_names] <- normalize_theme(theme_get())[newitem_names]
 
   # Update the theme elements with the things from newtheme
   # Turn the 'theme' list into a proper theme object first, and preserve
@@ -525,18 +555,27 @@ update_theme <- function(oldtheme, newtheme) {
 #'
 #' @export
 calc_element <- function(element, theme, verbose = FALSE) {
+  .calc_element(element, theme, verbose, skip_blank = FALSE)
+}
+
+.calc_element <- function(element, theme, verbose = FALSE, skip_blank = FALSE) {
   if (verbose) message(element, " --> ", appendLF = FALSE)
 
+  el_out <- theme[[element]]
   # If this is element_blank, don't inherit anything from parents
-  if (inherits(theme[[element]], "element_blank")) {
-    if (verbose) message("element_blank (no inheritance)")
-    return(theme[[element]])
+  if (inherits(el_out, "element_blank")) {
+    if (skip_blank) {
+      el_out <- NULL
+    } else {
+      if (verbose) message("element_blank (no inheritance)")
+      return(el_out)
+    }
   }
 
   # If the element is defined (and not just inherited), check that
   # it is of the class specified in .element_tree
-  if (!is.null(theme[[element]]) &&
-      !inherits(theme[[element]], .element_tree[[element]]$class)) {
+  if (!is.null(el_out) && !inherits(el_out, .element_tree[[element]]$class) &&
+      !is.rel(el_out)) {
     stop(element, " should have class ", .element_tree[[element]]$class)
   }
 
@@ -546,22 +585,35 @@ calc_element <- function(element, theme, verbose = FALSE) {
   # If no parents, this is a "root" node. Just return this element.
   if (is.null(pnames)) {
     # Check that all the properties of this element are non-NULL
-    nullprops <- vapply(theme[[element]], is.null, logical(1))
-    if (any(nullprops)) {
-      stop("Theme element '", element, "' has NULL property: ",
-        paste(names(nullprops)[nullprops], collapse = ", "))
+    if (is.list(el_out)) {
+      nullprops <- vapply(el_out, is.null, logical(1))
+      if ("size" %in% names(nullprops) && is.null(el_out$size) &&
+          !is.null(el_out$linewidth)) {
+        nullprops["size"] <- FALSE
+      }
+      if ("linewidth" %in% names(nullprops) && is.null(el_out$linewidth) &&
+          !is.null(el_out$size)) {
+        nullprops["linewidth"] <- FALSE
+      }
+      if (any(nullprops)) {
+        stop("Theme element '", element, "' has NULL property: ",
+          paste(names(nullprops)[nullprops], collapse = ", "))
+      }
     }
 
     if (verbose) message("nothing (top level)")
-    return(theme[[element]])
+    return(el_out)
   }
 
   # Calculate the parent objects' inheritance
   if (verbose) message(paste(pnames, collapse = ", "))
-  parents <- lapply(pnames, calc_element, theme, verbose)
+  child_skip <- skip_blank ||
+    (inherits(el_out, "element") && isFALSE(element_inherit_blank(el_out)))
+  parents <- lapply(pnames, .calc_element, theme, verbose,
+    skip_blank = child_skip)
 
   # Combine the properties of this element with all parents
-  Reduce(combine_elements, parents, theme[[element]])
+  Reduce(combine_elements, parents, el_out)
 }
 
 
@@ -575,15 +627,45 @@ combine_elements <- function(e1, e2) {
   if (is.null(e2))  return(e1)
 
   # If e1 is NULL, or if e2 is element_blank, inherit everything from e2
-  if (is.null(e1) || inherits(e2, "element_blank"))  return(e2)
+  if (is.null(e1)) return(e2)
+  if (inherits(e2, "element_blank")) {
+    if (inherits(e1, "element") && isFALSE(element_inherit_blank(e1))) return(e1)
+    return(e2)
+  }
+  if (inherits(e1, "element_blank")) return(e1)
 
-  # If e1 has any NULL properties, inherit them from e2
-  n <- vapply(e1[names(e2)], is.null, logical(1))
-  e1[n] <- e2[n]
+  if (!inherits(e1, "element") || !inherits(e2, "element")) {
+    if (is.rel(e1)) {
+      if (is.rel(e2)) return(rel(unclass(e1) * unclass(e2)))
+      return(e2 * unclass(e1))
+    }
+    return(e1)
+  }
+
+  size_set <- !is.null(e1$size)
+  linewidth_set <- !is.null(e1$linewidth)
+
+  properties <- unique(c(names(e1), names(e2)))
+  for (property in properties) {
+    if (!is.null(e1[[property]]) || is.null(e2[[property]])) next
+    if (property == "linewidth" && size_set && !linewidth_set) next
+    if (property == "size" && linewidth_set && !size_set) next
+    e1[property] <- e2[property]
+  }
+
+  if (size_set && !linewidth_set &&
+      (inherits(e1, "element_line") || inherits(e1, "element_rect"))) {
+    e1$linewidth <- NULL
+  }
 
   # Calculate relative sizes
   if (is.rel(e1$size)) {
-    e1$size <- e2$size * unclass(e1$size)
+    parent_size <- e2$size %||% e2$linewidth
+    if (!is.null(parent_size)) e1$size <- parent_size * unclass(e1$size)
+  }
+  if (is.rel(e1$linewidth)) {
+    parent_width <- e2$linewidth %||% e2$size
+    if (!is.null(parent_width)) e1$linewidth <- parent_width * unclass(e1$linewidth)
   }
 
   e1

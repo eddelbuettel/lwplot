@@ -9,7 +9,9 @@ element_line(
   size = NULL,
   linetype = NULL,
   lineend = NULL,
-  color = NULL
+  color = NULL,
+  linewidth = NULL,
+  inherit.blank = NULL
 )
 }
 \arguments{
@@ -22,6 +24,11 @@ element_line(
 \item{lineend}{line end}
 
 \item{color}{an alias for \code{colour}}
+
+\item{linewidth}{line width}
+
+\item{inherit.blank}{Should the element inherit from the parent element if the
+parent is \code{element_blank()}?}
 }
 \description{
 Theme element: line.
