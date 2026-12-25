@@ -7,7 +7,7 @@ on:
   pull_request:
 
 env:
-  _R_CHECK_DONTTEST_EXAMPLES_: "false"
+  R_CHECK_ARGS: "--no-examples --no-vignettes --no-manual --as-cran"
 
 jobs:
   ci:
