@@ -6,9 +6,6 @@ on:
   push:
   pull_request:
 
-env:
-  R_CHECK_ARGS: "--no-examples --no-vignettes --no-manual --as-cran"
-
 jobs:
   ci:
     strategy:
