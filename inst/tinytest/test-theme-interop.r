@@ -166,6 +166,18 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 }
 
 if (requireNamespace("tinythemes", quietly = TRUE)) {
+  open_theme_test_device <- function() {
+    cairo_available <- isTRUE(capabilities("cairo")) &&
+      exists("cairo_pdf", envir = asNamespace("grDevices"), inherits = FALSE)
+    if (cairo_available) {
+      grDevices::cairo_pdf(nullfile())
+    } else {
+      grDevices::pdf(nullfile())
+    }
+    invisible(cairo_available)
+  }
+  cairo_available <- open_theme_test_device()
+  on.exit(grDevices::dev.off(), add = TRUE)
   tiny <- tinythemes::theme_ipsum_rc()
   tiny_normalized <- lwplot:::normalize_theme(tiny)
   expect_inherits(tiny_normalized, "lwplot_theme")
@@ -188,4 +200,8 @@ if (requireNamespace("tinythemes", quietly = TRUE)) {
     lwplot::geom_point() + lwplot::as_lwplot_theme(tiny)
   colour_rendered <- lwplot::ggplot_gtable(lwplot::ggplot_build(colour_plot))
   expect_inherits(colour_rendered, "gtable")
+  if (cairo_available) {
+    expect_silent(grid::grid.draw(rendered))
+    expect_silent(grid::grid.draw(colour_rendered))
+  }
 }
