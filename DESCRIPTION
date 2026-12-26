@@ -20,7 +20,7 @@ Description: An implementation of the grammar of graphics in R, building on the
   dependencies have been replaced.
 Depends: R (>= 3.1)
 Imports: grid, stats, tools
-Suggests: ggplot2movies, hexbin, lattice, locfit, maps, mapproj, MASS, mgcv, multcomp, nlme, tinytest, quantreg, knitr, rpart, rmarkdown, sf, svglite
+Suggests: ggplot2movies, hexbin, lattice, locfit, maps, mapproj, MASS, mgcv, multcomp, nlme, tinytest, quantreg, rpart, sf, svglite
 License: GPL-2
 URL: http://ggplot2.org, https://github.com/eddelbuettel/lwplot
 BugReports: https://github.com/eddelbuettel/lwplot/issues
@@ -46,7 +46,6 @@ Collate: 'ggproto.r' 'aaa-.r' 'aes-calculated.r' 'aes-colour-fill-alpha.r' 'aes-
                     'translate-qplot-lattice.r' 'utilities-break.r' 'utilities-grid.r' 'gtable.r' 'digest.r' 'utilities-help.r' 'utilities-matrix.r' 'utilities-resolution.r'
                     'utilities-table.r' 'zxx.r' 'zzz.r'
 NeedsCompilation: no
-VignetteBuilder: knitr
 Author: Hadley Wickham [aut],
   Winston Chang [aut],
   RStudio [cph],
