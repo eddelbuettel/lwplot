@@ -60,11 +60,11 @@ NULL
 #' # Aesthetics supplied to ggplot() are used as defaults for every layer
 #' # you can override them, or supply different aesthetics for each layer
 aes <- function(x, y, ...) {
-  aes <- structure(as.list(match.call()[-1]), class = "uneval")
+  aes <- structure(as.list(match.call()[-1]), class = c("lwplot_uneval", "uneval"))
   rename_aes(name_unnamed_aes(aes))
 }
 #' @export
-print.uneval <- function(x, ...) {
+print.lwplot_uneval <- function(x, ...) {
   values <- vapply(x, deparse2, character(1))
   bullets <- paste0("* ", format(names(x)), " -> ", values, "\n")
 
@@ -72,15 +72,25 @@ print.uneval <- function(x, ...) {
 }
 
 #' @export
-str.uneval <- function(object, ...) utils::str(unclass(object), ...)
+str.lwplot_uneval <- function(object, ...) utils::str(unclass(object), ...)
 #' @export
-"[.uneval" <- function(x, i, ...) structure(unclass(x)[i], class = "uneval")
+"[.lwplot_uneval" <- function(x, i, ...) structure(unclass(x)[i], class = c("lwplot_uneval", "uneval"))
 
 #' @export
-as.character.uneval <- function(x, ...) {
+as.character.lwplot_uneval <- function(x, ...) {
   char <- as.character(unclass(x))
   names(char) <- names(x)
   char
+}
+
+normalize_mapping <- function(x) {
+  if (is.null(x) || inherits(x, "lwplot_uneval")) return(x)
+  if (inherits(x, "uneval") || inherits(x, "ggplot2::mapping")) {
+    out <- unclass(x)
+    class(out) <- c("lwplot_uneval", "uneval")
+    return(out)
+  }
+  x
 }
 
 # Rename American or old-style aesthetics name
@@ -169,7 +179,7 @@ aes_ <- function(x, y, ...) {
     }
   }
   mapping <- lapply(mapping, as_call)
-  structure(rename_aes(name_unnamed_aes(mapping)), class = "uneval")
+  structure(rename_aes(name_unnamed_aes(mapping)), class = c("lwplot_uneval", "uneval"))
 }
 
 #' @rdname aes_
@@ -186,7 +196,7 @@ aes_string <- function(x, y, ...) {
       x
     }
   })
-  structure(rename_aes(name_unnamed_aes(mapping)), class = "uneval")
+  structure(rename_aes(name_unnamed_aes(mapping)), class = c("lwplot_uneval", "uneval"))
 }
 
 #' @export
@@ -207,7 +217,7 @@ aes_all <- function(vars) {
 
   structure(
     lapply(vars, as.name),
-    class = "uneval"
+    class = c("lwplot_uneval", "uneval")
   )
 }
 
@@ -240,5 +250,5 @@ aes_auto <- function(data = NULL, ...) {
     aes <- c(aes, args[names(args) != "data"])
   }
 
-  structure(rename_aes(aes), class = "uneval")
+  structure(rename_aes(aes), class = c("lwplot_uneval", "uneval"))
 }

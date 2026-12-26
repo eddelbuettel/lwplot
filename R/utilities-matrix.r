@@ -12,13 +12,15 @@ cunion <- function(a, b) {
 }
 
 # Interleave (or zip) multiple units into one vector
-interleave <- function(...) UseMethod("interleave")
+lwplot_interleave <- function(...) UseMethod("lwplot_interleave")
+
+interleave <- lwplot_interleave
 #' @export
-interleave.unit <- function(...) {
-  do.call("unit.c", do.call("interleave.default", llply(list(...), as.list)))
+lwplot_interleave.unit <- function(...) {
+  do.call("unit.c", do.call("lwplot_interleave.default", llply(list(...), as.list)))
 }
 #' @export
-interleave.default <- function(...) {
+lwplot_interleave.default <- function(...) {
   vectors <- list(...)
 
   # Check lengths

@@ -165,6 +165,11 @@ guide_legend <- function(
 
   ...) {
 
+  .foreign_guide <- foreign_guide_name()
+  if (!is.null(.foreign_guide)) {
+    return(getExportedValue("ggplot2", .foreign_guide)())
+  }
+
   if (!is.null(keywidth) && !is.unit(keywidth)) keywidth <- unit(keywidth, default.unit)
   if (!is.null(keyheight) && !is.unit(keyheight)) keyheight <- unit(keyheight, default.unit)
 
@@ -207,7 +212,7 @@ guide_legend <- function(
 }
 
 #' @export
-guide_train.legend <- function(guide, scale, ...) {
+lwplot_guide_train.legend <- function(guide, scale, ...) {
   breaks <- scale$get_breaks()
   if (length(breaks) == 0 || all(is.na(breaks)))
     return()
@@ -240,7 +245,7 @@ guide_train.legend <- function(guide, scale, ...) {
 }
 
 #' @export
-guide_merge.legend <- function(guide, new_guide, ...) {
+lwplot_guide_merge.legend <- function(guide, new_guide, ...) {
   guide$key <- merge(guide$key, new_guide$key, sort = FALSE)
   guide$override.aes <- c(guide$override.aes, new_guide$override.aes)
   if (any(duplicated(names(guide$override.aes)))) warning("Duplicated override.aes is ignored.")
@@ -249,7 +254,7 @@ guide_merge.legend <- function(guide, new_guide, ...) {
 }
 
 #' @export
-guide_geom.legend <- function(guide, layers, default_mapping, ...) {
+lwplot_guide_geom.legend <- function(guide, layers, default_mapping, ...) {
   # arrange common data for vertical and horizontal guide
   guide$geoms <- llply(layers, function(layer) {
     all <- names(c(layer$mapping, if (layer$inherit.aes) default_mapping, layer$stat$default_aes))
@@ -295,7 +300,7 @@ guide_geom.legend <- function(guide, layers, default_mapping, ...) {
 }
 
 #' @export
-guide_gengrob.legend <- function(guide, theme, ...) {
+lwplot_guide_gengrob.legend <- function(guide, theme, ...) {
 
   # default setting
   label.position <- guide$label.position %||% "right"

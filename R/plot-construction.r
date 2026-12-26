@@ -33,6 +33,13 @@
 #' present in the resulting theme (i.e. NULL).
 #' Thus this operator can be used to overwrite an entire theme.
 #'
+#' Raw `+` operations that combine lwplot and ggplot2 plots, layers, scales,
+#' or themes are not supported. Modern ggplot2/S7 dispatch rejects these with
+#' a `Cannot combine` error; older dispatch may reject them before lwplot can
+#' handle them. Convert themes explicitly with
+#' \code{as_lwplot_theme()} or \code{as_ggplot2_theme()}, and use constructors
+#' from one package for plots and their components.
+#'
 #' @examples
 #' ### Adding objects to a ggplot object
 #' p <- ggplot(mtcars, aes(wt, mpg, colour = disp)) +
@@ -57,10 +64,9 @@
 #'
 #' @param e1 An object of class \code{ggplot} or \code{theme}
 #' @param e2 A component to add to \code{e1}
-#' @export
 #' @seealso \code{\link{theme}}
-#' @method + gg
 #' @rdname gg-add
+#' @keywords internal
 ggplot2_plus_method <- function() {
   if (!isNamespaceLoaded("ggplot2")) return(NULL)
   ns <- asNamespace("ggplot2")
@@ -81,25 +87,41 @@ native_plot <- function(x) {
 
 native_theme <- function(x) is.theme(x) && !is_foreign_theme(x)
 
+foreign_component <- function(x) {
+  inherits(x, "S7_object") || inherits(x, "ggplot2::ggplot") ||
+    (is.ggproto(x) && !inherits(x, "lwplot_ggproto"))
+}
+
+mixed_theme_error <- function() {
+  stop(
+    "Cannot combine lwplot and ggplot2 themes with `+`. Use `as_lwplot_theme()` or `as_ggplot2_theme()` first.",
+    call. = FALSE
+  )
+}
+
+#' @export
+#' @method + lwplot
+#' @rdname gg-add
 "+.lwplot" <- function(e1, e2) {
   .reload_s3()
   e2name <- deparse(substitute(e2))
 
   if (is.theme(e1) && is.theme(e2)) {
-    if (native_theme(e1) || native_theme(e2)) {
-      return(add_theme(normalize_theme(e1), normalize_theme(e2), e2name))
-    }
+    if (native_theme(e1) != native_theme(e2)) mixed_theme_error()
+    return(add_theme(normalize_theme(e1), normalize_theme(e2), e2name))
   } else if (native_plot(e1) && is.theme(e2)) {
-    return(add_ggplot(e1, normalize_theme(e2), e2name))
-  } else if (is.ggplot(e1) && native_theme(e2)) {
-    converted <- as_ggplot2_theme(e2)
-    plus <- ggplot2_plus_method()
-    if (!is.null(converted) && !is.null(plus)) return(plus(e1, converted))
-    stop("Cannot add a native theme to this ggplot2 plot", call. = FALSE)
-  } else if (native_theme(e1)) {
-    return(add_theme(e1, e2, e2name))
-  } else if (native_plot(e1)) {
+    if (!native_theme(e2)) mixed_theme_error()
     return(add_ggplot(e1, e2, e2name))
+  } else if (is.ggplot(e1) && native_theme(e2)) {
+    mixed_theme_error()
+  } else if (native_theme(e1) || native_plot(e1)) {
+    if (foreign_component(e2)) {
+      stop("Cannot combine lwplot and ggplot2 plot components with `+`. Use constructors from one package.", call. = FALSE)
+    }
+    if (native_theme(e1)) return(add_theme(e1, e2, e2name))
+    return(add_ggplot(e1, e2, e2name))
+  } else if (is.ggplot(e1) && is.ggproto(e2) && !foreign_component(e2)) {
+    stop("Cannot combine ggplot2 and lwplot plot components with `+`. Use constructors from one package.", call. = FALSE)
   }
 
   plus <- ggplot2_plus_method()
@@ -107,10 +129,10 @@ native_theme <- function(x) is.theme(x) && !is_foreign_theme(x)
   stop("Don't know how to add ", e2name, " to this object", call. = FALSE)
 }
 
+#' @export
+#' @method + lwplot_theme
+#' @rdname gg-add
 "+.lwplot_theme" <- `+.lwplot`
-"+.theme" <- `+.lwplot`
-"+.ggplot" <- `+.lwplot`
-"+.gg" <- `+.lwplot`
 
 
 #' @rdname gg-add
@@ -135,6 +157,7 @@ add_ggplot <- function(p, object, objectname) {
   } else if (inherits(object, "guides")) {
     p <- update_guides(p, object)
   } else if (inherits(object, "uneval")) {
+      object <- normalize_mapping(object)
       p$mapping <- defaults(object, p$mapping)
 
       labels <- lapply(object, deparse)

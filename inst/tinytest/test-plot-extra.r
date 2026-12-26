@@ -24,7 +24,7 @@ render(p_leg + theme(legend.position = c(0.2, 0.8)))
 b_blank <- ggplot_build(ggplot(mtcars, aes(mpg, wt)))
 expect_equal(nrow(b_blank$data[[1]]), nrow(mtcars))
 
-# print.ggplot with viewport --------------------------------------------------------
+# print.lwplot with viewport --------------------------------------------------------
 
 p_vp <- ggplot(mtcars, aes(mpg, wt)) + geom_point()
 local({

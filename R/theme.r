@@ -10,7 +10,7 @@
 #'
 #'
 #' @param ... named list of theme settings
-#' @seealso \code{\link{\%+replace\%}} and \code{\link{+.gg}}
+#' @seealso \code{\link{\%+replace\%}} and \code{\link{+.lwplot}}
 #' @export
 #' @examples
 #' p <- ggplot(mtcars, aes(mpg, wt)) +
@@ -61,8 +61,12 @@ theme_replace <- function(...) {
 is.theme <- function(x) inherits(x, "theme")
 
 #' @export
-print.theme <- function(x, ...) utils::str(x)
-print.lwplot_theme <- print.theme
+print.lwplot_theme <- function(x, ...) utils::str(x)
+
+#' @export
+str.lwplot_theme <- function(object, ...) {
+  utils::str(unclass(object), ...)
+}
 
 #' Set theme elements
 #'
@@ -76,7 +80,7 @@ print.lwplot_theme <- print.theme
 #' \code{line}, and all rectangular objects inherit from \code{rect}.
 #'
 #' For more examples of modifying properties using inheritance, see
-#' \code{\link{+.gg}} and \code{\link{\%+replace\%}}.
+#' \code{\link{+.lwplot}} and \code{\link{\%+replace\%}}.
 #'
 #' To see a graphical representation of the inheritance tree, see the
 #' last example below.
@@ -214,7 +218,7 @@ print.lwplot_theme <- print.theme
 #'   differently when added to a ggplot object.
 #' @param validate TRUE to run validate_element, FALSE to bypass checks.
 #'
-#' @seealso \code{\link{+.gg}}
+#' @seealso \code{\link{+.lwplot}}
 #' @seealso \code{\link{\%+replace\%}}
 #' @seealso \code{\link{rel}}
 #' @seealso \code{\link{element_blank}}
@@ -359,7 +363,7 @@ theme <- function(..., complete = FALSE, validate = TRUE) {
     mapply(validate_element, elements, names(elements))
   }
 
-  structure(elements, class = c("lwplot_theme", "theme", "gg"),
+  structure(elements, class = c("lwplot_theme", "theme", "gg", "S7_object"),
             complete = complete, validate = validate)
 }
 
@@ -430,7 +434,7 @@ theme_set <- .theme$set
 #' @param t2name A name of the t2 object. This is used for printing
 #'   informative error messages.
 #'
-#' @seealso +.gg
+#' @seealso +.lwplot
 #'
 add_theme <- function(t1, t2, t2name) {
   t1 <- normalize_theme(t1)

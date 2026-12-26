@@ -114,18 +114,30 @@ resolve_brewer_palette <- function(palette, type) {
 #' v + scale_fill_distiller()
 #' v + scale_fill_distiller(palette = "Spectral")
 scale_colour_brewer <- function(..., type = "seq", palette = 1, direction = 1) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   discrete_scale("colour", "brewer", brewer_pal(type, palette, direction), ...)
 }
 
 #' @export
 #' @rdname scale_brewer
 scale_fill_brewer <- function(..., type = "seq", palette = 1, direction = 1) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   discrete_scale("fill", "brewer", brewer_pal(type, palette, direction), ...)
 }
 
 #' @export
 #' @rdname scale_brewer
 scale_colour_distiller <- function(..., type = "seq", palette = 1, direction = -1, values = NULL, space = "Lab", na.value = "grey50", guide = "colourbar") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   # warn about using a qualitative brewer palette to generate the gradient
   type <- match.arg(type, c("seq", "div", "qual"))
   if (type == "qual") {
@@ -139,6 +151,10 @@ scale_colour_distiller <- function(..., type = "seq", palette = 1, direction = -
 #' @export
 #' @rdname scale_brewer
 scale_fill_distiller <- function(..., type = "seq", palette = 1, direction = -1, values = NULL, space = "Lab", na.value = "grey50", guide = "colourbar") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   type <- match.arg(type, c("seq", "div", "qual"))
   if (type == "qual") {
     warning("Using a discrete colour palette in a continuous scale.\n  Consider using type = \"seq\" or type = \"div\" instead", call. = FALSE)

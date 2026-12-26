@@ -14,6 +14,10 @@ scale_colour_continuous <- scale_colour_gradient
 #' @rdname scale_gradient
 #' @usage NULL
 scale_colour_datetime <- function() {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   scale_colour_continuous(trans = "time")
 }
 
@@ -21,6 +25,10 @@ scale_colour_datetime <- function() {
 #' @rdname scale_gradient
 #' @usage NULL
 scale_colour_date <- function() {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   scale_colour_continuous(trans = "date")
 }
 
@@ -38,6 +46,10 @@ scale_fill_continuous <- scale_fill_gradient
 #' @rdname scale_gradient
 #' @usage NULL
 scale_fill_datetime <- function() {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   scale_fill_continuous(trans = "time")
 }
 
@@ -45,6 +57,10 @@ scale_fill_datetime <- function() {
 #' @rdname scale_gradient
 #' @usage NULL
 scale_fill_date <- function() {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   scale_fill_continuous(trans = "date")
 }
 

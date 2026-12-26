@@ -17,14 +17,14 @@ bins <- function(breaks, closed = c("right", "left"),
       fuzzy = breaks + fuzzes,
       right_closed = closed == "right"
     ),
-    class = "ggplot2_bins"
+    class = c("lwplot_ggplot2_bins", "ggplot2_bins")
   )
 }
 
 is_bins <- function(x) inherits(x, "ggplot2_bins")
 
 #' @export
-print.ggplot2_bins <- function(x, ...) {
+print.lwplot_ggplot2_bins <- function(x, ...) {
   n <- length(x$breaks)
   cat("<Bins>\n")
 

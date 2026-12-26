@@ -130,8 +130,7 @@ plot_dev <- function(device, filename, dpi = 300) {
 }
 
 #' @export
-grid.draw.ggplot <- function(x, recording = TRUE) {
+#' @method grid.draw lwplot
+grid.draw.lwplot <- function(x, recording = TRUE) {
   print(x)
 }
-
-grid.draw.lwplot <- grid.draw.ggplot

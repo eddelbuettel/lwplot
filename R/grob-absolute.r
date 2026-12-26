@@ -12,36 +12,36 @@ absoluteGrob <- function(grob, width = NULL, height = NULL,
     children = grob,
     width = width, height = height,
     xmin = xmin, ymin = ymin,
-    vp = vp, cl = "absoluteGrob"
+    vp = vp, cl = c("lwplot_absoluteGrob", "absoluteGrob")
   )
 }
 
 #' @export
-#' @method grobHeight absoluteGrob
-grobHeight.absoluteGrob <- function(x) {
+#' @method grobHeight lwplot_absoluteGrob
+grobHeight.lwplot_absoluteGrob <- function(x) {
   x$height %||% grobHeight(x$children)
 }
 #' @export
-#' @method grobWidth absoluteGrob
-grobWidth.absoluteGrob <- function(x) {
+#' @method grobWidth lwplot_absoluteGrob
+grobWidth.lwplot_absoluteGrob <- function(x) {
   x$width %||%  grobWidth(x$children)
 }
 
 #' @export
-#' @method grobX absoluteGrob
-grobX.absoluteGrob <- function(x, theta) {
+#' @method grobX lwplot_absoluteGrob
+grobX.lwplot_absoluteGrob <- function(x, theta) {
   if (!is.null(x$xmin) && theta == "west") return(x$xmin)
   grobX(x$children, theta)
 }
 #' @export
-#' @method grobY absoluteGrob
-grobY.absoluteGrob <- function(x, theta) {
+#' @method grobY lwplot_absoluteGrob
+grobY.lwplot_absoluteGrob <- function(x, theta) {
   if (!is.null(x$ymin) && theta == "south") return(x$ymin)
   grobY(x$children, theta)
 }
 
 #' @export
-#' @method grid.draw absoluteGrob
-grid.draw.absoluteGrob <- function(x, recording = TRUE) {
+#' @method grid.draw lwplot_absoluteGrob
+grid.draw.lwplot_absoluteGrob <- function(x, recording = TRUE) {
   NextMethod()
 }

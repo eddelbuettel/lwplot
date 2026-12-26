@@ -20,7 +20,7 @@
 #' ggplot(tx, aes(long, lat)) +
 #'   geom_polygon(aes(group = group), colour = "white")
 #' }
-fortify.map <- function(model, data, ...) {
+lwplot_fortify.map <- function(model, data, ...) {
   df <- as.data.frame(model[c("x", "y")])
   names(df) <- c("long", "lat")
   df$group <- cumsum(is.na(df$long) & is.na(df$lat)) + 1

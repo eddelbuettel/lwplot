@@ -62,9 +62,11 @@ ylim <- function(...) {
 #' lwplot:::limits(c("A", "b", "c"), "x")
 #' lwplot:::limits(c("A", "b", "c"), "fill")
 #' lwplot:::limits(as.Date(c("2008-01-01", "2009-01-01")), "x")
-limits <- function(lims, var) UseMethod("limits")
+lwplot_limits <- function(lims, var) UseMethod("lwplot_limits")
+
+limits <- lwplot_limits
 #' @export
-limits.numeric <- function(lims, var) {
+lwplot_limits.numeric <- function(lims, var) {
   stopifnot(length(lims) == 2)
   if (!any(is.na(lims)) && lims[1] > lims[2]) {
     trans <- "reverse"
@@ -81,25 +83,25 @@ make_scale <- function(type, var, ...) {
 }
 
 #' @export
-limits.character <- function(lims, var) {
+lwplot_limits.character <- function(lims, var) {
   make_scale("discrete", var, limits = lims)
 }
 #' @export
-limits.factor <- function(lims, var) {
+lwplot_limits.factor <- function(lims, var) {
   make_scale("discrete", var, limits = as.character(lims))
 }
 #' @export
-limits.Date <- function(lims, var) {
+lwplot_limits.Date <- function(lims, var) {
   stopifnot(length(lims) == 2)
   make_scale("date", var, limits = lims)
 }
 #' @export
-limits.POSIXct <- function(lims, var) {
+lwplot_limits.POSIXct <- function(lims, var) {
   stopifnot(length(lims) == 2)
   make_scale("datetime", var, limits = lims)
 }
 #' @export
-limits.POSIXlt <- function(lims, var) {
+lwplot_limits.POSIXlt <- function(lims, var) {
   stopifnot(length(lims) == 2)
   make_scale("datetime", var, limits = as.POSIXct(lims))
 }

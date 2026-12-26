@@ -128,7 +128,8 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
   for (theme_name in c("theme_grey", "theme_minimal", "theme_void")) {
     foreign <- getExportedValue("ggplot2", theme_name)()
     p <- lwplot::ggplot(d, lwplot::aes(x, y)) +
-      lwplot::geom_point() + lwplot::facet_wrap(~f) + foreign +
+      lwplot::geom_point() + lwplot::facet_wrap(~f) +
+      lwplot::as_lwplot_theme(foreign) +
       lwplot::labs(title = "Title", subtitle = "Subtitle", caption = "Caption")
     built <- lwplot::ggplot_build(p)
     expect_true(is.list(built))
@@ -138,7 +139,8 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
   }
 
   positioned <- lwplot::ggplot(d, lwplot::aes(x, y)) +
-    lwplot::geom_point() + lwplot::facet_grid(f ~ .) + foreign_positions +
+    lwplot::geom_point() + lwplot::facet_grid(f ~ .) +
+    lwplot::as_lwplot_theme(foreign_positions) +
     lwplot::labs(title = "Title", subtitle = "Subtitle", caption = "Caption")
   positioned_built <- lwplot::ggplot_build(positioned)
   expect_true(is.list(positioned_built))
@@ -147,18 +149,18 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
   native_plot <- lwplot::ggplot(d, lwplot::aes(x, y)) + lwplot::geom_point()
   foreign_plot <- ggplot2::ggplot(d, ggplot2::aes(x, y)) + ggplot2::geom_point()
   native_partial <- theme(text = element_text(colour = "red"))
-  native_foreign_plot <- native_plot + foreign_partial
+  native_foreign_plot <- native_plot + lwplot::as_lwplot_theme(foreign_partial)
   expect_inherits(native_foreign_plot$theme, "lwplot_theme")
   expect_inherits(native_foreign_plot$theme$text, "element_text")
   expect_identical(native_foreign_plot$theme$text$colour, "red")
 
-  foreign_native_plot <- foreign_plot + native_partial
+  foreign_native_plot <- foreign_plot + lwplot::as_ggplot2_theme(native_partial)
   expect_false(inherits(foreign_native_plot$theme, "lwplot_theme"))
   expect_identical(foreign_native_plot$theme$text$colour, "red")
   expect_inherits(foreign_native_plot$theme$text, "ggplot2::element_text")
 
-  expect_inherits(native_partial + foreign_partial, "lwplot_theme")
-  expect_inherits(foreign_partial + native_partial, "lwplot_theme")
+  expect_inherits(native_partial + lwplot::as_lwplot_theme(foreign_partial), "lwplot_theme")
+  expect_inherits(lwplot::as_lwplot_theme(foreign_partial) + native_partial, "lwplot_theme")
   modern_combined <- foreign_partial + foreign_partial
   expect_false(inherits(modern_combined, "lwplot_theme"))
 }
@@ -171,7 +173,7 @@ if (requireNamespace("tinythemes", quietly = TRUE)) {
   expect_false(any(vapply(tiny_normalized, function(x) inherits(x, "S7_object"), logical(1))))
   d <- data.frame(x = 1:4, y = 1:4, f = rep(c("a", "b"), each = 2))
   p <- lwplot::ggplot(d, lwplot::aes(x, y)) +
-    lwplot::geom_point() + lwplot::facet_wrap(~f) + tiny +
+    lwplot::geom_point() + lwplot::facet_wrap(~f) + lwplot::as_lwplot_theme(tiny) +
     lwplot::labs(title = "Title", subtitle = "Subtitle", caption = "Caption")
   built <- lwplot::ggplot_build(p)
   expect_true(is.list(built))
@@ -183,7 +185,7 @@ if (requireNamespace("tinythemes", quietly = TRUE)) {
     x = 1:4, y = 1:4, group = factor(rep(c("a", "b"), each = 2))
   )
   colour_plot <- lwplot::ggplot(colour_data, lwplot::aes(x, y, colour = group)) +
-    lwplot::geom_point() + tiny
+    lwplot::geom_point() + lwplot::as_lwplot_theme(tiny)
   colour_rendered <- lwplot::ggplot_gtable(lwplot::ggplot_build(colour_plot))
   expect_inherits(colour_rendered, "gtable")
 }

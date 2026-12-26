@@ -27,6 +27,10 @@
 #'   geom_point(aes(colour = miss)) +
 #'   scale_colour_grey(na.value = "green")
 scale_colour_grey <- function(..., start = 0.2, end = 0.8, na.value = "red") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   discrete_scale("colour", "grey", grey_pal(start, end),
     na.value = na.value, ...)
 }
@@ -34,6 +38,10 @@ scale_colour_grey <- function(..., start = 0.2, end = 0.8, na.value = "red") {
 #' @rdname scale_grey
 #' @export
 scale_fill_grey <- function(..., start = 0.2, end = 0.8, na.value = "red") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   discrete_scale("fill", "grey", grey_pal(start, end),
     na.value = na.value, ...)
 }

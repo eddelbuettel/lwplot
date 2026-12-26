@@ -8,7 +8,7 @@ stack <- suppressWarnings(lwplot:::dotstackGrob(
   stackaxis = "x", stackposition = 2, stackratio = 0.5,
   name = "dots", gp = gp, vp = vp
 ))
-expect_inherits(stack, "dotstackGrob")
+expect_inherits(stack, "lwplot_dotstackGrob")
 expect_true(grid::is.unit(stack$x))
 expect_true(grid::is.unit(stack$y))
 expect_true(grid::is.unit(stack$dotdia))
@@ -38,7 +38,7 @@ expect_warning(lwplot:::dotstackGrob(dotdia = grid::unit(1, "mm")),
 local({
   grDevices::pdf(NULL)
   on.exit(grDevices::dev.off())
-  made_x <- lwplot:::makeContext.dotstackGrob(stack)
+  made_x <- lwplot:::makeContext.lwplot_dotstackGrob(stack)
   expect_inherits(made_x, "circle")
   expect_identical(made_x$name, "dots")
   expect_identical(made_x$gp$col, "red")
@@ -57,7 +57,7 @@ local({
     x = stack$x, y = stack$y, dotdia = stack$dotdia, stackaxis = "y",
     stackposition = 2, stackratio = 0.5, name = "dots-y", gp = gp, vp = vp
   ))
-  made_y <- lwplot:::makeContext.dotstackGrob(stack_y)
+  made_y <- lwplot:::makeContext.lwplot_dotstackGrob(stack_y)
   expect_inherits(made_y, "circle")
   expect_identical(made_y$name, "dots-y")
   diameter_x <- grid::convertX(stack_y$dotdia, "mm", valueOnly = TRUE)

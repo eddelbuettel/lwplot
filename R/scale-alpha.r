@@ -20,6 +20,10 @@
 #'   geom_point(aes(alpha = factor(cyl))))
 #' p + scale_alpha_discrete(range = c(0.4, 0.8))
 scale_alpha <- function(..., range = c(0.1, 1)) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   continuous_scale("alpha", "alpha_c", rescale_pal(range), ...)
 }
 
@@ -30,6 +34,10 @@ scale_alpha_continuous <- scale_alpha
 #' @rdname scale_alpha
 #' @export
 scale_alpha_discrete <- function(..., range = c(0.1, 1)) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   discrete_scale("alpha", "alpha_d",
     function(n) seq(range[1], range[2], length.out = n), ...)
 }

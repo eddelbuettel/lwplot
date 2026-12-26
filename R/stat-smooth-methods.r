@@ -2,14 +2,16 @@
 # Get predictions with standard errors into data frame
 #
 # @keyword internal
-# @alias predictdf.default
-# @alias predictdf.glm
-# @alias predictdf.loess
-# @alias predictdf.locfit
-predictdf <- function(model, xseq, se, level) UseMethod("predictdf")
+# @alias lwplot_predictdf.default
+# @alias lwplot_predictdf.glm
+# @alias lwplot_predictdf.loess
+# @alias lwplot_predictdf.locfit
+lwplot_predictdf <- function(model, xseq, se, level) UseMethod("lwplot_predictdf")
+
+predictdf <- lwplot_predictdf
 
 #' @export
-predictdf.default <- function(model, xseq, se, level) {
+lwplot_predictdf.default <- function(model, xseq, se, level) {
   pred <- stats::predict(model, newdata = data.frame(x = xseq), se.fit = se,
     level = level, interval = if (se) "confidence" else "none")
 
@@ -23,7 +25,7 @@ predictdf.default <- function(model, xseq, se, level) {
 }
 
 #' @export
-predictdf.glm <- function(model, xseq, se, level) {
+lwplot_predictdf.glm <- function(model, xseq, se, level) {
   pred <- stats::predict(model, newdata = data.frame(x = xseq), se.fit = se,
     type = "link")
 
@@ -42,7 +44,7 @@ predictdf.glm <- function(model, xseq, se, level) {
 }
 
 #' @export
-predictdf.loess <- function(model, xseq, se, level) {
+lwplot_predictdf.loess <- function(model, xseq, se, level) {
   pred <- stats::predict(model, newdata = data.frame(x = xseq), se = se)
 
   if (se) {
@@ -57,7 +59,7 @@ predictdf.loess <- function(model, xseq, se, level) {
 }
 
 #' @export
-predictdf.locfit <- function(model, xseq, se, level) {
+lwplot_predictdf.locfit <- function(model, xseq, se, level) {
   pred <- stats::predict(model, newdata = data.frame(x = xseq), se.fit = se)
 
   if (se) {

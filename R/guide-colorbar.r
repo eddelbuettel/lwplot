@@ -122,6 +122,11 @@ guide_colourbar <- function(
 
   ...) {
 
+  .foreign_guide <- foreign_guide_name()
+  if (!is.null(.foreign_guide)) {
+    return(getExportedValue("ggplot2", .foreign_guide)())
+  }
+
   if (!is.null(barwidth) && !is.unit(barwidth)) barwidth <- unit(barwidth, default.unit)
   if (!is.null(barheight) && !is.unit(barheight)) barheight <- unit(barheight, default.unit)
 
@@ -164,7 +169,7 @@ guide_colourbar <- function(
 }
 
 #' @export
-guide_train.colorbar <- function(guide, scale, ...) {
+lwplot_guide_train.colorbar <- function(guide, scale, ...) {
 
   # do nothing if scale are inappropriate
   if (length(intersect(scale$aesthetics, c("color", "colour", "fill"))) == 0) {
@@ -205,18 +210,18 @@ guide_train.colorbar <- function(guide, scale, ...) {
 
 # simply discards the new guide
 #' @export
-guide_merge.colorbar <- function(guide, new_guide, ...) {
+lwplot_guide_merge.colorbar <- function(guide, new_guide, ...) {
   guide
 }
 
 # this guide is not geom-based.
 #' @export
-guide_geom.colorbar <- function(guide, ...) {
+lwplot_guide_geom.colorbar <- function(guide, ...) {
   guide
 }
 
 #' @export
-guide_gengrob.colorbar <- function(guide, theme, ...) {
+lwplot_guide_gengrob.colorbar <- function(guide, theme, ...) {
 
   # settings of location and size
   switch(guide$direction,

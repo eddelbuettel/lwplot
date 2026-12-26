@@ -47,6 +47,10 @@
 #'   scale_colour_hue(na.value = "black")
 #' }
 scale_colour_hue <- function(..., h = c(0, 360) + 15, c = 100, l = 65, h.start = 0, direction = 1, na.value = "grey50") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   discrete_scale("colour", "hue", hue_pal(h, c, l, h.start, direction),
     na.value = na.value, ...)
 }
@@ -54,6 +58,10 @@ scale_colour_hue <- function(..., h = c(0, 360) + 15, c = 100, l = 65, h.start =
 #' @rdname scale_hue
 #' @export
 scale_fill_hue <- function(..., h = c(0, 360) + 15, c = 100, l = 65, h.start = 0, direction = 1, na.value = "grey50") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   discrete_scale("fill", "hue", hue_pal(h, c, l, h.start, direction),
     na.value = na.value, ...)
 }

@@ -2,9 +2,9 @@
 % Please edit documentation in R/plot.r, R/fortify-spatial.r
 \name{ggplot}
 \alias{ggplot}
-\alias{ggplot.default}
-\alias{ggplot.data.frame}
-\alias{ggplot.sf}
+\alias{lwplot_ggplot.default}
+\alias{lwplot_ggplot.data.frame}
+\alias{lwplot_ggplot.sf}
 \title{Create a new ggplot plot.}
 \usage{
 ggplot(data = NULL, mapping = aes(), ..., environment = parent.frame())

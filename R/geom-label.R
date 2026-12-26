@@ -117,11 +117,11 @@ labelGrob <- function(label, x = unit(0.5, "npc"), y = unit(0.5, "npc"),
     y <- unit(y, default.units)
 
   gTree(label = label, x = x, y = y, just = just, padding = padding, r = r,
-    name = name, text.gp = text.gp, rect.gp = rect.gp, vp = vp, cl = "labelgrob")
+    name = name, text.gp = text.gp, rect.gp = rect.gp, vp = vp, cl = c("lwplot_labelgrob", "labelgrob"))
 }
 
 #' @export
-makeContent.labelgrob <- function(x) {
+makeContent.lwplot_labelgrob <- function(x) {
   hj <- resolveHJust(x$just, NULL)
   vj <- resolveVJust(x$just, NULL)
 

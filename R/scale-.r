@@ -337,7 +337,7 @@ ScaleContinuous <- ggproto("ScaleContinuous", Scale,
   print = function(self, ...) {
     show_range <- function(x) paste0(formatC(x, digits = 3), collapse = " -- ")
 
-    cat("<", class(self)[[1]], ">\n", sep = "")
+    cat("<", snake_class(self), ">\n", sep = "")
     cat(" Range:  ", show_range(self$range$range), "\n", sep = "")
     cat(" Limits: ", show_range(self$dimension()), "\n", sep = "")
   }
@@ -519,13 +519,14 @@ ScaleDiscrete <- ggproto("ScaleDiscrete", Scale,
 #'   \code{c(0.05, 0)} for continuous variables, and \code{c(0, 0.6)} for
 #'   discrete variables.
 #' @param guide Name of guide object, or object itself.
+#' @param super Parent ggproto object used to construct the scale.
 #' @keywords internal
 continuous_scale <- function(aesthetics, scale_name, palette, name = waiver(),
                              breaks = waiver(), minor_breaks = waiver(),
                              labels = waiver(), limits = NULL,
                              rescaler = rescale, oob = censor,
                              expand = waiver(), na.value = NA_real_,
-                             trans = "identity", guide = "legend") {
+                             trans = "identity", guide = "legend", super = ScaleContinuous) {
 
   check_breaks_labels(breaks, labels)
 
@@ -538,7 +539,7 @@ continuous_scale <- function(aesthetics, scale_name, palette, name = waiver(),
     limits <- trans$transform(limits)
   }
 
-  ggproto(NULL, ScaleContinuous,
+  ggproto(NULL, super,
     call = match.call(),
 
     aesthetics = aesthetics,
@@ -602,10 +603,11 @@ continuous_scale <- function(aesthetics, scale_name, palette, name = waiver(),
 #' @param na.value how should missing values be displayed?
 #' @param guide the name of, or actual function, used to create the
 #'   guide. See \code{\link{guides}} for more info.
+#' @param super Parent ggproto object used to construct the scale.
 #' @keywords internal
 discrete_scale <- function(aesthetics, scale_name, palette, name = waiver(), breaks = waiver(),
   labels = waiver(), limits = NULL, expand = waiver(), na.value = NA, drop = TRUE,
-  guide = "legend") {
+  guide = "legend", super = ScaleDiscrete) {
 
   check_breaks_labels(breaks, labels)
 
@@ -613,7 +615,7 @@ discrete_scale <- function(aesthetics, scale_name, palette, name = waiver(), bre
     guide <- "none"
   }
 
-  ggproto(NULL, ScaleDiscrete,
+  ggproto(NULL, super,
     call = match.call(),
 
     aesthetics = aesthetics,

@@ -75,7 +75,7 @@ qplot <- function(x, y = NULL, ..., data, facets = NULL, margins=FALSE,
   aesthetics <- aesthetics[!is.constant(aesthetics)]
   aes_names <- names(aesthetics)
   aesthetics <- rename_aes(aesthetics)
-  class(aesthetics) <- "uneval"
+  class(aesthetics) <- c("lwplot_uneval", "uneval")
 
   if (missing(data)) {
     # If data not explicitly specified, will be pulled from workspace

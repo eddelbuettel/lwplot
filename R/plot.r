@@ -75,25 +75,28 @@
 #'   geom_errorbar(data = ds, aes(x = gp, y = mean,
 #'                     ymin = mean - sd, ymax = mean + sd),
 #'                     colour = 'red', width = 0.4)
-ggplot <- function(data = NULL, mapping = aes(), ...,
-                   environment = parent.frame()) {
+lwplot_ggplot <- function(data = NULL, mapping = aes(), ...,
+                          environment = parent.frame()) {
   .reload_s3()
-  UseMethod("ggplot")
+  UseMethod("lwplot_ggplot")
 }
+
+ggplot <- lwplot_ggplot
 
 #' @export
 #' @rdname ggplot
 #' @usage NULL
-ggplot.default <- function(data = NULL, mapping = aes(), ...,
+lwplot_ggplot.default <- function(data = NULL, mapping = aes(), ...,
                            environment = parent.frame()) {
-  ggplot.data.frame(fortify(data, ...), mapping, environment = environment)
+  lwplot_ggplot.data.frame(fortify(data, ...), mapping, environment = environment)
 }
 
 #' @export
 #' @rdname ggplot
 #' @usage NULL
-ggplot.data.frame <- function(data, mapping = aes(), ...,
+lwplot_ggplot.data.frame <- function(data, mapping = aes(), ...,
                               environment = parent.frame()) {
+  mapping <- normalize_mapping(mapping)
   if (!missing(mapping) && !inherits(mapping, "uneval")) {
     stop("Mapping should be created with `aes() or `aes_()`.", call. = FALSE)
   }
@@ -107,7 +110,7 @@ ggplot.data.frame <- function(data, mapping = aes(), ...,
     coordinates = coord_cartesian(),
     facet = facet_null(),
     plot_env = environment
-  ), class = c("lwplot", "gg", "ggplot"))
+  ), class = c("lwplot", "gg", "ggplot", "S7_object"))
 
   p$labels <- make_labels(mapping)
 
@@ -129,6 +132,11 @@ plot_clone <- function(plot) {
 #' @export
 is.ggplot <- function(x) inherits(x, "ggplot")
 
+#' @export
+str.lwplot <- function(object, ...) {
+  utils::str(unclass(object), ...)
+}
+
 #' Draw plot on current graphics device.
 #'
 #' @param x plot to display
@@ -140,8 +148,8 @@ is.ggplot <- function(x) inherits(x, "ggplot")
 #'   is a list with components that contain the plot itself, the data,
 #'   information about the scales, panels etc.
 #' @export
-#' @method print ggplot
-print.ggplot <- function(x, newpage = is.null(vp), vp = NULL, ...) {
+#' @method print lwplot
+print.lwplot <- function(x, newpage = is.null(vp), vp = NULL, ...) {
   .reload_s3()
   set_last_plot(x)
   if (newpage) grid.newpage()
@@ -169,9 +177,7 @@ print.ggplot <- function(x, newpage = is.null(vp), vp = NULL, ...) {
 
   invisible(data)
 }
-#' @rdname print.ggplot
-#' @method plot ggplot
+#' @rdname print.lwplot
+#' @method plot lwplot
 #' @export
-plot.ggplot <- print.ggplot
-print.lwplot <- print.ggplot
-plot.lwplot <- print.ggplot
+plot.lwplot <- print.lwplot

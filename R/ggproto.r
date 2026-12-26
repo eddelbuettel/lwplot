@@ -43,15 +43,26 @@ ggproto <- function(`_class` = NULL, `_inherit` = NULL, ...) {
     list2env(members, envir = e)
   }
 
-  if (!is.null(`_inherit`)) {
-    if (!is.ggproto(`_inherit`)) {
+  inherit <- substitute(`_inherit`)
+  inherit_env <- parent.frame()
+  find_super <- function() {
+    value <- eval(inherit, inherit_env, NULL)
+    if (!is.null(value) && is.ggproto(value) &&
+        !inherits(value, "lwplot_ggproto")) {
+      value <- as_lwplot_ggproto(value)
+    }
+    value
+  }
+  super <- find_super()
+
+  if (!is.null(super)) {
+    if (!is.ggproto(super)) {
       stop("`_inherit` must be a ggproto object.")
     }
-    e$super <- `_inherit`
-    class(e) <- c(`_class`, class(`_inherit`))
-
+    e$super <- find_super
+    class(e) <- unique(c("lwplot_ggproto", `_class`, class(super)))
   } else {
-    class(e) <- c(`_class`, "ggproto")
+    class(e) <- unique(c("lwplot_ggproto", `_class`, "ggproto"))
   }
 
   e
@@ -61,7 +72,35 @@ ggproto <- function(`_class` = NULL, `_inherit` = NULL, ...) {
 #'
 #' @param x An object to test.
 #' @export
-is.ggproto <- function(x) inherits(x, "ggproto")
+is.ggproto <- function(x) {
+  inherits(x, "lwplot_ggproto") || inherits(x, "ggproto")
+}
+
+as_lwplot_ggproto <- function(x) {
+  if (inherits(x, "lwplot_ggproto")) return(x)
+  if (!is.ggproto(x)) stop("`x` must be a ggproto object.")
+  if (!isNamespaceLoaded("ggplot2")) {
+    stop("A ggplot2 namespace is required to adapt a foreign ggproto object.")
+  }
+
+  method <- utils::getS3method("as.list", "ggproto", envir = asNamespace("ggplot2"))
+  members <- method(x, inherit = TRUE)
+  members$super <- NULL
+  classes <- class(x)
+  classes <- setdiff(classes, c("ggproto", "gg", "S7_object", "lwplot_ggproto"))
+  classes <- classes[!grepl("^ggplot2::", classes)]
+  out <- new.env(parent = emptyenv())
+  if (length(members) > 0) list2env(members, envir = out)
+  class(out) <- unique(c("lwplot_ggproto", classes, "ggproto"))
+  out
+}
+
+ggproto_super <- function(x) {
+  if (!is.environment(x)) return(NULL)
+  super <- tryCatch(.subset2(x, "super"), error = function(e) NULL)
+  if (is.function(super)) super <- super()
+  super
+}
 
 fetch_ggproto <- function(x, name) {
   res <- NULL
@@ -73,7 +112,7 @@ fetch_ggproto <- function(x, name) {
     res <- val
   } else {
     # If not found here, recurse into super environments
-    super <- .subset2(x, "super")
+    super <- ggproto_super(x)
     if (is.ggproto(super))
       res <- fetch_ggproto(super, name)
   }
@@ -84,11 +123,15 @@ fetch_ggproto <- function(x, name) {
 #' @export
 #' @rdname ggproto
 ggproto_parent <- function(parent, self) {
-  structure(list(parent = parent, self = self), class = "ggproto_parent")
+  if (!inherits(parent, "lwplot_ggproto") && is.ggproto(parent)) {
+    parent <- as_lwplot_ggproto(parent)
+  }
+  structure(list(parent = parent, self = self),
+            class = c("lwplot_ggproto_parent", "ggproto_parent"))
 }
 
 #' @export
-`$.ggproto` <- function(x, name) {
+`$.lwplot_ggproto` <- function(x, name) {
   res <- fetch_ggproto(x, name)
   if (!is.function(res)) {
     return(res)
@@ -98,7 +141,7 @@ ggproto_parent <- function(parent, self) {
 }
 
 #' @export
-`$.ggproto_parent` <- function(x, name) {
+`$.lwplot_ggproto_parent` <- function(x, name) {
   res <- fetch_ggproto(.subset2(x, "parent"), name)
   if (!is.function(res)) {
     return(res)
@@ -119,13 +162,13 @@ make_proto_method <- function(self, f) {
     fun <- function(...) f(...)
   }
 
-  class(fun) <- "ggproto_method"
+  class(fun) <- c("lwplot_ggproto_method", "ggproto_method")
   fun
 }
 
 
 #' @export
-`[[.ggproto` <- `$.ggproto`
+`[[.lwplot_ggproto` <- `$.lwplot_ggproto`
 
 #' Convert a ggproto object to a list
 #'
@@ -136,12 +179,13 @@ make_proto_method <- function(self, f) {
 #'   the returned list. If \code{FALSE}, do not include any inherited items.
 #' @param ... Further arguments to pass to \code{as.list.environment}.
 #' @export
-as.list.ggproto <- function(x, inherit = TRUE, ...) {
+as.list.lwplot_ggproto <- function(x, inherit = TRUE, ...) {
   res <- list()
 
   if (inherit) {
-    if (!is.null(x$super)) {
-      res <- as.list(x$super)
+    super <- ggproto_super(x)
+    if (!is.null(super)) {
+      res <- as.list(super)
     }
   }
 
@@ -165,7 +209,7 @@ as.list.ggproto <- function(x, inherit = TRUE, ...) {
 #'   will be passed to it. Otherwise, these arguments are unused.
 #'
 #' @export
-print.ggproto <- function(x, ..., flat = TRUE) {
+print.lwplot_ggproto <- function(x, ..., flat = TRUE) {
   if (is.function(x$print)) {
     x$print(...)
 
@@ -178,11 +222,12 @@ print.ggproto <- function(x, ..., flat = TRUE) {
 
 #' Format a ggproto object
 #'
-#' @inheritParams print.ggproto
+#' @inheritParams print.lwplot_ggproto
 #' @export
-format.ggproto <-  function(x, ..., flat = TRUE) {
+format.lwplot_ggproto <-  function(x, ..., flat = TRUE) {
   classes_str <- function(obj) {
-    classes <- setdiff(class(obj), "ggproto")
+    classes <- sub("^lwplot_", "", class(obj))
+    classes <- unique(setdiff(classes, c("ggproto", "gg", "S7_object", "lwplot_ggproto")))
     if (length(classes) == 0)
       return("")
     paste0(": Class ", paste(classes, collapse = ', '))
@@ -192,7 +237,9 @@ format.ggproto <-  function(x, ..., flat = TRUE) {
   if (flat) {
     objs <- as.list(x, inherit = TRUE)
   } else {
-    objs <- x
+    objs <- as.list.environment(x)
+    super <- ggproto_super(x)
+    if (!is.null(super)) objs$super <- super
   }
 
   str <- paste0(
@@ -200,11 +247,12 @@ format.ggproto <-  function(x, ..., flat = TRUE) {
     indent(object_summaries(objs, flat = flat), 4)
   )
 
-  if (flat && !is.null(x$super)) {
+  super <- ggproto_super(x)
+  if (flat && !is.null(super)) {
     str <- paste0(
       str, "\n",
       indent(
-        paste0("super: ", " <ggproto object", classes_str(x$super), ">"),
+        paste0("super: ", " <ggproto object", classes_str(super), ">"),
         4
       )
     )
@@ -256,12 +304,12 @@ trim <- function(str, n = 60) {
 }
 
 #' @export
-print.ggproto_method <- function(x, ...) {
+print.lwplot_ggproto_method <- function(x, ...) {
   cat(format(x), sep = "")
 }
 
 #' @export
-format.ggproto_method <- function(x, ...) {
+format.lwplot_ggproto_method <- function(x, ...) {
 
   # Given a function, return a string from srcref if present. If not present,
   # paste the deparsed lines of code together.

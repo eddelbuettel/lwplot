@@ -109,7 +109,7 @@ facet_wrap <- function(facets, nrow = NULL, ncol = NULL, scales = "fixed",
 }
 
 #' @export
-facet_train_layout.wrap <- function(facet, data) {
+lwplot_facet_train_layout.wrap <- function(facet, data) {
   panels <- layout_wrap(data, facet$facets, facet$nrow, facet$ncol,
      facet$as.table, facet$drop, facet$dir)
 
@@ -128,7 +128,7 @@ facet_train_layout.wrap <- function(facet, data) {
 }
 
 #' @export
-facet_map_layout.wrap <- function(facet, data, layout) {
+lwplot_facet_map_layout.wrap <- function(facet, data, layout) {
   locate_wrap(data, layout, facet$facets)
 }
 
@@ -140,7 +140,7 @@ facet_map_layout.wrap <- function(facet, data, layout) {
 #  * finally: add title, labels and legend
 #
 #' @export
-facet_render.wrap <- function(facet, panel, coord, theme, geom_grobs, ...) {
+lwplot_facet_render.wrap <- function(facet, panel, coord, theme, geom_grobs, ...) {
 
   # If coord is (non-cartesian or flip) and (x is free or y is free)
   # then print a warning
@@ -320,7 +320,7 @@ facet_render.wrap <- function(facet, panel, coord, theme, geom_grobs, ...) {
 }
 
 #' @export
-facet_panels.wrap <- function(facet, panel, coord, theme, geom_grobs) {
+lwplot_facet_panels.wrap <- function(facet, panel, coord, theme, geom_grobs) {
   panels <- panel$layout$PANEL
   lapply(panels, function(i) {
     fg <- coord$render_fg(panel$ranges[[i]], theme)
@@ -340,7 +340,7 @@ facet_panels.wrap <- function(facet, panel, coord, theme, geom_grobs) {
 }
 
 #' @export
-facet_strips.wrap <- function(facet, panel, theme) {
+lwplot_facet_strips.wrap <- function(facet, panel, theme) {
   labels_df <- panel$layout[names(facet$facets)]
 
   # Adding labels metadata, useful for labellers
@@ -377,7 +377,7 @@ facet_strips.wrap <- function(facet, panel, theme) {
 
 
 #' @export
-facet_axes.wrap <- function(facet, panel, coord, theme) {
+lwplot_facet_axes.wrap <- function(facet, panel, coord, theme) {
   panels <- panel$layout$PANEL
 
   axes <- list()
@@ -403,7 +403,7 @@ facet_axes.wrap <- function(facet, panel, coord, theme) {
 }
 
 #' @export
-facet_vars.wrap <- function(facet) {
+lwplot_facet_vars.wrap <- function(facet) {
   paste(lapply(facet$facets, paste, collapse = ", "), collapse = " ~ ")
 }
 

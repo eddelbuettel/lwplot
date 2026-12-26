@@ -102,17 +102,17 @@ titleGrob <- function(label, x, y, hjust, vjust, angle = 0, gp = gpar(),
     vp = vpTree(vp, vpList(child_vp)),
     widths = widths,
     heights = heights,
-    cl = "titleGrob"
+    cl = c("lwplot_titleGrob", "titleGrob")
   )
 }
 
 #' @export
-widthDetails.titleGrob <- function(x) {
+widthDetails.lwplot_titleGrob <- function(x) {
   sum(x$widths)
 }
 
 #' @export
-heightDetails.titleGrob <- function(x) {
+heightDetails.lwplot_titleGrob <- function(x) {
   sum(x$heights)
 }
 
@@ -155,16 +155,16 @@ stripGrob <- function(label, hjust, vjust, angle = 0, gp = gpar(),
     vp = vpTree(vp, vpList(child_vp)),
     widths = widths,
     heights = heights,
-    cl = "stripGrob"
+    cl = c("lwplot_stripGrob", "stripGrob")
   )
 }
 
 #' @export
-widthDetails.stripGrob <- function(x) {
+widthDetails.lwplot_stripGrob <- function(x) {
   sum(x$widths)
 }
 
 #' @export
-heightDetails.stripGrob <- function(x) {
+heightDetails.lwplot_stripGrob <- function(x) {
   sum(x$heights)
 }

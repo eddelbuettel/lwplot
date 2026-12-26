@@ -40,36 +40,60 @@ NULL
 #' @rdname scale_manual
 #' @export
 scale_colour_manual <- function(..., values) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   manual_scale("colour", values, ...)
 }
 
 #' @rdname scale_manual
 #' @export
 scale_fill_manual <- function(..., values) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   manual_scale("fill", values, ...)
 }
 
 #' @rdname scale_manual
 #' @export
 scale_size_manual <- function(..., values) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   manual_scale("size", values, ...)
 }
 
 #' @rdname scale_manual
 #' @export
 scale_shape_manual <- function(..., values) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   manual_scale("shape", values, ...)
 }
 
 #' @rdname scale_manual
 #' @export
 scale_linetype_manual <- function(..., values) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   manual_scale("linetype", values, ...)
 }
 
 #' @rdname scale_manual
 #' @export
 scale_alpha_manual <- function(..., values) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   manual_scale("alpha", values, ...)
 }
 

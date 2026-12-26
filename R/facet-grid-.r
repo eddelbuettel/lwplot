@@ -169,7 +169,7 @@ facet_grid <- function(facets, margins = FALSE, scales = "fixed", space = "fixed
 
 
 #' @export
-facet_train_layout.grid <- function(facet, data) {
+lwplot_facet_train_layout.grid <- function(facet, data) {
   layout <- layout_grid(data, facet$rows, facet$cols, facet$margins,
     drop = facet$drop, as.table = facet$as.table)
 
@@ -182,12 +182,12 @@ facet_train_layout.grid <- function(facet, data) {
 
 
 #' @export
-facet_map_layout.grid <- function(facet, data, layout) {
+lwplot_facet_map_layout.grid <- function(facet, data, layout) {
   locate_grid(data, layout, facet$rows, facet$cols, facet$margins)
 }
 
 #' @export
-facet_render.grid <- function(facet, panel, coord, theme, geom_grobs, ...) {
+lwplot_facet_render.grid <- function(facet, panel, coord, theme, geom_grobs, ...) {
   axes <- facet_axes(facet, panel, coord, theme)
   strips <- facet_strips(facet, panel, theme)
   panels <- facet_panels(facet, panel, coord, theme, geom_grobs)
@@ -287,7 +287,7 @@ facet_render.grid <- function(facet, panel, coord, theme, geom_grobs, ...) {
 }
 
 #' @export
-facet_strips.grid <- function(facet, panel, theme) {
+lwplot_facet_strips.grid <- function(facet, panel, theme) {
   col_vars <- unique(panel$layout[names(facet$cols)])
   row_vars <- unique(panel$layout[names(facet$rows)])
 
@@ -322,7 +322,7 @@ facet_strips.grid <- function(facet, panel, theme) {
 }
 
 #' @export
-facet_axes.grid <- function(facet, panel, coord, theme) {
+lwplot_facet_axes.grid <- function(facet, panel, coord, theme) {
   axes <- list()
 
   # Horizontal axes
@@ -341,7 +341,7 @@ facet_axes.grid <- function(facet, panel, coord, theme) {
 }
 
 #' @export
-facet_panels.grid <- function(facet, panel, coord, theme, geom_grobs) {
+lwplot_facet_panels.grid <- function(facet, panel, coord, theme, geom_grobs) {
 
   # If user hasn't set aspect ratio, and we have fixed scales, then
   # ask the coordinate system if it wants to specify one
@@ -408,7 +408,7 @@ facet_panels.grid <- function(facet, panel, coord, theme, geom_grobs) {
 }
 
 #' @export
-facet_vars.grid <- function(facet) {
+lwplot_facet_vars.grid <- function(facet) {
   paste(lapply(list(facet$rows, facet$cols), paste, collapse = ", "),
     collapse = " ~ ")
 }

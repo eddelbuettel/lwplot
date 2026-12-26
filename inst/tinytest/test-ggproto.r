@@ -4,7 +4,7 @@ library(lwplot)
 
 empty <- ggproto()
 expect_true(is.ggproto(empty))
-expect_identical(class(empty), "ggproto")
+expect_identical(class(empty), c("lwplot_ggproto", "ggproto"))
 expect_true(grepl("<ggproto object>", format(empty), fixed = TRUE))
 expect_error(ggproto("Bad", NULL, 1), "All members of a ggproto object must be named")
 expect_error(ggproto("Bad", `_inherit` = list()), "must be a ggproto object")

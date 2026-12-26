@@ -18,11 +18,11 @@ dotstackGrob <- function(
 
     grob(x = x, y = y, stackaxis = stackaxis, dotdia = dotdia,
          stackposition = stackposition, stackratio = stackratio,
-         name = name, gp = gp, vp = vp, cl = "dotstackGrob")
+         name = name, gp = gp, vp = vp, cl = c("lwplot_dotstackGrob", "dotstackGrob"))
 }
 
 #' @export
-makeContext.dotstackGrob <- function(x, ...) {
+makeContext.lwplot_dotstackGrob <- function(x, ...) {
   # Need absolute coordinates because when using npc coords with circleGrob,
   # the radius is in the _smaller_ of the two axes. We need the radius
   # to instead be defined in terms of the non-stack axis.

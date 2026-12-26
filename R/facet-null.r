@@ -11,14 +11,14 @@ facet_null <- function(shrink = TRUE) {
 }
 
 #' @export
-facet_train_layout.null <- function(facet, data) {
+lwplot_facet_train_layout.null <- function(facet, data) {
   data.frame(
     PANEL = 1L, ROW = 1L, COL = 1L,
     SCALE_X = 1L, SCALE_Y = 1L)
 }
 
 #' @export
-facet_map_layout.null <- function(facet, data, layout) {
+lwplot_facet_map_layout.null <- function(facet, data, layout) {
   # Need the is.waive check for special case where no data, but aesthetics
   # are mapped to vectors
   if (is.waive(data) || empty(data))
@@ -28,7 +28,7 @@ facet_map_layout.null <- function(facet, data, layout) {
 }
 
 #' @export
-facet_render.null <- function(facet, panel, coord, theme, geom_grobs, ...) {
+lwplot_facet_render.null <- function(facet, panel, coord, theme, geom_grobs, ...) {
   range <- panel$ranges[[1]]
 
   # Figure out aspect ratio
@@ -73,4 +73,4 @@ facet_render.null <- function(facet, panel, coord, theme, geom_grobs, ...) {
 }
 
 #' @export
-facet_vars.null <- function(facet) ""
+lwplot_facet_vars.null <- function(facet) ""

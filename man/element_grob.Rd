@@ -14,5 +14,9 @@ usually at least position. See the source code for individual methods.}
 }
 \description{
 Generate grid grob from theme element
+
+When both packages are loaded, lwplot and ggplot2 element objects can be
+passed to either package's \code{element_grob()} function. Prefixed adapters
+convert between the representations without replacing foreign methods.
 }
 \keyword{internal}

@@ -210,7 +210,7 @@ tryapply <- function(lst, fun, ...) {
 }
 
 as_quoted <- function(x, env = parent.frame()) {
-  if (is.null(x)) return(structure(list(), env = env, class = "quoted"))
+  if (is.null(x)) return(structure(list(), env = env, class = c("lwplot_quoted", "quoted")))
   if (inherits(x, "quoted")) return(x)
   if (is.character(x) || is.factor(x)) {
     exprs <- lapply(as.character(x), function(z) parse(text = z)[[1]])
@@ -223,7 +223,7 @@ as_quoted <- function(x, env = parent.frame()) {
   } else {
     exprs <- list(x)
   }
-  structure(exprs, env = env, class = "quoted")
+  structure(exprs, env = env, class = c("lwplot_quoted", "quoted"))
 }
 
 as_quoted_formula <- function(x) {
@@ -242,7 +242,7 @@ as_quoted_formula <- function(x) {
   simplify(x)
 }
 
-names.quoted <- function(x) {
+names.lwplot_quoted <- function(x) {
   if (length(unclass(x)) == 0L) return(NULL)
   part_names <- vapply(unclass(x), function(z) paste(deparse(z), collapse = ""), character(1))
   user_names <- names(unclass(x))
@@ -250,20 +250,20 @@ names.quoted <- function(x) {
   unname(part_names)
 }
 
-c.quoted <- function(...) {
+c.lwplot_quoted <- function(...) {
   args <- list(...)
   out <- do.call(c, lapply(args, unclass))
   attr(out, "env") <- attr(args[[1]], "env")
-  class(out) <- "quoted"
+  class(out) <- c("lwplot_quoted", "quoted")
   out
 }
 
-`[.quoted` <- function(x, i, ...) {
+`[.lwplot_quoted` <- function(x, i, ...) {
   if (missing(i)) i <- TRUE
   env <- attr(x, "env")
   out <- unclass(x)[i]
   attr(out, "env") <- env
-  class(out) <- "quoted"
+  class(out) <- c("lwplot_quoted", "quoted")
   out
 }
 

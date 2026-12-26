@@ -116,11 +116,13 @@ remove_missing <- function(df, na.rm=FALSE, vars = names(df), name="", finite = 
   df
 }
 
-finite.cases <- function(x) UseMethod("finite.cases")
+lwplot_finite_cases <- function(x) UseMethod("lwplot_finite_cases")
+
+finite.cases <- lwplot_finite_cases
 # Returns a logical vector of same length as nrow(x). If all data on a row
 # is finite (not NA, NaN, Inf, or -Inf) return TRUE; otherwise FALSE.
 #' @export
-finite.cases.data.frame <- function(x) {
+lwplot_finite_cases.data.frame <- function(x) {
   finite_cases <- vapply(x, is.finite, logical(nrow(x)))
 
   # Need a special case test when x has exactly one row, because rowSums
@@ -247,7 +249,9 @@ firstUpper <- function(s) {
 }
 
 snake_class <- function(x) {
-  snakeize(class(x)[1])
+  classes <- class(x)
+  classes <- classes[classes != "lwplot_ggproto"]
+  snakeize(classes[1])
 }
 
 empty <- function(df) {

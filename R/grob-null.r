@@ -4,21 +4,21 @@
 #' @export
 zeroGrob <- function() .zeroGrob
 
-.zeroGrob <- grob(cl = "zeroGrob", name = "NULL")
+.zeroGrob <- grob(cl = c("lwplot_zeroGrob", "zeroGrob"), name = "NULL")
 #' @export
-#' @method widthDetails zeroGrob
-widthDetails.zeroGrob <- function(x) unit(0, "cm")
+#' @method widthDetails lwplot_zeroGrob
+widthDetails.lwplot_zeroGrob <- function(x) unit(0, "cm")
 #' @export
-#' @method heightDetails zeroGrob
-heightDetails.zeroGrob <- function(x) unit(0, "cm")
+#' @method heightDetails lwplot_zeroGrob
+heightDetails.lwplot_zeroGrob <- function(x) unit(0, "cm")
 #' @export
-#' @method grobWidth zeroGrob
-grobWidth.zeroGrob <- function(x) unit(0, "cm")
+#' @method grobWidth lwplot_zeroGrob
+grobWidth.lwplot_zeroGrob <- function(x) unit(0, "cm")
 #' @export
-#' @method grobHeight zeroGrob
-grobHeight.zeroGrob <- function(x) unit(0, "cm")
+#' @method grobHeight lwplot_zeroGrob
+grobHeight.lwplot_zeroGrob <- function(x) unit(0, "cm")
 #' @export
-#' @method drawDetails zeroGrob
-drawDetails.zeroGrob <- function(x, recording) {}
+#' @method drawDetails lwplot_zeroGrob
+drawDetails.lwplot_zeroGrob <- function(x, recording) {}
 
 is.zero <- function(x) is.null(x) || inherits(x, "zeroGrob")

@@ -15,6 +15,10 @@
 #'
 #' # See scale_manual for more flexibility
 scale_linetype <- function(..., na.value = "blank") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   discrete_scale("linetype", "linetype_d", linetype_pal(),
     na.value = na.value, ...)
 }
@@ -22,6 +26,10 @@ scale_linetype <- function(..., na.value = "blank") {
 #' @rdname scale_linetype
 #' @export
 scale_linetype_continuous <- function(...) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   stop("A continuous variable can not be mapped to linetype", call. = FALSE)
 }
 #' @rdname scale_linetype

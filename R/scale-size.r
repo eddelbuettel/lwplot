@@ -37,6 +37,10 @@ NULL
 scale_size_continuous <- function(name = waiver(), breaks = waiver(), labels = waiver(),
                                   limits = NULL, range = c(1, 6),
                                   trans = "identity", guide = "legend") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   continuous_scale("size", "area", area_pal(range), name = name,
     breaks = breaks, labels = labels, limits = limits, trans = trans,
     guide = guide)
@@ -47,6 +51,10 @@ scale_size_continuous <- function(name = waiver(), breaks = waiver(), labels = w
 scale_radius <- function(name = waiver(), breaks = waiver(), labels = waiver(),
                          limits = NULL, range = c(1, 6),
                          trans = "identity", guide = "legend") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   continuous_scale("size", "radius", rescale_pal(range), name = name,
     breaks = breaks, labels = labels, limits = limits, trans = trans,
     guide = guide)
@@ -60,6 +68,10 @@ scale_size <- scale_size_continuous
 #' @export
 #' @usage NULL
 scale_size_discrete <- function(..., range = c(2, 6)) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   warning("Using size for a discrete variable is not advised.", call. = FALSE)
   discrete_scale("size", "size_d", function(n) {
     area <- seq(range[1] ^ 2, range[2] ^ 2, length.out = n)
@@ -73,6 +85,10 @@ scale_size_discrete <- function(..., range = c(2, 6)) {
 #' @export
 #' @rdname scale_size
 scale_size_area <- function(..., max_size = 6) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   continuous_scale("size", "area",
     palette = abs_area(max_size),
     rescaler = rescale_max, ...)
@@ -82,6 +98,10 @@ scale_size_area <- function(..., max_size = 6) {
 #' @export
 #' @usage NULL
 scale_size_datetime <- function() {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   scale_size_continuous(trans = "time")
 }
 
@@ -89,6 +109,10 @@ scale_size_datetime <- function() {
 #' @export
 #' @usage NULL
 scale_size_date <- function() {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   scale_size_continuous(trans = "date")
 }
 

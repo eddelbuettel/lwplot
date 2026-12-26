@@ -28,10 +28,10 @@
 #' }
 NULL
 
-#' @method fortify glht
+#' @method lwplot_fortify glht
 #' @rdname fortify-multcomp
 #' @export
-fortify.glht <- function(model, data, ...) {
+lwplot_fortify.glht <- function(model, data, ...) {
   unrowname(data.frame(
     lhs = rownames(model$linfct),
     rhs = model$rhs,
@@ -41,9 +41,9 @@ fortify.glht <- function(model, data, ...) {
 }
 
 #' @rdname fortify-multcomp
-#' @method fortify confint.glht
+#' @method lwplot_fortify confint.glht
 #' @export
-fortify.confint.glht <- function(model, data, ...) {
+lwplot_fortify.confint.glht <- function(model, data, ...) {
   coef <- model$confint
   colnames(coef) <- tolower(colnames(coef))
 
@@ -55,10 +55,10 @@ fortify.confint.glht <- function(model, data, ...) {
     stringsAsFactors = FALSE))
 }
 
-#' @method fortify summary.glht
+#' @method lwplot_fortify summary.glht
 #' @rdname fortify-multcomp
 #' @export
-fortify.summary.glht <- function(model, data, ...) {
+lwplot_fortify.summary.glht <- function(model, data, ...) {
   coef <- as.data.frame(
     model$test[c("coefficients", "sigma", "tstat", "pvalues")])
   names(coef) <- c("estimate", "se", "t", "p")
@@ -72,10 +72,10 @@ fortify.summary.glht <- function(model, data, ...) {
 }
 
 
-#' @method fortify cld
+#' @method lwplot_fortify cld
 #' @rdname fortify-multcomp
 #' @export
-fortify.cld <- function(model, data, ...) {
+lwplot_fortify.cld <- function(model, data, ...) {
   unrowname(data.frame(
     lhs = names(model$mcletters$Letters),
     letters = model$mcletters$Letters,

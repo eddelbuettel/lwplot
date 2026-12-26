@@ -18,7 +18,8 @@ continuous_scale(
   expand = waiver(),
   na.value = NA_real_,
   trans = "identity",
-  guide = "legend"
+  guide = "legend",
+  super = ScaleContinuous
 )
 }
 \arguments{
@@ -87,6 +88,8 @@ discrete variables.}
   built into this package (see \code{as_trans}).}
 
 \item{guide}{Name of guide object, or object itself.}
+
+\item{super}{Parent ggproto object used to construct the scale.}
 }
 \description{
 Continuous scale constructor.

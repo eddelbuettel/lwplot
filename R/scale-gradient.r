@@ -55,6 +55,10 @@
 #' # Avoid red-green colour contrasts because ~10% of men have difficulty
 #' # seeing them
 scale_colour_gradient <- function(..., low = "#132B43", high = "#56B1F7", space = "Lab", na.value = "grey50", guide = "colourbar") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   continuous_scale("colour", "gradient", seq_gradient_pal(low, high, space),
     na.value = na.value, guide = guide, ...)
 }
@@ -62,6 +66,10 @@ scale_colour_gradient <- function(..., low = "#132B43", high = "#56B1F7", space 
 #' @rdname scale_gradient
 #' @export
 scale_fill_gradient <- function(..., low = "#132B43", high = "#56B1F7", space = "Lab", na.value = "grey50", guide = "colourbar") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   continuous_scale("fill", "gradient", seq_gradient_pal(low, high, space),
     na.value = na.value, guide = guide, ...)
 }
@@ -72,6 +80,10 @@ scale_fill_gradient <- function(..., low = "#132B43", high = "#56B1F7", space = 
 #' @rdname scale_gradient
 #' @export
 scale_colour_gradient2 <- function(..., low = muted("red"), mid = "white", high = muted("blue"), midpoint = 0, space = "Lab", na.value = "grey50", guide = "colourbar") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   continuous_scale("colour", "gradient2",
     div_gradient_pal(low, mid, high, space), na.value = na.value, guide = guide, ...,
     rescaler = mid_rescaler(mid = midpoint))
@@ -80,6 +92,10 @@ scale_colour_gradient2 <- function(..., low = muted("red"), mid = "white", high 
 #' @rdname scale_gradient
 #' @export
 scale_fill_gradient2 <- function(..., low = muted("red"), mid = "white", high = muted("blue"), midpoint = 0, space = "Lab", na.value = "grey50", guide = "colourbar") {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   continuous_scale("fill", "gradient2",
     div_gradient_pal(low, mid, high, space), na.value = na.value, guide = guide, ...,
     rescaler = mid_rescaler(mid = midpoint))
@@ -96,6 +112,10 @@ mid_rescaler <- function(mid) {
 #' @rdname scale_gradient
 #' @export
 scale_colour_gradientn <- function(..., colours, values = NULL, space = "Lab", na.value = "grey50", guide = "colourbar", colors) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   colours <- if (missing(colours)) colors else colours
 
   continuous_scale("colour", "gradientn",
@@ -104,6 +124,10 @@ scale_colour_gradientn <- function(..., colours, values = NULL, space = "Lab", n
 #' @rdname scale_gradient
 #' @export
 scale_fill_gradientn <- function(..., colours, values = NULL, space = "Lab", na.value = "grey50", guide = "colourbar", colors) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   colours <- if (missing(colours)) colors else colours
 
   continuous_scale("fill", "gradientn",

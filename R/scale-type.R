@@ -1,3 +1,52 @@
+foreign_scale_name <- function() {
+  calls <- sys.calls()
+  frames <- sys.frames()
+  for (i in seq_along(calls)) {
+    call <- calls[[i]]
+    if (!is.call(call) || length(call) == 0L) next
+    head <- call[[1L]]
+    if (!is.symbol(head) ||
+        !as.character(head) %in% c("find_scale", "add_missing")) next
+    caller <- tryCatch(sys.function(i), error = function(e) NULL)
+    if (!is.function(caller) ||
+        !identical(environmentName(environment(caller)), "ggplot2")) next
+    frame <- frames[[i]]
+    if (exists("scale", envir = frame, inherits = FALSE)) {
+      name <- get("scale", envir = frame, inherits = FALSE)
+    } else if (exists("scale_name", envir = frame, inherits = FALSE)) {
+      name <- get("scale_name", envir = frame, inherits = FALSE)
+    } else {
+      next
+    }
+    if (!is.character(name) || length(name) != 1L ||
+        !name %in% getNamespaceExports("ggplot2")) next
+    return(name)
+  }
+  NULL
+}
+
+foreign_guide_name <- function() {
+  calls <- sys.calls()
+  frames <- sys.frames()
+  for (i in seq_along(calls)) {
+    call <- calls[[i]]
+    if (!is.call(call) || length(call) == 0L) next
+    head <- call[[1L]]
+    if (!is.symbol(head) || !identical(as.character(head), "validate_guide")) next
+    caller <- tryCatch(sys.function(i), error = function(e) NULL)
+    if (!is.function(caller) ||
+        !identical(environmentName(environment(caller)), "ggplot2")) next
+    frame <- frames[[i]]
+    if (!exists("guide", envir = frame, inherits = FALSE)) next
+    guide <- get("guide", envir = frame, inherits = FALSE)
+    if (!is.character(guide) || length(guide) != 1L ||
+        !guide %in% c("legend", "colourbar", "colorbar")) next
+    name <- paste0("guide_", guide)
+    if (name %in% getNamespaceExports("ggplot2")) return(name)
+  }
+  NULL
+}
+
 find_scale <- function(aes, x, env = parent.frame()) {
   type <- scale_type(x)
   candidates <- paste("scale", aes, type, sep = "_")
@@ -37,35 +86,37 @@ find_global <- function(name, env, mode = "any") {
 }
 
 # Determine default type of a scale
-scale_type <- function(x) UseMethod("scale_type")
+lwplot_scale_type <- function(x) UseMethod("lwplot_scale_type")
+
+scale_type <- lwplot_scale_type
 
 #' @export
-scale_type.default <- function(x) {
+lwplot_scale_type.default <- function(x) {
   message("Don't know how to automatically pick scale for object of type ",
           paste(class(x), collapse = "/"), ". Defaulting to continuous.")
   "continuous"
 }
 
 #' @export
-scale_type.AsIs <- function(x) "identity"
+lwplot_scale_type.AsIs <- function(x) "identity"
 
 #' @export
-scale_type.logical <- function(x) "discrete"
+lwplot_scale_type.logical <- function(x) "discrete"
 
 #' @export
-scale_type.character <- function(x) "discrete"
+lwplot_scale_type.character <- function(x) "discrete"
 
 #' @export
-scale_type.ordered <- function(x) c("ordinal", "discrete")
+lwplot_scale_type.ordered <- function(x) c("ordinal", "discrete")
 
 #' @export
-scale_type.factor <- function(x) "discrete"
+lwplot_scale_type.factor <- function(x) "discrete"
 
 #' @export
-scale_type.POSIXt <- function(x) c("datetime", "continuous")
+lwplot_scale_type.POSIXt <- function(x) c("datetime", "continuous")
 
 #' @export
-scale_type.Date <- function(x) c("date", "continuous")
+lwplot_scale_type.Date <- function(x) c("date", "continuous")
 
 #' @export
-scale_type.numeric <- function(x) "continuous"
+lwplot_scale_type.numeric <- function(x) "continuous"

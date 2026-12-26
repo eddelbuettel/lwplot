@@ -2,19 +2,19 @@
 % Please edit documentation in R/fortify-multcomp.r
 \name{fortify-multcomp}
 \alias{fortify-multcomp}
-\alias{fortify.glht}
-\alias{fortify.confint.glht}
-\alias{fortify.summary.glht}
-\alias{fortify.cld}
+\alias{lwplot_fortify.glht}
+\alias{lwplot_fortify.confint.glht}
+\alias{lwplot_fortify.summary.glht}
+\alias{lwplot_fortify.cld}
 \title{Fortify methods for objects produced by \pkg{multcomp}}
 \usage{
-\method{fortify}{glht}(model, data, ...)
+\method{lwplot_fortify}{glht}(model, data, ...)
 
-\method{fortify}{confint.glht}(model, data, ...)
+\method{lwplot_fortify}{confint.glht}(model, data, ...)
 
-\method{fortify}{summary.glht}(model, data, ...)
+\method{lwplot_fortify}{summary.glht}(model, data, ...)
 
-\method{fortify}{cld}(model, data, ...)
+\method{lwplot_fortify}{cld}(model, data, ...)
 }
 \arguments{
 \item{model}{an object of class \code{glht}, \code{confint.glht},

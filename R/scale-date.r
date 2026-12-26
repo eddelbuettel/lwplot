@@ -42,6 +42,10 @@ scale_x_date <- function(name = waiver(),
                          labels = waiver(), date_labels = waiver(),
                          minor_breaks = waiver(), date_minor_breaks = waiver(),
                          limits = NULL, expand = waiver()) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
 
   scale_datetime(c("x", "xmin", "xmax", "xend"), "date",
     name = name,
@@ -59,6 +63,10 @@ scale_y_date <- function(name = waiver(),
                          labels = waiver(), date_labels = waiver(),
                          minor_breaks = waiver(), date_minor_breaks = waiver(),
                          limits = NULL, expand = waiver()) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
 
   scale_datetime(c("y", "ymin", "ymax", "yend"), "date",
     name = name,
@@ -77,6 +85,10 @@ scale_x_datetime <- function(name = waiver(),
                              labels = waiver(), date_labels = waiver(),
                              minor_breaks = waiver(), date_minor_breaks = waiver(),
                              limits = NULL, expand = waiver()) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
 
   scale_datetime(c("x", "xmin", "xmax", "xend"), "time",
     name = name,
@@ -95,6 +107,10 @@ scale_y_datetime <- function(name = waiver(),
                              labels = waiver(), date_labels = waiver(),
                              minor_breaks = waiver(), date_minor_breaks = waiver(),
                              limits = NULL, expand = waiver()) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
 
   scale_datetime(c("y", "ymin", "ymax", "yend"), "time",
     name = name,
@@ -128,16 +144,10 @@ scale_datetime <- function(aesthetics, trans,
     labels <- date_format(date_labels)
   }
 
-  sc <- continuous_scale(aesthetics, name, identity,
-    breaks = breaks, minor_breaks = minor_breaks, labels = labels,
-    guide = "none", trans = trans, ...)
-
-  # TODO: Fix this hack. We're reassigning the parent ggproto object, but this
-  # object should in the first place be created with the correct parent.
   scale_class <- switch(trans, date = ScaleContinuousDate, time = ScaleContinuousDatetime)
-  sc$super <- scale_class
-  class(sc) <- class(scale_class)
-  sc
+  continuous_scale(aesthetics, name, identity,
+    breaks = breaks, minor_breaks = minor_breaks, labels = labels,
+    guide = "none", trans = trans, ..., super = scale_class)
 }
 
 

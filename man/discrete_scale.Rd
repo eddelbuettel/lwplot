@@ -15,7 +15,8 @@ discrete_scale(
   expand = waiver(),
   na.value = NA,
   drop = TRUE,
-  guide = "legend"
+  guide = "legend",
+  super = ScaleDiscrete
 )
 }
 \arguments{
@@ -65,6 +66,8 @@ The default, \code{TRUE}, uses the levels that appear in the data;
 
 \item{guide}{the name of, or actual function, used to create the
 guide. See \code{\link{guides}} for more info.}
+
+\item{super}{Parent ggproto object used to construct the scale.}
 }
 \description{
 Discrete scale constructor.

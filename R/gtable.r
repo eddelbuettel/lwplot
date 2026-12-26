@@ -13,7 +13,7 @@ gtable <- function(widths = list(), heights = list(), respect = FALSE,
   grid::gTree(grobs = list(), layout = layout, widths = widths,
               heights = heights, respect = respect, name = name,
               rownames = rownames, colnames = colnames, vp = vp,
-              cl = "gtable")
+              cl = c("lwplot_gtable", "gtable"))
 }
 
 is.gtable <- function(x) inherits(x, "gtable")
@@ -290,7 +290,7 @@ rbind_gtable <- function(x, y, size = "max") {
   x
 }
 
-cbind.gtable <- function(..., size = "max", z = NULL) {
+cbind.lwplot_gtable <- function(..., size = "max", z = NULL) {
   gtables <- list(...)
   if (!is.null(z)) {
     gtables <- z_arrange_gtables(gtables, z)
@@ -298,7 +298,7 @@ cbind.gtable <- function(..., size = "max", z = NULL) {
   Reduce(function(x, y) cbind_gtable(x, y, size = size), gtables)
 }
 
-rbind.gtable <- function(..., size = "max", z = NULL) {
+rbind.lwplot_gtable <- function(..., size = "max", z = NULL) {
   gtables <- list(...)
   if (!is.null(z)) {
     gtables <- z_arrange_gtables(gtables, z)
@@ -306,7 +306,7 @@ rbind.gtable <- function(..., size = "max", z = NULL) {
   Reduce(function(x, y) rbind_gtable(x, y, size = size), gtables)
 }
 
-dim.gtable <- function(x) c(length(x$heights), length(x$widths))
+dim.lwplot_gtable <- function(x) c(length(x$heights), length(x$widths))
 
 vpname <- function(row) {
   row <- unclass(row)
@@ -324,7 +324,7 @@ gtable_layout <- function(x) {
                     respect = x$respect)
 }
 
-makeContext.gtable <- function(x) {
+makeContext.lwplot_gtable <- function(x) {
   layoutvp <- viewport(layout = gtable_layout(x), name = x$name)
   if (is.null(x$vp)) {
     x$vp <- layoutvp
@@ -334,7 +334,7 @@ makeContext.gtable <- function(x) {
   x
 }
 
-makeContent.gtable <- function(x) {
+makeContent.lwplot_gtable <- function(x) {
   child_name <- vpname(x$layout)
   children_vps <- mapply(child_vp, vp_name = child_name,
                         t = x$layout$t, r = x$layout$r,
@@ -346,13 +346,13 @@ makeContent.gtable <- function(x) {
   setChildren(x, do.call(grid::gList, x$grobs[ord]))
 }
 
-widthDetails.gtable <- function(x) grid::absolute.size(gtable_width(x))
+widthDetails.lwplot_gtable <- function(x) grid::absolute.size(gtable_width(x))
 
-heightDetails.gtable <- function(x) grid::absolute.size(gtable_height(x))
+heightDetails.lwplot_gtable <- function(x) grid::absolute.size(gtable_height(x))
 
-dimnames.gtable <- function(x, ...) list(x$rownames, x$colnames)
+dimnames.lwplot_gtable <- function(x, ...) list(x$rownames, x$colnames)
 
-`dimnames<-.gtable` <- function(x, value) {
+`dimnames<-.lwplot_gtable` <- function(x, value) {
   x$rownames <- value[[1]]
   x$colnames <- value[[2]]
   if (anyDuplicated(x$rownames)) {
@@ -363,7 +363,7 @@ dimnames.gtable <- function(x, ...) list(x$rownames, x$colnames)
   }
   x
 }
-`[.gtable` <- function(x, i, j) {
+`[.lwplot_gtable` <- function(x, i, j) {
   rows <- stats::setNames(seq_along(x$heights), rownames(x))[i]
   cols <- stats::setNames(seq_along(x$widths), colnames(x))[j]
   rows_cur <- stats::na.omit(rows)
@@ -401,3 +401,50 @@ dimnames.gtable <- function(x, ...) list(x$rownames, x$colnames)
   }
   x
 }
+
+
+length.lwplot_gtable <- function(x) length(x$grobs)
+
+print.lwplot_gtable <- function(x, zsort = FALSE, ...) {
+  cat("TableGrob (", length(x$heights), " x ", length(x$widths),
+      ") \"", x$name, "\": ", length(x$grobs), " grobs\n", sep = "")
+  if (nrow(x$layout) == 0) return(invisible(x))
+  pos <- as.data.frame(format(as.matrix(x$layout[c("t", "r", "b", "l")])),
+                       stringsAsFactors = FALSE)
+  grobNames <- vapply(x$grobs, as.character, character(1))
+  info <- data.frame(
+    z = x$layout$z,
+    cells = paste("(", pos$t, "-", pos$b, ",", pos$l, "-", pos$r, ")", sep = ""),
+    name = x$layout$name,
+    grob = grobNames
+  )
+  if (zsort) info <- info[order(x$layout$z), ]
+  print(info)
+  invisible(x)
+}
+
+t.lwplot_gtable <- function(x) {
+  new <- x
+  layout <- unclass(x$layout)
+  old_lay <- layout
+  layout$t <- old_lay$l
+  layout$r <- old_lay$b
+  layout$b <- old_lay$r
+  layout$l <- old_lay$t
+  new$layout <- new_data_frame(layout)
+  new$widths <- x$heights
+  new$heights <- x$widths
+  new
+}
+
+plot.lwplot_gtable <- function(x, bg = NULL, grill = NULL, ...) {
+  grid.newpage()
+  if (!is.null(bg)) grid.rect(gp = gpar(fill = bg))
+  if (!is.null(grill)) {
+    grid <- seq(0, 1, length.out = 20)
+    grid.grill(h = grid, v = grid, gp = gpar(col = grill))
+  }
+  grid.draw(x)
+}
+
+as.gtable.lwplot_gtable <- function(x, ...) x

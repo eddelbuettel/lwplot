@@ -25,6 +25,10 @@
 #' # Or for short:
 #' d %+% dsmall
 scale_shape <- function(..., solid = TRUE) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   discrete_scale("shape", "shape_d", shape_pal(solid), ...)
 }
 
@@ -37,5 +41,9 @@ scale_shape_discrete <- scale_shape
 #' @export
 #' @usage NULL
 scale_shape_continuous <- function(...) {
+  .foreign_scale <- foreign_scale_name()
+  if (!is.null(.foreign_scale)) {
+    return(getExportedValue("ggplot2", .foreign_scale)())
+  }
   stop("A continuous variable can not be mapped to shape", call. = FALSE)
 }

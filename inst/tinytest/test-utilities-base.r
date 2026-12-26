@@ -52,7 +52,7 @@ minus_quoted <- lwplot:::as_quoted(~x - y)
 expect_equal(length(minus_quoted), 1)
 expect_identical(minus_quoted[[1]], quote(x - y))
 named_quoted <- structure(list(a = quote(x), b = quote(y)),
-  class = "quoted", env = globalenv())
+  class = c("lwplot_quoted", "quoted"), env = globalenv())
 expect_identical(names(named_quoted), c("a", "b"))
 subset_quoted <- named_quoted[]
 expect_true(inherits(subset_quoted, "quoted"))

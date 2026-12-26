@@ -60,7 +60,7 @@ guides <- function(...) {
   args <- list(...)
   if (is.list(args[[1]]) && !inherits(args[[1]], "guide")) args <- args[[1]]
   args <- rename_aes(args)
-  structure(args, class = "guides")
+  structure(args, class = c("lwplot_guides", "guides"))
 }
 
 update_guides <- function(p, guides) {
@@ -284,10 +284,18 @@ guides_build <- function(ggrobs, theme) {
 
 # S3 dispatches
 
-guide_train <- function(...) UseMethod("guide_train")
+lwplot_guide_train <- function(...) UseMethod("lwplot_guide_train")
 
-guide_merge <- function(...) UseMethod("guide_merge")
+guide_train <- lwplot_guide_train
 
-guide_geom <- function(...) UseMethod("guide_geom")
+lwplot_guide_merge <- function(...) UseMethod("lwplot_guide_merge")
 
-guide_gengrob <- function(...) UseMethod("guide_gengrob")
+guide_merge <- lwplot_guide_merge
+
+lwplot_guide_geom <- function(...) UseMethod("lwplot_guide_geom")
+
+guide_geom <- lwplot_guide_geom
+
+lwplot_guide_gengrob <- function(...) UseMethod("lwplot_guide_gengrob")
+
+guide_gengrob <- lwplot_guide_gengrob

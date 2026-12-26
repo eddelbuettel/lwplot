@@ -5,7 +5,7 @@
 element_blank <- function() {
   structure(
     list(),
-    class = c("element_blank", "element")
+    class = c("lwplot_element_blank", "lwplot_element", "element_blank", "element")
   )
 }
 
@@ -28,7 +28,7 @@ element_rect <- function(fill = NULL, colour = NULL, size = NULL,
   if (!is.null(color))  colour <- color
   out <- list(fill = fill, colour = colour, size = size, linetype = linetype)
   if (!is.null(linewidth)) out$linewidth <- linewidth
-  out <- structure(out, class = c("element_rect", "element"))
+  out <- structure(out, class = c("lwplot_element_rect", "lwplot_element", "element_rect", "element"))
   if (!is.null(inherit.blank)) attr(out, "inherit.blank") <- inherit.blank
   out
 }
@@ -50,7 +50,7 @@ element_line <- function(colour = NULL, size = NULL, linetype = NULL,
   if (!is.null(color))  colour <- color
   out <- list(colour = colour, size = size, linetype = linetype, lineend = lineend)
   if (!is.null(linewidth)) out$linewidth <- linewidth
-  out <- structure(out, class = c("element_line", "element"))
+  out <- structure(out, class = c("lwplot_element_line", "lwplot_element", "element_line", "element"))
   if (!is.null(inherit.blank)) attr(out, "inherit.blank") <- inherit.blank
   out
 }
@@ -85,7 +85,7 @@ element_text <- function(family = NULL, face = NULL, colour = NULL,
     list(family = family, face = face, colour = colour, size = size,
       hjust = hjust, vjust = vjust, angle = angle, lineheight = lineheight,
       margin = margin, debug = debug),
-    class = c("element_text", "element")
+    class = c("lwplot_element_text", "lwplot_element", "element_text", "element")
   )
   if (!is.null(inherit.blank)) attr(out, "inherit.blank") <- inherit.blank
   out
@@ -93,7 +93,7 @@ element_text <- function(family = NULL, face = NULL, colour = NULL,
 
 
 #' @export
-print.element <- function(x, ...) utils::str(x)
+print.lwplot_element <- function(x, ...) utils::str(x)
 
 
 #' Relative sizing for theme elements
@@ -106,11 +106,11 @@ print.element <- function(x, ...) utils::str(x)
 #'   theme(axis.title.x = element_text(size = rel(2.5)))
 #' @export
 rel <- function(x) {
-  structure(x, class = "rel")
+  structure(x, class = c("lwplot_rel", "rel"))
 }
 
 #' @export
-print.rel <- function(x, ...) print(noquote(paste(x, " *", sep = "")))
+print.lwplot_rel <- function(x, ...) print(noquote(paste(x, " *", sep = "")))
 
 #' Reports whether x is a rel object
 #' @param x An object to test
@@ -143,20 +143,26 @@ theme_linewidth <- function(element, size = NULL, linewidth = NULL) {
 
 #' Generate grid grob from theme element
 #'
+#' When both packages are loaded, lwplot and ggplot2 element objects can be
+#' passed to either package's \code{element_grob()} function. Prefixed adapters
+#' convert between the representations without replacing foreign methods.
+#'
 #' @param element Theme element, i.e. \code{element_rect} or similar.
 #' @param ... Other arguments to control specific of rendering. This is
 #'   usually at least position. See the source code for individual methods.
 #' @keywords internal
 #' @export
-element_grob <- function(element, ...) {
-  UseMethod("element_grob")
+lwplot_element_grob <- function(element, ...) {
+  UseMethod("lwplot_element_grob")
 }
 
-#' @export
-element_grob.element_blank <- function(element, ...)  zeroGrob()
+element_grob <- lwplot_element_grob
 
 #' @export
-element_grob.element_rect <- function(element, x = 0.5, y = 0.5,
+lwplot_element_grob.lwplot_element_blank <- function(element, ...)  zeroGrob()
+
+#' @export
+lwplot_element_grob.lwplot_element_rect <- function(element, x = 0.5, y = 0.5,
   width = 1, height = 1,
   fill = NULL, colour = NULL, size = NULL, linetype = NULL, linewidth = NULL, ...) {
 
@@ -172,7 +178,7 @@ element_grob.element_rect <- function(element, x = 0.5, y = 0.5,
 
 
 #' @export
-element_grob.element_text <- function(element, label = "", x = NULL, y = NULL,
+lwplot_element_grob.lwplot_element_text <- function(element, label = "", x = NULL, y = NULL,
   family = NULL, face = NULL, colour = NULL, size = NULL,
   hjust = NULL, vjust = NULL, angle = NULL, lineheight = NULL,
   margin = NULL, expand_x = FALSE, expand_y = FALSE, ...) {
@@ -205,7 +211,7 @@ element_grob.element_text <- function(element, label = "", x = NULL, y = NULL,
 
 
 #' @export
-element_grob.element_line <- function(element, x = 0:1, y = 0:1,
+lwplot_element_grob.lwplot_element_line <- function(element, x = 0:1, y = 0:1,
   colour = NULL, size = NULL, linetype = NULL, lineend = NULL,
   default.units = "npc", id.lengths = NULL, linewidth = NULL, ...) {
 
@@ -223,6 +229,24 @@ element_grob.element_line <- function(element, x = 0:1, y = 0:1,
   )
 }
 
+
+lwplot_element_grob.default <- function(element, ...) {
+  element <- normalize_element(element)
+  if (!inherits(element, "lwplot_element")) {
+    stop("Unknown theme element class: ", paste(class(element), collapse = "/"),
+         call. = FALSE)
+  }
+  lwplot_element_grob(element, ...)
+}
+
+lwplot_element_grob_foreign <- function(element, ...) {
+  converted <- as_ggplot2_element(element)
+  element_grob_fun <- ggplot2_helper("element_grob")
+  if (is.null(converted) || is.null(element_grob_fun)) {
+    stop("Cannot convert this theme element for ggplot2", call. = FALSE)
+  }
+  element_grob_fun(converted, ...)
+}
 
 
 # Define an element's class and what other elements it inherits from
@@ -404,7 +428,7 @@ is_foreign_element <- function(x) {
 normalize_element <- function(x) {
   if (is.null(x)) return(NULL)
   if (grid::is.unit(x)) return(normalize_unit(x))
-  if (!inherits(x, "element") || !is_foreign_element(x)) return(x)
+  if (!inherits(x, "element") || inherits(x, "lwplot_element")) return(x)
   if (inherits(x, "element_blank")) return(element_blank())
   if (!inherits(x, "element_line") && !inherits(x, "element_rect") &&
       !inherits(x, "element_text")) {
@@ -551,6 +575,13 @@ as_ggplot2_element <- function(x) {
   args$inherit.blank <- element_inherit_blank(x)
   args <- args[!vapply(args, is.null, logical(1))]
   do.call(constructor, args)
+}
+
+as_lwplot_theme <- function(x) {
+  if (!is.theme(x)) {
+    stop("`x` must be a theme object", call. = FALSE)
+  }
+  normalize_theme(x)
 }
 
 as_ggplot2_theme <- function(x) {

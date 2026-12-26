@@ -9,12 +9,14 @@
 #' @return a ggplot object
 #' @export
 #' @seealso \code{\link{ggplot}} and \code{\link{fortify}}
-autoplot <- function(object, ...) {
-  UseMethod("autoplot")
+lwplot_autoplot <- function(object, ...) {
+  UseMethod("lwplot_autoplot")
 }
 
+autoplot <- lwplot_autoplot
+
 #' @export
-autoplot.default <- function(object, ...) {
+lwplot_autoplot.default <- function(object, ...) {
   stop("Objects of type ", paste(class(object), collapse = "/"),
     " not supported by autoplot.", call. = FALSE)
 }

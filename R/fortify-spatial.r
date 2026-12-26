@@ -16,7 +16,7 @@
 #' @param data not used by this method
 #' @param region name of variable used to split up regions
 #' @param ... not used by this method
-#' @name fortify.sf
+#' @name lwplot_fortify.sf
 #' @seealso \code{\link{geom_polygon}}
 #' @examples
 #' if (requireNamespace("sf", quietly = TRUE)) {
@@ -39,15 +39,15 @@ NULL
 
 #' @rdname ggplot
 #' @export
-#' @method ggplot sf
-ggplot.sf <- function(data, mapping = aes(), ..., environment = parent.frame()) {
-  ggplot.data.frame(fortify(data, ...), mapping, environment = environment)
+#' @method lwplot_ggplot sf
+lwplot_ggplot.sf <- function(data, mapping = aes(), ..., environment = parent.frame()) {
+  lwplot_ggplot.data.frame(fortify(data, ...), mapping, environment = environment)
 }
 
-#' @rdname fortify.sf
+#' @rdname lwplot_fortify.sf
 #' @export
-#' @method fortify sf
-fortify.sf <- function(model, data, region = NULL, ...) {
+#' @method lwplot_fortify sf
+lwplot_fortify.sf <- function(model, data, region = NULL, ...) {
   geoms <- sf::st_geometry(model)
 
   if (is.null(region)) {
@@ -77,10 +77,10 @@ fortify.sf <- function(model, data, region = NULL, ...) {
   unrowname(out)
 }
 
-#' @rdname fortify.sf
+#' @rdname lwplot_fortify.sf
 #' @export
-#' @method fortify sfc
-fortify.sfc <- function(model, data, ...) {
+#' @method lwplot_fortify sfc
+lwplot_fortify.sfc <- function(model, data, ...) {
   if (length(model) == 0) {
     return(sfc_empty())
   }

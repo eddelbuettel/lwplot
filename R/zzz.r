@@ -1,51 +1,116 @@
+mixed_s7_guard <- function(e1, e2) {
+  stop(
+    "Cannot combine lwplot and ggplot2 objects with `+`. Use constructors from one package and convert themes explicitly with `as_lwplot_theme()` or `as_ggplot2_theme()`.",
+    call. = FALSE
+  )
+}
 
-.reload_s3 <- function() {
-  env <- asNamespace("lwplot")
-  for (cls in c("ggproto", "ggproto_parent")) {
-    registerS3method("$", cls, env[[paste0("$.", cls)]], env)
+.register_mixed_s7 <- function() {
+  if (!isNamespaceLoaded("ggplot2") || !isNamespaceLoaded("S7")) {
+    return(invisible(NULL))
   }
-  registerS3method("[[", "ggproto", env$`[[.ggproto`, env)
-  registerS3method("as.list", "ggproto", env$`as.list.ggproto`, env)
-  registerS3method("format", "ggproto", env$`format.ggproto`, env)
-  registerS3method("format", "ggproto_method", env$`format.ggproto_method`, env)
-  registerS3method("print", "ggproto", env$`print.ggproto`, env)
-  registerS3method("print", "ggproto_method", env$`print.ggproto_method`, env)
-  registerS3method("+", "lwplot", env$`+.lwplot`, env)
-  registerS3method("+", "lwplot_theme", env$`+.lwplot_theme`, env)
-  registerS3method("+", "theme", env$`+.theme`, env)
-  registerS3method("+", "ggplot", env$`+.ggplot`, env)
-  registerS3method("ggplot", "data.frame", env$`ggplot.data.frame`, env)
-  registerS3method("ggplot", "default", env$`ggplot.default`, env)
-  registerS3method("print", "ggplot", env$`print.ggplot`, env)
-  registerS3method("print", "lwplot", env$`print.lwplot`, env)
-  registerS3method("print", "lwplot_theme", env$`print.lwplot_theme`, env)
-  registerS3method("plot", "ggplot", env$`plot.ggplot`, env)
-  registerS3method("plot", "lwplot", env$`plot.lwplot`, env)
-  registerS3method("summary", "ggplot", env$`summary.ggplot`, env)
-  registerS3method("summary", "lwplot", env$`summary.lwplot`, env)
-  registerS3method("grid.draw", "lwplot", env$`grid.draw.lwplot`, env)
-  # gtable S3 methods (same pattern as ggproto)
-  for (gen in c("dim", "dimnames", "dimnames<-", "cbind", "rbind", "[")) {
-    registerS3method(gen, "gtable", env[[paste0(gen, ".gtable")]], env)
+  s7 <- asNamespace("S7")
+  if (!exists("base_ops", envir = s7, inherits = FALSE)) {
+    return(invisible(NULL))
   }
-  registerS3method("makeContext", "gtable", env$`makeContext.gtable`, env)
-  registerS3method("makeContent", "gtable", env$`makeContent.gtable`, env)
-  registerS3method("widthDetails", "gtable", env$`widthDetails.gtable`, env)
-  registerS3method("heightDetails", "gtable", env$`heightDetails.gtable`, env)
+  ops <- get("base_ops", envir = s7, inherits = FALSE)
+  if (is.null(ops[["+"]])) return(invisible(NULL))
+  new_s3_class <- getExportedValue("S7", "new_S3_class")
+  get_method <- getExportedValue("S7", "method")
+  register_method <- get("method<-", envir = s7, inherits = FALSE)
+  native_classes <- c("lwplot", "lwplot_theme")
+  foreign_classes <- c("ggplot2::ggplot", "ggplot2::theme")
+  for (native_class in native_classes) {
+    for (foreign_class in foreign_classes) {
+      signatures <- list(
+        list(new_s3_class(native_class), new_s3_class(foreign_class)),
+        list(new_s3_class(foreign_class), new_s3_class(native_class))
+      )
+      for (signature in signatures) {
+        existing <- tryCatch(get_method(ops[["+"]], class = signature),
+                             error = function(e) NULL)
+        if (!is.null(existing)) next
+        op <- register_method(
+          ops[["+"]], signature, mixed_s7_guard
+        )
+        ops[["+"]] <- op
+      }
+    }
+  }
   invisible(NULL)
 }
-.onAttach <- function(...) {
-  ## if (!interactive() || stats::runif(1) > 0.1) return()
 
-  ## tips <- c(
-  ##   "Need help? Try the ggplot2 mailing list: http://groups.google.com/group/ggplot2.",
-  ##   "Find out what's changed in ggplot2 at http://github.com/hadley/ggplot2/releases.",
-  ##   "Use suppressPackageStartupMessages() to eliminate package startup messages.",
-  ##   "Stackoverflow is a great place to get help: http://stackoverflow.com/tags/ggplot2.",
-  ##   "Need help getting started? Try the cookbook for R: http://www.cookbook-r.com/Graphs/",
-  ##   "Want to understand how all the pieces fit together? Buy the ggplot2 book: http://ggplot2.org/book/"
-  ## )
+ggplot_add_lwplot_guard <- function(object, plot, ...) {
+  mixed_s7_guard(object, plot)
+}
 
-  ## tip <- sample(tips, 1)
-  ## packageStartupMessage(paste(strwrap(tip), collapse = "\n"))
+.register_ggplot_add_s3 <- function() {
+  if (!isNamespaceLoaded("ggplot2")) return(invisible(NULL))
+  ns <- asNamespace("ggplot2")
+  if (!exists("ggplot_add", envir = ns, inherits = FALSE)) {
+    return(invisible(NULL))
+  }
+  for (class in c(
+    "lwplot", "lwplot_theme", "lwplot_ggproto", "lwplot_uneval",
+    "lwplot_quoted", "lwplot_facet", "lwplot_guides", "lwplot_labels"
+  )) {
+    registerS3method(
+      "ggplot_add", class, ggplot_add_lwplot_guard, envir = ns
+    )
+  }
+  invisible(NULL)
+}
+
+.register_element_grob_s3 <- function() {
+  if (!isNamespaceLoaded("ggplot2")) return(invisible(NULL))
+  ns <- asNamespace("ggplot2")
+  if (!exists("element_grob", envir = ns, inherits = FALSE)) {
+    return(invisible(NULL))
+  }
+  for (class in c(
+    "lwplot_element_blank", "lwplot_element_line",
+    "lwplot_element_rect", "lwplot_element_text"
+  )) {
+    existing <- tryCatch(
+      utils::getS3method("element_grob", class, envir = ns),
+      error = function(e) NULL
+    )
+    if (!is.null(existing) &&
+        !identical(environmentName(environment(existing)), "lwplot")) next
+    registerS3method(
+      "element_grob", class, lwplot_element_grob_foreign, envir = ns
+    )
+  }
+  invisible(NULL)
+}
+
+.reload_s3 <- function() {
+  .register_gtable_s3()
+  .register_ggplot_add_s3()
+  .register_element_grob_s3()
+  .register_mixed_s7()
+  invisible(NULL)
+}
+
+.register_gtable_s3 <- function() {
+  if (!isNamespaceLoaded("gtable")) return(invisible(NULL))
+  registerS3method("as.gtable", "lwplot_gtable",
+                   get("as.gtable.lwplot_gtable", envir = asNamespace("lwplot")),
+                   envir = asNamespace("gtable"))
+  invisible(NULL)
+}
+
+.onLoad <- function(...) {
+  setHook(packageEvent("gtable", "onLoad"),
+          function(...) .register_gtable_s3(), action = "replace")
+  setHook(packageEvent("ggplot2", "onLoad"),
+          function(...) {
+            .register_ggplot_add_s3()
+            .register_element_grob_s3()
+            .register_mixed_s7()
+          }, action = "replace")
+  .register_gtable_s3()
+  .register_ggplot_add_s3()
+  .register_element_grob_s3()
+  .register_mixed_s7()
 }

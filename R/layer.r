@@ -77,6 +77,7 @@ layer <- function(geom = NULL, stat = NULL,
   }
 
   data <- fortify(data)
+  mapping <- normalize_mapping(mapping)
   if (!is.null(mapping) && !inherits(mapping, "uneval")) {
     stop("Mapping must be created by `aes()` or `aes_()`", call. = FALSE)
   }
@@ -135,11 +136,11 @@ Layer <- ggproto("Layer", NULL,
     if (!is.null(self$mapping)) {
       cat("mapping:", clist(self$mapping), "\n")
     }
-    cat(snakeize(class(self$geom)[[1]]), ": ", clist(self$geom_params), "\n",
+    cat(snake_class(self$geom), ": ", clist(self$geom_params), "\n",
       sep = "")
-    cat(snakeize(class(self$stat)[[1]]), ": ", clist(self$stat_params), "\n",
+    cat(snake_class(self$stat), ": ", clist(self$stat_params), "\n",
       sep = "")
-    cat(snakeize(class(self$position)[[1]]), "\n")
+    cat(snake_class(self$position), "\n")
   },
 
   layer_data = function(self, plot_data) {

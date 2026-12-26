@@ -72,7 +72,7 @@
 #' ggplot(mod, aes(.hat, .cooksd)) +
 #'   geom_point(aes(size = .cooksd / .hat)) +
 #'   scale_size_area()
-fortify.lm <- function(model, data = model$model, ...) {
+lwplot_fortify.lm <- function(model, data = model$model, ...) {
   infl <- stats::influence(model, do.coef = FALSE)
   data$.hat <- infl$hat
   data$.sigma <- infl$sigma
