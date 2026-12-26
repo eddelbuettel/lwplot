@@ -23,7 +23,7 @@ Imports: digest, grid, gtable (>= 0.1.1), MASS, plyr (>= 1.7.1),
         reshape2, scales (>= 0.3.0), stats
 ```
 
-Version 2.2.0 introduced the `tibble` and `lazyeval`:
+Version 2.2.0 of ggplot2 introduced the `tibble` and `lazyeval`:
 
 ```
 Depends: R (>= 3.1)
@@ -31,7 +31,7 @@ Imports: digest, grid, gtable (>= 0.1.1), MASS, plyr (>= 1.7.1),
         reshape2, scales (>= 0.4.1), stats, tibble, lazyeval
 ```
 
-Version 3.0.0 adds `rlang`, `mgcv`, `viridisLite`, `withr`:
+Version 3.0.0 of ggplot2 adds `rlang`, `mgcv`, `viridisLite`, `withr`:
 
 ```
 Depends: R (>= 3.1)
@@ -68,10 +68,14 @@ maintain and more performant. But this was a useful experiment.
 And of course it still passes all tests, and renders _e.g._ all the plots in
 [Getting Started with R](https://github.com/eddelbuettel/gsir-te).
 
-We also enabled test coverage reporting, and have raised test coverage from
-the initial level of just 63.1% of lines of code to (currently) 98.5% of
-lines, nearly trippling the number of tests from 712 (in ggplot2 2.1.0) to
-now 2077 test assertions.
+Version 0.0.4 of lwplot adds support for the newer ggplot2 theme format, and
+allows concurrent load or use (not that we envision that, but it also avoids
+'method overwrites' warnings on load).
+
+We have enabled test coverage reporting, and have raised test coverage from
+the initial level of just 63.1% of lines of code to (currently) 92.5% of
+lines, more than trippling the number of tests from 712 (in ggplot2 2.1.0) to
+now 2229 test assertions.
 
 ### Who
 
