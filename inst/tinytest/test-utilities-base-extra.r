@@ -1,0 +1,17 @@
+library(tinytest)
+library(lwplot)
+
+count_data <- data.frame(g = c("a", "a", "b"), w = c(1, 2, 4))
+expect_equal(lwplot:::count(count_data), data.frame(freq = 3L))
+expect_equal(length(lwplot:::as_quoted(1:2)), 1L)
+expect_equal(lwplot:::eval_quoted(list(x = quote(x)), envir = data.frame(x = 1)), list(x = 1))
+expect_null(lwplot:::unique_combs(data.frame()))
+
+x <- factor("a", levels = c("a", paste0("x", 1:49999)))
+y <- factor("b", levels = c("b", paste0("y", 1:49999)))
+large_id <- lwplot:::id(list(x, y))
+expect_equal(as.integer(large_id), 1L)
+expect_equal(attr(large_id, "n"), 2.5e9)
+small_id <- lwplot:::id(list(x, y), drop = TRUE)
+expect_equal(as.integer(small_id), 1L)
+expect_equal(attr(small_id, "n"), 1)

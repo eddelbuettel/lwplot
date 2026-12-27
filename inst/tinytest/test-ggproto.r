@@ -74,3 +74,50 @@ expect_true(any(grepl("<Inner function (f)>", plain_output, fixed = TRUE)))
 referenced <- eval(parse(text = "function(x) x", keep.source = TRUE))
 referenced_output <- format(ggproto("Referenced", f = referenced)$f)
 expect_true(grepl("function(x) x", referenced_output, fixed = TRUE))
+
+expect_error(lwplot:::as_lwplot_ggproto(1), "must be a ggproto object")
+expect_null(lwplot:::ggproto_super(1))
+environment_summary <- new.env(parent = emptyenv())
+environment_summary$x <- 1
+expect_identical(lwplot:::object_summaries(environment_summary), "x: 1")
+
+if (requireNamespace("ggplot2", quietly = TRUE)) {
+  foreign <- ggplot2::ggproto(
+    "Foreign",
+    x = 1,
+    value = function(self) self$x
+  )
+  adapted <- lwplot:::as_lwplot_ggproto(foreign)
+  expect_true(is.ggproto(adapted))
+  expect_identical(class(adapted), c("lwplot_ggproto", "Foreign", "ggproto"))
+  expect_identical(adapted$x, 1)
+  expect_identical(adapted$value(), 1)
+  expect_identical(lwplot:::as_lwplot_ggproto(adapted), adapted)
+
+  foreign_child <- ggproto("ForeignChild", foreign, y = 2)
+  expect_true(inherits(foreign_child, "Foreign"))
+  expect_identical(foreign_child$value(), 1)
+  expect_identical(ggproto_parent(foreign, foreign_child)$x, 1)
+}
+
+run_ggproto_without_ggplot2 <- function() {
+  script <- tempfile(fileext = ".R")
+  on.exit(unlink(script), add = TRUE)
+  writeLines(c(
+    "library(lwplot)",
+    "stopifnot(!isNamespaceLoaded('ggplot2'))",
+    "foreign <- structure(new.env(parent = emptyenv()), class = c('Foreign', 'ggproto'))",
+    "result <- tryCatch(lwplot:::as_lwplot_ggproto(foreign), error = function(e) e)",
+    "stopifnot(inherits(result, 'error'))",
+    "stopifnot(grepl('A ggplot2 namespace is required', conditionMessage(result), fixed = TRUE))"
+  ), script)
+  output <- system2(
+    file.path(R.home("bin"), "Rscript"), script,
+    env = paste0("R_LIBS=", paste(.libPaths(), collapse = .Platform$path.sep)),
+    stdout = TRUE, stderr = TRUE
+  )
+  status <- attr(output, "status")
+  if (is.null(status)) status <- 0L
+  expect_identical(status, 0L)
+}
+run_ggproto_without_ggplot2()
