@@ -73,9 +73,9 @@ allows concurrent load or use (not that we envision that, but it also avoids
 'method overwrites' warnings on load).
 
 We have enabled test coverage reporting, and have raised test coverage from
-the initial level of just 63.1% of lines of code to (currently) 92.5% of
+the initial level of just 63.1% of lines of code to (currently) 94.3% of
 lines, more than trippling the number of tests from 712 (in ggplot2 2.1.0) to
-now 2229 test assertions.
+now 2468 test assertions.
 
 ### Who
 
