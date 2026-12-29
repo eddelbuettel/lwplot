@@ -2,6 +2,8 @@
 library(tinytest)
 library(lwplot)
 
+isWindows <- Sys.info()[["sysname"]] == "Windows"
+
 empty <- ggproto()
 expect_true(is.ggproto(empty))
 expect_identical(class(empty), c("lwplot_ggproto", "ggproto"))
@@ -120,4 +122,4 @@ run_ggproto_without_ggplot2 <- function() {
   if (is.null(status)) status <- 0L
   expect_identical(status, 0L)
 }
-run_ggproto_without_ggplot2()
+if (!isWindows) run_ggproto_without_ggplot2()

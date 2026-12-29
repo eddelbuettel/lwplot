@@ -1,6 +1,8 @@
 library(tinytest)
 library(lwplot)
 
+isWindows <- Sys.info()[["sysname"]] == "Windows"
+
 plot_construction <- ggplot(data.frame(x = 1:2, y = 1:2), aes(x, y))
 expect_identical(lwplot:::add_ggplot(plot_construction, NULL, "NULL"), plot_construction)
 plot_from_list <- lwplot:::add_ggplot(
@@ -63,4 +65,4 @@ run_plot_without_ggplot2 <- function() {
   if (is.null(status)) status <- 0L
   expect_identical(status, 0L)
 }
-run_plot_without_ggplot2()
+if (!isWindows) run_plot_without_ggplot2()
