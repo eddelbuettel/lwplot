@@ -2,8 +2,6 @@
 library(tinytest)
 library(lwplot)
 
-isWindows <- Sys.info()[["sysname"]] == "Windows"
-
 empty <- ggproto()
 expect_true(is.ggproto(empty))
 expect_identical(class(empty), c("lwplot_ggproto", "ggproto"))
@@ -105,7 +103,9 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 run_ggproto_without_ggplot2 <- function() {
   script <- tempfile(fileext = ".R")
   on.exit(unlink(script), add = TRUE)
+  lib_paths <- paste(deparse(.libPaths()), collapse = "")
   writeLines(c(
+    sprintf(".libPaths(%s)", lib_paths),
     "library(lwplot)",
     "stopifnot(!isNamespaceLoaded('ggplot2'))",
     "foreign <- structure(new.env(parent = emptyenv()), class = c('Foreign', 'ggproto'))",
@@ -114,12 +114,12 @@ run_ggproto_without_ggplot2 <- function() {
     "stopifnot(grepl('A ggplot2 namespace is required', conditionMessage(result), fixed = TRUE))"
   ), script)
   output <- system2(
-    file.path(R.home("bin"), "Rscript"), script,
-    env = paste0("R_LIBS=", paste(.libPaths(), collapse = .Platform$path.sep)),
+    file.path(R.home("bin"), "Rscript"),
+    c("--vanilla", shQuote(script)),
     stdout = TRUE, stderr = TRUE
   )
   status <- attr(output, "status")
   if (is.null(status)) status <- 0L
   expect_identical(status, 0L)
 }
-if (!isWindows) run_ggproto_without_ggplot2()
+run_ggproto_without_ggplot2()

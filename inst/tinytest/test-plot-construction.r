@@ -1,8 +1,6 @@
 library(tinytest)
 library(lwplot)
 
-isWindows <- Sys.info()[["sysname"]] == "Windows"
-
 plot_construction <- ggplot(data.frame(x = 1:2, y = 1:2), aes(x, y))
 expect_identical(lwplot:::add_ggplot(plot_construction, NULL, "NULL"), plot_construction)
 plot_from_list <- lwplot:::add_ggplot(
@@ -46,7 +44,9 @@ if (requireNamespace("ggplot2", quietly = TRUE)) {
 run_plot_without_ggplot2 <- function() {
   script <- tempfile(fileext = ".R")
   on.exit(unlink(script), add = TRUE)
+  lib_paths <- paste(deparse(.libPaths()), collapse = "")
   writeLines(c(
+    sprintf(".libPaths(%s)", lib_paths),
     "library(lwplot)",
     "stopifnot(!isNamespaceLoaded('ggplot2'))",
     "stopifnot(is.null(lwplot:::ggplot2_plus_method()))",
@@ -57,12 +57,12 @@ run_plot_without_ggplot2 <- function() {
     "stopifnot(identical(conditionMessage(result), \"Don't know how to add e2 to this object\"))"
   ), script)
   output <- system2(
-    file.path(R.home("bin"), "Rscript"), script,
-    env = paste0("R_LIBS=", paste(.libPaths(), collapse = .Platform$path.sep)),
+    file.path(R.home("bin"), "Rscript"),
+    c("--vanilla", shQuote(script)),
     stdout = TRUE, stderr = TRUE
   )
   status <- attr(output, "status")
   if (is.null(status)) status <- 0L
   expect_identical(status, 0L)
 }
-if (!isWindows) run_plot_without_ggplot2()
+run_plot_without_ggplot2()
